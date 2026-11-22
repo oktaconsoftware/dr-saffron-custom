@@ -10,7 +10,7 @@ $hero_desktop = get_template_directory_uri() . '/assets/images/hero-desktop.png'
 $hero_mobile  = get_template_directory_uri() . '/assets/images/hero-mobile.png';
 
 // Change this to your product URL
-$hero_product_url = home_url('/product/your-product/');
+$hero_product_url = home_url('https://drsaffron.in/shop/bestseller/dr-saffrons-bodywash/');
 
 ?>
 

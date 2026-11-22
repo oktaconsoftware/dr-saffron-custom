@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@source "../*.php";
+@source "../woocommerce/**/*.php";
+@source "../assets/js/**/*.js";
+
+@theme {
+    --color-saffron-purple: #6B3FA0;
+    --color-saffron-dark: #351B50;
+    --color-saffron-gold: #D4A43A;
+    --color-saffron-cream: #FAF7F2;
+    --color-saffron-text: #241B2C;
+}

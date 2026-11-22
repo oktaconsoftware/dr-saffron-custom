@@ -4,58 +4,96 @@ if (!defined('ABSPATH')) {
 }
 
 get_header();
+
+
+$hero_desktop = get_template_directory_uri() . '/assets/images/hero-desktop.png';
+$hero_mobile  = get_template_directory_uri() . '/assets/images/hero-mobile.png';
+
+// Change this to your product URL
+$hero_product_url = home_url('/product/your-product/');
+
 ?>
 
-<!-- HERO SECTION -->
-<section class="relative overflow-hidden bg-[#FAF7F2]">
 
-    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
 
-        <div class="space-y-6">
 
-            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#6B3FA0]">
-                The Golden Touch
-            </p>
+<!-- =========================================
+     DR SAFFRON HERO SECTION
+========================================= -->
 
-            <h1 class="text-4xl font-semibold leading-tight text-[#351B50] md:text-6xl">
-                Nature's Finest.
-                <span class="text-[#D4A43A]">Purely Yours.</span>
-            </h1>
+<section class="ds-hero-wrapper">
 
-            <p class="max-w-lg text-lg leading-8 text-[#5E5566]">
-                Experience the richness, aroma and authentic taste
-                of carefully sourced premium saffron.
-            </p>
+    <!-- HERO BANNER -->
+    <div class="ds-fullscreen-hero">
 
-            <div class="flex flex-wrap gap-4 pt-4">
+        <a
+            href="<?php echo esc_url($hero_product_url); ?>"
+            class="ds-fullscreen-hero-link"
+            aria-label="Explore Dr. Saffron product"
+        >
 
-                <a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>"
-                   class="inline-block rounded-full bg-[#351B50] px-8 py-4 text-white transition hover:bg-[#6B3FA0]">
+            <picture class="ds-fullscreen-hero-picture">
 
-                    Shop Now
+                <!-- MOBILE BANNER -->
+                <source
+                    media="(max-width: 767px)"
+                    srcset="<?php echo esc_url($hero_mobile); ?>"
+                >
 
-                </a>
+                <!-- DESKTOP BANNER -->
+                <img
+                    src="<?php echo esc_url($hero_desktop); ?>"
+                    alt="Dr. Saffron skincare collection"
+                    class="ds-fullscreen-hero-image"
+                    fetchpriority="high"
+                >
 
-                <a href="#our-story"
-                   class="inline-block rounded-full border border-[#351B50] px-8 py-4 text-[#351B50]">
+            </picture>
 
-                    Discover Our Story
+        </a>
 
-                </a>
+    </div>
+
+
+    <!-- =========================================
+         RUNNING ANNOUNCEMENT STRIP
+    ========================================== -->
+
+    <div class="ds-running-strip">
+
+        <div class="ds-running-track">
+
+            <!-- FIRST SET -->
+            <div class="ds-running-content">
+
+                <span>✨ PREMIUM SKINCARE FOR YOUR SKIN</span>
+                <span class="ds-running-separator">✦</span>
+
+                <span>YOUR SKIN DESERVES DAILY SUNSCREEN</span>
+                <span class="ds-running-separator">✦</span>
+
+                <span>DISCOVER YOUR DAILY SKINCARE ESSENTIALS</span>
+                <span class="ds-running-separator">✦</span>
+
+                <span>✨ PREMIUM SKINCARE FOR YOUR SKIN</span>
+                <span class="ds-running-separator">✦</span>
 
             </div>
 
-        </div>
+            <!-- DUPLICATE SET FOR INFINITE SCROLL -->
+            <div class="ds-running-content" aria-hidden="true">
 
-        <div class="relative">
+                <span>✨ PREMIUM SKINCARE FOR YOUR SKIN</span>
+                <span class="ds-running-separator">✦</span>
 
-            <div class="overflow-hidden rounded-3xl">
+                <span>YOUR SKIN DESERVES DAILY SUNSCREEN</span>
+                <span class="ds-running-separator">✦</span>
 
-                <img
-                    src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1200&q=85"
-                    alt="Premium natural spices"
-                    class="h-[400px] w-full object-cover md:h-[550px]"
-                >
+                <span>DISCOVER YOUR DAILY SKINCARE ESSENTIALS</span>
+                <span class="ds-running-separator">✦</span>
+
+                <span>✨ PREMIUM SKINCARE FOR YOUR SKIN</span>
+                <span class="ds-running-separator">✦</span>
 
             </div>
 
@@ -64,6 +102,217 @@ get_header();
     </div>
 
 </section>
+
+
+<style>
+
+/* =========================================
+   HERO WRAPPER
+========================================= */
+
+.ds-hero-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================
+   DESKTOP HERO BANNER
+========================================= */
+
+.ds-fullscreen-hero {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 50vh;
+    min-height: 600px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.ds-fullscreen-hero-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+}
+
+.ds-fullscreen-hero-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.ds-fullscreen-hero-image {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    object-fit: cover;
+    object-position: center center;
+}
+
+
+/* =========================================
+   RUNNING ANNOUNCEMENT STRIP
+========================================= */
+
+.ds-running-strip {
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    margin: 0;
+    padding: 14px 0;
+    background: #9740db;
+    color: #ffffff;
+    white-space: nowrap;
+    line-height: normal;
+}
+
+.ds-running-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: ds-running-animation 28s linear infinite;
+    will-change: transform;
+}
+
+.ds-running-content {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 45px;
+    padding-right: 45px;
+}
+
+.ds-running-content span {
+    display: inline-block;
+    flex-shrink: 0;
+    color: #ffffff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.ds-running-content .ds-running-separator {
+    font-size: 15px;
+    color: #e8c9ff;
+}
+
+
+/* =========================================
+   INFINITE RUNNING ANIMATION
+========================================= */
+
+@keyframes ds-running-animation {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE HERO BANNER
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+    .ds-fullscreen-hero {
+        display: block;
+        width: 100%;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none;
+        overflow: hidden;
+        aspect-ratio: auto;
+    }
+
+    .ds-fullscreen-hero-link {
+        display: block;
+        width: 100%;
+        height: auto !important;
+    }
+
+    .ds-fullscreen-hero-picture {
+        display: block;
+        width: 100%;
+        height: auto !important;
+    }
+
+    .ds-fullscreen-hero-image {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        object-fit: unset;
+        object-position: center;
+    }
+
+
+    /* MOBILE RUNNING STRIP */
+
+    .ds-running-strip {
+        padding: 12px 0;
+    }
+
+    .ds-running-content {
+        gap: 28px;
+        padding-right: 28px;
+    }
+
+    .ds-running-content span {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+}
+
+
+/* =========================================
+   PAUSE ANIMATION ON HOVER
+========================================= */
+
+.ds-running-strip:hover .ds-running-track {
+    animation-play-state: paused;
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ds-running-track {
+        animation: none;
+    }
+
+}
+
+</style>
 
 
 <!-- TRUST SECTION -->

@@ -255,7 +255,7 @@ if (!defined('ABSPATH')) {
     font-family: Georgia, serif;
     color: var(--ds-purple);
     font-size: 26px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 2px;
 }
 

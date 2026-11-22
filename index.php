@@ -27,7 +27,7 @@ get_header();
 
         <h1>Dr. Saffron</h1>
 
-        <p>Welcome to Dr. Saffron.</p>
+        <p>Welcome to Dr Saffron.</p>
 
     <?php endif; ?>
 

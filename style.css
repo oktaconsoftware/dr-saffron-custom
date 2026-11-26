@@ -713,3 +713,12 @@ body.woocommerce-cart .wp-block-woocommerce-empty-cart-block a {
         transition: none !important;
     }
 }
+
+
+/* Hide default My Account page title */
+body.woocommerce-account .entry-title,
+body.woocommerce-account .page-title,
+body.woocommerce-account .wp-block-post-title,
+body.woocommerce-account .entry-header {
+    display: none !important;
+}

@@ -246,7 +246,7 @@ get_header();
     .ds-about-saffron-copy { padding: 55px 40px; }
 }
 @media (max-width: 640px) {
-    .ds-about-breadcrumb { padding: 14px 18px 0; }
+    .ds-about-breadcrumb { padding: 14px 17px 0; }
     .ds-about-hero { display: flex; flex-direction: column; align-items: stretch; gap: 38px; padding: 48px 20px 58px; }
     .ds-about-hero h1 { font-size: clamp(42px, 11vw, 58px); }
     .ds-about-hero-lead { font-size: 16px; }

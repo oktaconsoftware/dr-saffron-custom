@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
-@source "../*.php";
-@source "../woocommerce/**/*.php";
+/* Scan all theme PHP and JavaScript files */
+@source "../**/*.php";
 @source "../assets/js/**/*.js";
 
+/* Dr. Saffron brand colors */
 @theme {
-    --color-saffron-purple: #6B3FA0;
-    --color-saffron-dark: #351B50;
+    --color-saffron-purple: #6D28D9;
+    --color-saffron-dark: #2E1065;
+    --color-saffron-orchid: #E9D5FF;
     --color-saffron-gold: #D4A43A;
-    --color-saffron-cream: #FAF7F2;
-    --color-saffron-text: #241B2C;
+    --color-saffron-cream: #FAF7FF;
+    --color-saffron-text: #342344;
+    --color-saffron-muted: #78658C;
 }

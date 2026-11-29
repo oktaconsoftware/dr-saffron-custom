@@ -714,13 +714,7 @@ body.woocommerce-cart .wp-block-woocommerce-empty-cart-block a {
     }
 }
 
-
-/* Hide default My Account page title */
-body.woocommerce-account .entry-title,
-body.woocommerce-account .page-title,
-body.woocommerce-account .wp-block-post-title,
-body.woocommerce-account .entry-header {
+/* Dr. Saffron – Hide My Account page title */
+body.page-id-8 article.post-8 > h1:first-child {
     display: none !important;
 }
-
-

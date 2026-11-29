@@ -171,6 +171,8 @@ $ds_cart_count = ( function_exists( 'WC' ) && WC() && WC()->cart )
 </header>
 
 <style id="ds-header-styles">
+
+    
 :root {
     --ds-header-purple: #8b35cf;
     --ds-header-purple-dark: #64239c;

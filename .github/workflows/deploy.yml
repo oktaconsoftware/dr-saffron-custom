@@ -1,3 +1,4 @@
+
 name: Deploy Dr Saffron Staging Theme
 
 on:
@@ -29,6 +30,11 @@ jobs:
           rsync -avz \
             --exclude='.git/' \
             --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='.DS_Store' \
+            --exclude='.gitignore' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
             -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.SSH_PORT }}" \
             ./ \
-            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home4/drsaf450/staging.drsaffron.in/wp-content/themes/drsaffron-custom/
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home4/drsaf450/staging.drsaffron.in/wp-content/themes/drsaffron-custom/.

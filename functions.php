@@ -287,3 +287,17 @@ function drsaffron_global_loader_script() {
     </script>
     <?php
 }
+
+
+/**
+ * Remove default WooCommerce sidebar from single product pages.
+ */
+add_action('wp', function () {
+    if (is_product()) {
+        remove_action(
+            'woocommerce_sidebar',
+            'woocommerce_get_sidebar',
+            10
+        );
+    }
+}, 20);

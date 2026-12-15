@@ -17,17 +17,13 @@ function drsaffron_custom_setup() {
 }
 add_action('after_setup_theme', 'drsaffron_custom_setup');
 
+
+
 function drsaffron_custom_assets() {
 
-    $version = wp_get_theme()->get('Version');
+    $theme_version = wp_get_theme()->get('Version');
 
-    wp_enqueue_style(
-        'drsaffron-theme',
-        get_stylesheet_uri(),
-        array(),
-        $version
-    );
-
+    // Compiled Tailwind CSS
     $tailwind_file = get_template_directory() . '/assets/css/tailwind.css';
 
     if (file_exists($tailwind_file)) {
@@ -39,15 +35,33 @@ function drsaffron_custom_assets() {
         );
     }
 
-    wp_enqueue_script(
-        'drsaffron-script',
-        get_template_directory_uri() . '/assets/js/storefront.js',
-        array(),
-        $version,
-        true
-    );
+    // Main WordPress theme stylesheet
+    $style_file = get_stylesheet_directory() . '/style.css';
+
+    if (file_exists($style_file)) {
+        wp_enqueue_style(
+            'drsaffron-theme',
+            get_stylesheet_uri(),
+            array('drsaffron-tailwind'),
+            filemtime($style_file)
+        );
+    }
+
+    // Theme JavaScript
+    $js_file = get_template_directory() . '/assets/js/storefront.js';
+
+    if (file_exists($js_file)) {
+        wp_enqueue_script(
+            'drsaffron-script',
+            get_template_directory_uri() . '/assets/js/storefront.js',
+            array(),
+            filemtime($js_file),
+            true
+        );
+    }
 }
 add_action('wp_enqueue_scripts', 'drsaffron_custom_assets');
+
 
 
 

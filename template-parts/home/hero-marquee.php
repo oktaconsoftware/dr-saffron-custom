@@ -1,3 +1,4 @@
+
 <?php
 if (!defined('ABSPATH')) {
     exit;
@@ -9,7 +10,7 @@ $hero_product_url = 'https://drsaffron.in/shop/bestseller/dr-saffrons-bodywash/'
 ?>
 
 <!-- DR SAFFRON HERO -->
-<section class="w-full overflow-hidden bg-white">
+<section class="w-full max-w-full overflow-hidden bg-white">
 
     <!-- HERO BANNER -->
     <div class="relative w-full overflow-hidden leading-none">
@@ -19,16 +20,15 @@ $hero_product_url = 'https://drsaffron.in/shop/bestseller/dr-saffrons-bodywash/'
             aria-label="Explore Dr. Saffron skincare products"
             class="block w-full"
         >
-
             <picture class="block w-full">
 
-                <!-- MOBILE -->
+                <!-- MOBILE IMAGE -->
                 <source
                     media="(max-width: 767px)"
                     srcset="<?php echo esc_url($hero_mobile); ?>"
                 >
 
-                <!-- DESKTOP -->
+                <!-- DESKTOP IMAGE -->
                 <img
                     src="<?php echo esc_url($hero_desktop); ?>"
                     alt="Dr. Saffron skincare collection"
@@ -38,49 +38,48 @@ $hero_product_url = 'https://drsaffron.in/shop/bestseller/dr-saffrons-bodywash/'
                 >
 
             </picture>
-
         </a>
 
     </div>
 
 
     <!-- ANNOUNCEMENT TICKER -->
-    <div class="relative overflow-hidden bg-[#9740db] py-3.5 text-white">
+    <div class="relative w-full overflow-hidden bg-[#A336E1] py-[10px] text-yellow-50 sm:py-3.5">
 
-        <div class="ds-ticker-track flex w-max items-center">
+        <div class="flex w-max animate-[ds-ticker-scroll_32s_linear_infinite] items-center motion-reduce:animate-none hover:[animation-play-state:paused] sm:[animation-duration:28s]">
 
             <?php for ($i = 0; $i < 2; $i++) : ?>
 
                 <div
-                    class="ds-ticker-content flex shrink-0 items-center gap-8 md:gap-12 pr-8 md:pr-12"
+                    class="flex shrink-0 items-center gap-4 pr-4 sm:gap-8 sm:pr-8 md:gap-12 md:pr-12"
                     <?php echo $i === 1 ? 'aria-hidden="true"' : ''; ?>
                 >
 
-                    <span class="flex items-center gap-2 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[1.2px] md:text-[13px] md:tracking-[1.6px]">
-                        <span class="text-[#f5d0fe]">✦</span>
+                    <span class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.8px] sm:text-xs sm:tracking-[1.2px] md:text-[13px] md:tracking-[1.6px]">
+                        <span class="text-fuchsia-200">✦</span>
                         Premium Skincare For Your Skin
                     </span>
 
-                    <span class="text-[#e8c9ff]">✧</span>
+                    <span class="shrink-0 text-fuchsia-200">✧</span>
 
-                    <span class="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[1.2px] md:text-[13px] md:tracking-[1.6px]">
+                    <span class="shrink-0 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.8px] sm:text-xs sm:tracking-[1.2px] md:text-[13px] md:tracking-[1.6px]">
                         Your Skin Deserves Daily Sunscreen
                     </span>
 
-                    <span class="text-[#e8c9ff]">✧</span>
+                    <span class="shrink-0 text-fuchsia-200">✧</span>
 
-                    <span class="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[1.2px] md:text-[13px] md:tracking-[1.6px]">
+                    <span class="shrink-0 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.8px] sm:text-xs sm:tracking-[1.2px] md:text-[13px] md:tracking-[1.6px]">
                         Discover Your Daily Skincare Essentials
                     </span>
 
-                    <span class="text-[#e8c9ff]">✧</span>
+                    <span class="shrink-0 text-fuchsia-200">✧</span>
 
-                    <span class="flex items-center gap-2 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[1.2px] md:text-[13px] md:tracking-[1.6px]">
-                        <span class="text-[#f5d0fe]">✦</span>
+                    <span class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.8px] sm:text-xs sm:tracking-[1.2px] md:text-[13px] md:tracking-[1.6px]">
+                        <span class="text-fuchsia-200">✦</span>
                         Premium Skincare For Your Skin
                     </span>
 
-                    <span class="text-[#e8c9ff]">✧</span>
+                    <span class="shrink-0 text-fuchsia-200">✧</span>
 
                 </div>
 
@@ -91,66 +90,3 @@ $hero_product_url = 'https://drsaffron.in/shop/bestseller/dr-saffrons-bodywash/'
     </div>
 
 </section>
-
-
-<style>
-
-/* =========================================
-   DR SAFFRON TICKER
-========================================= */
-
-.ds-ticker-track {
-    animation: ds-ticker-scroll 30s linear infinite;
-    will-change: transform;
-}
-
-.ds-ticker-content {
-    display: flex;
-    align-items: center;
-}
-
-.ds-ticker-track:hover {
-    animation-play-state: paused;
-}
-
-
-/* Seamless scrolling */
-
-@keyframes ds-ticker-scroll {
-    from {
-        transform: translateX(0);
-    }
-
-    to {
-        transform: translateX(-50%);
-    }
-}
-
-
-/* =========================================
-   RESPONSIVE
-========================================= */
-
-@media (max-width: 767px) {
-
-    .ds-ticker-track {
-        animation-duration: 24s;
-    }
-
-}
-
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .ds-ticker-track {
-        animation: none !important;
-        transform: none !important;
-    }
-
-}
-
-</style>

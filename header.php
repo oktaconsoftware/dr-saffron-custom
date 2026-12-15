@@ -134,7 +134,7 @@ $ds_cart_count = (
 
 
         <!-- HEADER ACTIONS -->
-        <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 lg:ml-0 lg:gap-3">
+        <div class="ml-auto flex shrink-0 items-center justify-end gap-1 sm:gap-2 lg:ml-0 lg:gap-3">
 
 
             <!-- SEARCH -->

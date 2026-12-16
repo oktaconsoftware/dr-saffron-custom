@@ -230,14 +230,7 @@ $ds_video_count = count($ds_video_items);
                                 </video>
 
 
-                                <!-- SUBTLE TOP BRAND LABEL -->
-                                <div class="pointer-events-none absolute inset-x-0 top-0 z-[2] flex items-center justify-end p-3">
-
-                                    <span class="rounded-full border border-white/20 bg-black/30 px-2.5 py-1.5 text-[8px] font-bold tracking-[1.1px] text-white backdrop-blur-md">
-                                        DR. SAFFRON
-                                    </span>
-
-                                </div>
+                             
 
 
                                 <!-- VIDEO GRADIENT -->
@@ -301,7 +294,8 @@ $ds_video_count = count($ds_video_items);
                                     <a
                                         href="<?php echo esc_url($ds_product_url); ?>"
                                         aria-label="<?php echo esc_attr($ds_product->get_name()); ?>"
-                                        class="flex size-[62px] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#D8D2EA] bg-white p-1 sm:size-[68px]"
+                                        class="flex size-[59px] shrink-0 items-center justify-center overflow-hidden rounded-lg
+                                         "
                                     >
 
                                         <?php echo wp_kses_post($ds_product_image); ?>
@@ -314,7 +308,8 @@ $ds_video_count = count($ds_video_items);
 
                                         <a
                                             href="<?php echo esc_url($ds_product_url); ?>"
-                                            class="line-clamp-2 block text-[11px] font-semibold leading-[1.45] text-[#342344] no-underline transition-colors hover:text-[#5B40A1] sm:text-xs"
+                                            class="line-clamp-2 block text-[11px] font-semibold leading-[1.45]
+                                             text-[#342344] no-underline transition-colors hover:text-[#5B40A1] sm:text-xs"
                                         >
 
                                             <?php echo esc_html($ds_product->get_name()); ?>

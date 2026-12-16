@@ -522,6 +522,10 @@
     width: calc(var(--spacing) * 11);
     height: calc(var(--spacing) * 11);
   }
+  .size-\[2px\] {
+    width: 2px;
+    height: 2px;
+  }
   .size-\[17px\] {
     width: 17px;
     height: 17px;
@@ -546,6 +550,10 @@
     width: 39px;
     height: 39px;
   }
+  .size-\[42px\] {
+    width: 42px;
+    height: 42px;
+  }
   .size-\[43px\] {
     width: 43px;
     height: 43px;
@@ -557,6 +565,14 @@
   .size-\[45px\] {
     width: 45px;
     height: 45px;
+  }
+  .size-\[52px\] {
+    width: 52px;
+    height: 52px;
+  }
+  .size-\[59px\] {
+    width: 59px;
+    height: 59px;
   }
   .size-\[62px\] {
     width: 62px;
@@ -2251,6 +2267,10 @@
       width: calc(var(--spacing) * 11);
       height: calc(var(--spacing) * 11);
     }
+    .sm\:size-\[8px\] {
+      width: 8px;
+      height: 8px;
+    }
     .sm\:size-\[22px\] {
       width: 22px;
       height: 22px;
@@ -2262,6 +2282,14 @@
     .sm\:size-\[43px\] {
       width: 43px;
       height: 43px;
+    }
+    .sm\:size-\[48px\] {
+      width: 48px;
+      height: 48px;
+    }
+    .sm\:size-\[58px\] {
+      width: 58px;
+      height: 58px;
     }
     .sm\:size-\[68px\] {
       width: 68px;

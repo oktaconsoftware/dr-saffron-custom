@@ -34,7 +34,7 @@ $ds_video_items = array(
     ),
 
     array(
-        'video'       => '12.MOV',
+        'video'       => 'fashwash2.mp4',
         'title'       => 'Glow Every Day',
         'description' => 'Discover your daily skincare essentials.',
         'product_id'  => 40,
@@ -48,14 +48,14 @@ $ds_video_items = array(
     ),
 
     array(
-        'video'       => '14.MOV',
+        'video'       => 'sunscreen.mp4',
         'title'       => 'Meet Your Essentials',
         'description' => 'Explore the Dr. Saffron collection.',
         'product_id'  => 54,
     ),
 
     array(
-        'video'       => '13.MOV',
+        'video'       => 'sunscreen2.mp4',
         'title'       => 'Beauty in Every Detail',
         'description' => 'A closer look at our skincare.',
         'product_id'  => 54,

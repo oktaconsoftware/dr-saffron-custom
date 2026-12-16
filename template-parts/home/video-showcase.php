@@ -27,7 +27,7 @@ $ds_shop_url = function_exists('wc_get_page_permalink')
 $ds_video_items = array(
 
     array(
-        'video'       => 'bodywash.mp4',
+        'video'       => 'bodywash.MP4',
         'title'       => 'Our Skincare Ritual',
         'description' => 'Make skincare part of your everyday routine.',
         'product_id'  => 27,
@@ -41,7 +41,7 @@ $ds_video_items = array(
     ),
 
     array(
-        'video'       => 'fashwash.mp4',
+        'video'       => 'fashwash.MP4',
         'title'       => 'A Little Self Care',
         'description' => 'Take a moment for yourself.',
         'product_id'  => 40,

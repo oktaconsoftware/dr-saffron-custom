@@ -4,82 +4,85 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$hero_desktop = get_template_directory_uri() . '/assets/images/hero-desktop.png';
-$hero_mobile  = get_template_directory_uri() . '/assets/images/hero-mobile.png';
-$hero_product_url = 'https://drsaffron.in/shop/bestseller/dr-saffrons-bodywash/';
+$theme_uri = get_template_directory_uri();
+
+$hero_desktop = $theme_uri . '/assets/images/hero-desktop.png';
+$hero_mobile  = $theme_uri . '/assets/images/hero-mobile1.png';
+
+$shop_url = home_url('/shop/');
 ?>
 
 <!-- DR SAFFRON HERO -->
-<section class="w-full max-w-full overflow-hidden bg-white">
+<section class="w-full overflow-hidden bg-[#FAF7FF]">
 
-    <!-- HERO BANNER -->
-    <div class="relative w-full overflow-hidden leading-none">
+    <!-- RESPONSIVE CLICKABLE HERO IMAGE -->
+    <a
+        href="<?php echo esc_url($shop_url); ?>"
+        aria-label="Explore Dr. Saffron shop"
+        class="group relative block w-full cursor-pointer overflow-hidden"
+    >
 
-        <a
-            href="<?php echo esc_url($hero_product_url); ?>"
-            aria-label="Explore Dr. Saffron skincare products"
-            class="block w-full"
-        >
-            <picture class="block w-full">
+        <picture class="block w-full">
 
-                <!-- MOBILE IMAGE -->
-                <source
-                    media="(max-width: 767px)"
-                    srcset="<?php echo esc_url($hero_mobile); ?>"
-                >
+            <!-- MOBILE IMAGE -->
+            <source
+                media="(max-width: 767px)"
+                srcset="<?php echo esc_url($hero_mobile); ?>"
+            >
 
-                <!-- DESKTOP IMAGE -->
-                <img
-                    src="<?php echo esc_url($hero_desktop); ?>"
-                    alt="Dr. Saffron skincare collection"
-                    fetchpriority="high"
-                    decoding="async"
-                    class="block h-auto w-full max-w-full object-contain"
-                >
+            <!-- DESKTOP IMAGE -->
+            <img
+                src="<?php echo esc_url($hero_desktop); ?>"
+                alt="Dr. Saffron skincare collection"
+                fetchpriority="high"
+                decoding="async"
+                class="block h-auto w-full max-w-full object-contain transition duration-500 ease-out motion-reduce:transition-none md:group-hover:brightness-[0.98]"
+            >
 
-            </picture>
-        </a>
+        </picture>
 
-    </div>
+    </a>
 
 
-    <!-- ANNOUNCEMENT TICKER -->
-    <div class="relative w-full overflow-hidden bg-[#A336E1] py-[10px] text-yellow-50 sm:py-3.5">
+    <!-- PREMIUM MARQUEE STRIP -->
+    <div class="relative w-full overflow-hidden border-y border-[#D4A43A]/40 bg-[#2E1065] text-white">
 
-        <div class="flex w-max animate-[ds-ticker-scroll_32s_linear_infinite] items-center motion-reduce:animate-none hover:[animation-play-state:paused] sm:[animation-duration:28s]">
+        <!-- GOLD ACCENT -->
+        <div class="h-[2px] w-full bg-gradient-to-r from-[#2E1065] via-[#D4A43A] to-[#2E1065]"></div>
+
+        <div class="flex w-max animate-[ds-ticker-scroll_30s_linear_infinite] items-center motion-reduce:animate-none hover:[animation-play-state:paused]">
 
             <?php for ($i = 0; $i < 2; $i++) : ?>
 
                 <div
-                    class="flex shrink-0 items-center gap-4 pr-4 sm:gap-8 sm:pr-8 md:gap-12 md:pr-12"
+                    class="flex shrink-0 items-center gap-6 px-4 py-3.5 sm:gap-10 sm:px-7 sm:py-4"
                     <?php echo $i === 1 ? 'aria-hidden="true"' : ''; ?>
                 >
 
-                    <span class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.8px] sm:text-xs sm:tracking-[1.2px] md:text-[13px] md:tracking-[1.6px]">
-                        <span class="text-fuchsia-200">✦</span>
+                    <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[1.5px] sm:text-xs sm:tracking-[2px]">
+                        <span class="mr-2 text-[#D4A43A]">✦</span>
+                        Saffron Inspired Skincare
+                    </span>
+
+                    <span class="text-sm text-[#D4A43A]">✧</span>
+
+                    <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[1.5px] sm:text-xs sm:tracking-[2px]">
+                        Your Skin Deserves Daily Care
+                    </span>
+
+                    <span class="text-sm text-[#D4A43A]">✧</span>
+
+                    <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[1.5px] sm:text-xs sm:tracking-[2px]">
+                        Discover Your Skincare Essentials
+                    </span>
+
+                    <span class="text-sm text-[#D4A43A]">✧</span>
+
+                    <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[1.5px] sm:text-xs sm:tracking-[2px]">
                         Premium Skincare For Your Skin
                     </span>
 
-                    <span class="shrink-0 text-fuchsia-200">✧</span>
-
-                    <span class="shrink-0 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.8px] sm:text-xs sm:tracking-[1.2px] md:text-[13px] md:tracking-[1.6px]">
-                        Your Skin Deserves Daily Sunscreen
-                    </span>
-
-                    <span class="shrink-0 text-fuchsia-200">✧</span>
-
-                    <span class="shrink-0 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.8px] sm:text-xs sm:tracking-[1.2px] md:text-[13px] md:tracking-[1.6px]">
-                        Discover Your Daily Skincare Essentials
-                    </span>
-
-                    <span class="shrink-0 text-fuchsia-200">✧</span>
-
-                    <span class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.8px] sm:text-xs sm:tracking-[1.2px] md:text-[13px] md:tracking-[1.6px]">
-                        <span class="text-fuchsia-200">✦</span>
-                        Premium Skincare For Your Skin
-                    </span>
-
-                    <span class="shrink-0 text-fuchsia-200">✧</span>
+                    <span class="text-sm text-[#D4A43A]">✧</span>
 
                 </div>
 

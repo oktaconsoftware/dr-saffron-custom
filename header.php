@@ -1,7 +1,7 @@
 
 <?php
 /**
- * Dr. Saffron — Responsive Tailwind Header
+ * Dr. Saffron — Modern Responsive Header
  *
  * @package DrSaffron
  */
@@ -39,7 +39,7 @@ $ds_cart_count = (
 
 
 <!-- ANNOUNCEMENT TICKER -->
-<div class="relative z-[60] w-full overflow-hidden bg-[#7040ff] py-2 text-white sm:py-2.5">
+<div class="relative z-[60] w-full overflow-hidden bg-[#5B40A1] py-2 text-white sm:py-2.5">
 
     <div class="flex w-max animate-[ds-ticker-scroll_38s_linear_infinite] items-center motion-reduce:animate-none hover:[animation-play-state:paused]">
 
@@ -51,22 +51,23 @@ $ds_cart_count = (
             >
 
                 <span class="whitespace-nowrap text-[9px] font-bold uppercase tracking-[1px] sm:text-[11px] sm:tracking-[1.5px]">
-                    ✦ 5% OFF — LIMITED OFFER
+                    <span class="mr-1.5 text-[#EEE6FB]">✦</span>
+                    5% OFF — LIMITED OFFER
                 </span>
 
-                <span class="text-fuchsia-200">✧</span>
+                <span class="text-[#EEE6FB]">✧</span>
 
                 <span class="whitespace-nowrap text-[9px] font-bold uppercase tracking-[1px] sm:text-[11px] sm:tracking-[1.5px]">
                     Your Skin Deserves Daily Sunscreen
                 </span>
 
-                <span class="text-fuchsia-200">✧</span>
+                <span class="text-[#EEE6FB]">✧</span>
 
                 <span class="whitespace-nowrap text-[9px] font-bold uppercase tracking-[1px] sm:text-[11px] sm:tracking-[1.5px]">
                     Discover Your Daily Skincare Essentials
                 </span>
 
-                <span class="text-fuchsia-200">✧</span>
+                <span class="text-[#EEE6FB]">✧</span>
 
             </div>
 
@@ -80,18 +81,18 @@ $ds_cart_count = (
 <!-- MAIN HEADER -->
 <header
     id="ds-site-header"
-    class="sticky top-0 z-50 w-full border-b border-purple-100/80 bg-white/95 shadow-[0_4px_24px_rgba(44,25,58,0.05)] backdrop-blur-xl"
+    class="sticky top-0 z-50 w-full border-b border-[#DCD7EF] bg-[#EEE6FB] shadow-[0_3px_18px_rgba(44,25,58,0.06)]"
 >
 
-    <div class="mx-auto flex min-h-[72px] w-full max-w-[1540px] items-center justify-between gap-3 px-4 sm:px-6 lg:min-h-[94px] lg:px-10 xl:px-12">
+    <!-- HEADER MAIN ROW -->
+    <div class="mx-auto flex h-[76px] w-full max-w-[1600px] items-center justify-between gap-2 px-3 sm:h-[82px] sm:px-6 lg:h-[92px] lg:px-10 xl:px-12">
 
-
-        <!-- BRAND -->
+        <!-- BRAND LOGO -->
         <div class="flex min-w-0 shrink-0 items-center">
 
             <?php if (has_custom_logo()) : ?>
 
-                <div class="[&_a]:flex [&_a]:items-center [&_img]:block [&_img]:h-auto [&_img]:max-h-14 [&_img]:w-auto [&_img]:max-w-[145px] sm:[&_img]:max-w-[185px] lg:[&_img]:max-h-[72px] lg:[&_img]:max-w-[220px]">
+                <div class="[&_a]:flex [&_a]:items-center [&_img]:block [&_img]:h-auto [&_img]:max-h-[55px] [&_img]:w-auto [&_img]:max-w-[145px] sm:[&_img]:max-h-[62px] sm:[&_img]:max-w-[175px] lg:[&_img]:max-h-[72px] lg:[&_img]:max-w-[215px]">
                     <?php the_custom_logo(); ?>
                 </div>
 
@@ -99,12 +100,18 @@ $ds_cart_count = (
 
                 <a
                     href="<?php echo esc_url(home_url('/')); ?>"
-                    class="flex flex-col text-[#64239c] no-underline"
+                    class="flex flex-col text-[#5B40A1] no-underline"
+                    aria-label="Dr. Saffron Home"
                 >
-                    <span class="ml-1 text-xs italic leading-none sm:text-sm">Dr.</span>
-                    <span class="font-serif text-[32px] font-semibold italic leading-[0.95] tracking-[-2px] sm:text-[40px]">
+
+                    <span class="ml-1 text-[11px] italic leading-none sm:text-sm">
+                        Dr.
+                    </span>
+
+                    <span class="font-serif text-[31px] font-semibold italic leading-[0.95] tracking-[-2px] sm:text-[40px] lg:text-[44px]">
                         Saffron
                     </span>
+
                 </a>
 
             <?php endif; ?>
@@ -112,9 +119,9 @@ $ds_cart_count = (
         </div>
 
 
-        <!-- DESKTOP NAVIGATION -->
+        <!-- DESKTOP NAVIGATION: RIGHT ALIGNED -->
         <nav
-            class="hidden flex-1 items-center justify-center lg:flex"
+            class="ml-auto hidden items-center justify-end lg:flex lg:mr-5 xl:mr-8 [&_ul]:m-0 [&_ul]:flex [&_ul]:list-none [&_ul]:items-center [&_ul]:justify-end [&_ul]:gap-6 [&_ul]:p-0 xl:[&_ul]:gap-9 [&_li]:m-0 [&_li]:list-none [&_a]:inline-flex [&_a]:items-center [&_a]:py-3 [&_a]:text-[14px] [&_a]:font-medium [&_a]:text-[#342344] [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-200 [&_a:hover]:text-[#5B40A1] [&_.current-menu-item>a]:font-semibold [&_.current-menu-item>a]:text-[#5B40A1]"
             aria-label="Main navigation"
         >
 
@@ -123,7 +130,7 @@ $ds_cart_count = (
                 array(
                     'theme_location' => 'primary',
                     'container'      => false,
-                    'menu_class'     => 'ds-nav-list flex items-center justify-center gap-5 xl:gap-9',
+                    'menu_class'     => 'ds-nav-list',
                     'fallback_cb'    => false,
                     'depth'          => 2,
                 )
@@ -140,14 +147,23 @@ $ds_cart_count = (
             <!-- SEARCH -->
             <button
                 type="button"
-                class="flex size-10 items-center justify-center rounded-full text-[#342344] transition hover:bg-purple-50 hover:text-[#7040ff] sm:size-11"
+                id="ds-search-button"
                 aria-label="Open product search"
                 aria-controls="ds-search-panel"
                 aria-expanded="false"
-                id="ds-search-button"
+                class="flex size-9 items-center justify-center rounded-full text-[#342344] transition-colors duration-200 hover:bg-[#E2DEF2] hover:text-[#5B40A1] sm:size-10 lg:size-11"
             >
 
-                <svg class="size-[21px] sm:size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg
+                    class="size-[21px] sm:size-[22px]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
                     <circle cx="10.8" cy="10.8" r="7"></circle>
                     <path d="m16 16 5 5"></path>
                 </svg>
@@ -155,14 +171,23 @@ $ds_cart_count = (
             </button>
 
 
-            <!-- ACCOUNT: DESKTOP -->
+            <!-- ACCOUNT: DESKTOP ONLY -->
             <a
                 href="<?php echo esc_url($ds_account_url); ?>"
                 aria-label="My account"
-                class="hidden size-10 items-center justify-center rounded-full text-[#342344] transition hover:bg-purple-50 hover:text-[#7040ff] sm:flex sm:size-11"
+                class="hidden size-10 items-center justify-center rounded-full text-[#342344] transition-colors duration-200 hover:bg-[#E2DEF2] hover:text-[#5B40A1] lg:flex"
             >
 
-                <svg class="size-[21px] sm:size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg
+                    class="size-[22px]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
                     <circle cx="12" cy="8" r="4"></circle>
                     <path d="M4 21a8 8 0 0 1 16 0"></path>
                 </svg>
@@ -174,10 +199,19 @@ $ds_cart_count = (
             <a
                 href="<?php echo esc_url($ds_cart_url); ?>"
                 aria-label="<?php echo esc_attr('Shopping bag, ' . $ds_cart_count . ' items'); ?>"
-                class="relative flex size-10 items-center justify-center rounded-full text-[#342344] transition hover:bg-purple-50 hover:text-[#7040ff] sm:size-11"
+                class="relative flex size-9 items-center justify-center rounded-full text-[#342344] transition-colors duration-200 hover:bg-[#E2DEF2] hover:text-[#5B40A1] sm:size-10 lg:size-11"
             >
 
-                <svg class="size-[21px] sm:size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg
+                    class="size-[21px] sm:size-[23px]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
                     <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 2-1.6L22 7H6"></path>
                     <circle cx="10" cy="21" r="1"></circle>
                     <circle cx="19" cy="21" r="1"></circle>
@@ -185,7 +219,7 @@ $ds_cart_count = (
 
                 <span
                     id="ds-cart-count"
-                    class="<?php echo $ds_cart_count ? 'flex' : 'hidden'; ?> absolute -right-0.5 -top-0.5 min-h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white bg-[#7040ff] px-1 text-[9px] font-bold leading-none text-white"
+                    class="<?php echo $ds_cart_count ? 'flex' : 'hidden'; ?> absolute -right-0.5 -top-0.5 min-h-[17px] min-w-[17px] items-center justify-center rounded-full border-2 border-[#EEE6FB] bg-[#5B40A1] px-1 text-[9px] font-bold leading-none text-white"
                 >
                     <?php echo esc_html($ds_cart_count); ?>
                 </span>
@@ -193,19 +227,20 @@ $ds_cart_count = (
             </a>
 
 
-            <!-- MOBILE MENU BUTTON -->
+            <!-- MODERN MOBILE HAMBURGER -->
             <button
                 type="button"
                 id="ds-mobile-toggle"
                 aria-label="Open navigation menu"
                 aria-controls="ds-mobile-nav"
                 aria-expanded="false"
-                class="flex size-10 items-center justify-center rounded-xl border border-purple-100 bg-purple-50/60 text-[#342344] transition hover:bg-purple-100 lg:hidden"
+                class="flex size-[44px] shrink-0 items-center justify-center rounded-lg border border-[#D8D2EA] bg-[#EEE6FB] text-[#5B40A1] shadow-[0_2px_7px_rgba(91,64,161,0.06)] transition-all duration-200 hover:border-[#5B40A1] hover:bg-[#5B40A1] hover:text-white active:scale-95 lg:hidden"
             >
 
+                <!-- MENU ICON -->
                 <svg
                     id="ds-menu-icon"
-                    class="size-5"
+                    class="size-[21px]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -216,9 +251,10 @@ $ds_cart_count = (
                     <path d="M4 7h16M4 12h16M4 17h16"></path>
                 </svg>
 
+                <!-- CLOSE ICON -->
                 <svg
                     id="ds-close-icon"
-                    class="hidden size-5"
+                    class="hidden size-[21px]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -239,22 +275,33 @@ $ds_cart_count = (
     <!-- SEARCH PANEL -->
     <div
         id="ds-search-panel"
-        class="absolute left-0 right-0 top-full z-50 hidden border-t border-purple-100 bg-white p-4 shadow-xl sm:p-5"
+        class="absolute left-0 right-0 top-full z-50 hidden border-t border-[#DCD7EF] bg-[#EEE6FB] p-3 shadow-[0_12px_25px_rgba(44,25,58,0.09)] sm:p-5"
     >
 
         <form
             role="search"
             method="get"
             action="<?php echo esc_url(home_url('/')); ?>"
-            class="mx-auto flex w-full max-w-2xl items-center gap-2 rounded-full border border-purple-100 bg-[#FAF7FF] p-1.5 pl-4 focus-within:border-[#7040ff]"
+            class="mx-auto flex w-full max-w-2xl items-center gap-2 rounded-lg border border-[#D8D2EA] bg-[#EEE6FB] p-1.5 pl-3 focus-within:border-[#5B40A1] sm:pl-4"
         >
 
-            <svg class="size-5 shrink-0 text-[#78658C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+                class="size-5 shrink-0 text-[#5B40A1]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
                 <circle cx="10.8" cy="10.8" r="7"></circle>
                 <path d="m16 16 5 5"></path>
             </svg>
 
-            <label class="sr-only" for="ds-header-search">Search products</label>
+            <label class="sr-only" for="ds-header-search">
+                Search products
+            </label>
 
             <input
                 id="ds-header-search"
@@ -262,14 +309,14 @@ $ds_cart_count = (
                 name="s"
                 placeholder="Search skincare essentials..."
                 value="<?php echo esc_attr(get_search_query()); ?>"
-                class="min-w-0 flex-1 border-0 bg-transparent px-1 py-2.5 text-sm text-[#342344] outline-none placeholder:text-[#9B8DA7] focus:border-0 focus:outline-none focus:ring-0"
+                class="min-w-0 flex-1 border-0 bg-transparent px-1 py-2.5 text-sm text-[#342344] outline-none placeholder:text-[#807895] focus:border-0 focus:outline-none focus:ring-0"
             >
 
             <input type="hidden" name="post_type" value="product">
 
             <button
                 type="submit"
-                class="rounded-full bg-[#7040ff] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#64239c]"
+                class="rounded-lg bg-[#5B40A1] px-4 py-3 text-xs font-bold text-white transition-colors hover:bg-[#49327F] sm:px-6"
             >
                 Search
             </button>
@@ -282,13 +329,13 @@ $ds_cart_count = (
     <!-- MOBILE NAVIGATION -->
     <div
         id="ds-mobile-nav"
-        class="hidden max-h-[calc(100dvh-85px)] overflow-y-auto border-t border-purple-100 bg-white px-4 pb-6 pt-3 shadow-xl lg:hidden sm:px-6"
+        class="hidden max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-[#DCD7EF] bg-[#EEE6FB] px-4 pb-5 pt-2 shadow-[0_15px_25px_rgba(44,25,58,0.09)] sm:px-6 lg:hidden"
     >
 
-        <!-- MOBILE MENU -->
+        <!-- MOBILE MENU LINKS -->
         <nav
             aria-label="Mobile navigation"
-            class="[&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_li]:m-0 [&_li]:list-none [&_li]:border-b [&_li]:border-purple-50 [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:justify-between [&_a]:py-3 [&_a]:text-sm [&_a]:font-semibold [&_a]:text-[#342344] [&_a]:no-underline [&_a:hover]:text-[#7040ff] [&_.sub-menu]:ml-4 [&_.sub-menu]:border-l [&_.sub-menu]:border-purple-100 [&_.sub-menu]:pl-3 [&_.sub-menu_a]:min-h-10 [&_.sub-menu_a]:text-[13px] [&_.current-menu-item>a]:text-[#7040ff]"
+            class="[&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_li]:m-0 [&_li]:list-none [&_li]:border-b [&_li]:border-[#DCD7EF] [&_a]:flex [&_a]:min-h-[50px] [&_a]:items-center [&_a]:justify-between [&_a]:py-3 [&_a]:text-[14px] [&_a]:font-semibold [&_a]:text-[#342344] [&_a]:no-underline [&_a]:transition-colors [&_a:hover]:text-[#5B40A1] [&_.sub-menu]:ml-4 [&_.sub-menu]:border-l [&_.sub-menu]:border-[#D8D2EA] [&_.sub-menu]:pl-3 [&_.sub-menu_a]:min-h-[42px] [&_.sub-menu_a]:text-[13px] [&_.current-menu-item>a]:text-[#5B40A1]"
         >
 
             <?php
@@ -311,10 +358,17 @@ $ds_cart_count = (
 
             <a
                 href="<?php echo esc_url($ds_account_url); ?>"
-                class="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-purple-100 bg-[#FAF7FF] px-3 text-xs font-bold text-[#64239c] no-underline transition hover:bg-purple-100"
+                class="flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#D8D2EA] bg-[#EEE6FB] px-3 text-xs font-bold text-[#5B40A1] no-underline transition-colors hover:border-[#5B40A1] hover:bg-[#E2DEF2]"
             >
 
-                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg
+                    class="size-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                >
                     <circle cx="12" cy="8" r="4"></circle>
                     <path d="M4 21a8 8 0 0 1 16 0"></path>
                 </svg>
@@ -326,10 +380,19 @@ $ds_cart_count = (
 
             <a
                 href="<?php echo esc_url($ds_cart_url); ?>"
-                class="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#7040ff] px-3 text-xs font-bold text-white no-underline transition hover:bg-[#64239c]"
+                class="flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#5B40A1] px-3 text-xs font-bold text-white no-underline transition-colors hover:bg-[#49327F]"
             >
 
-                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg
+                    class="size-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
                     <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 2-1.6L22 7H6"></path>
                 </svg>
 
@@ -363,72 +426,95 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
     function closeMenu() {
+
+        if (!menuButton || !mobileNav) return;
+
         mobileNav.classList.add('hidden');
 
         menuButton.setAttribute('aria-expanded', 'false');
         menuButton.setAttribute('aria-label', 'Open navigation menu');
 
-        menuIcon.classList.remove('hidden');
-        closeIcon.classList.add('hidden');
+        if (menuIcon) menuIcon.classList.remove('hidden');
+        if (closeIcon) closeIcon.classList.add('hidden');
+
     }
 
 
     function closeSearch() {
+
+        if (!searchButton || !searchPanel) return;
+
         searchPanel.classList.add('hidden');
         searchButton.setAttribute('aria-expanded', 'false');
+
     }
 
 
-    menuButton.addEventListener('click', function () {
+    // MOBILE MENU
+    if (menuButton && mobileNav) {
 
-        const willOpen = mobileNav.classList.contains('hidden');
+        menuButton.addEventListener('click', function () {
 
-        closeSearch();
+            const willOpen = mobileNav.classList.contains('hidden');
 
-        if (willOpen) {
-            mobileNav.classList.remove('hidden');
+            closeSearch();
 
-            menuButton.setAttribute('aria-expanded', 'true');
-            menuButton.setAttribute('aria-label', 'Close navigation menu');
+            if (willOpen) {
 
-            menuIcon.classList.add('hidden');
-            closeIcon.classList.remove('hidden');
+                mobileNav.classList.remove('hidden');
 
-        } else {
-            closeMenu();
-        }
+                menuButton.setAttribute('aria-expanded', 'true');
+                menuButton.setAttribute('aria-label', 'Close navigation menu');
 
-    });
+                if (menuIcon) menuIcon.classList.add('hidden');
+                if (closeIcon) closeIcon.classList.remove('hidden');
 
+            } else {
 
-    searchButton.addEventListener('click', function () {
+                closeMenu();
 
-        const willOpen = searchPanel.classList.contains('hidden');
-
-        closeMenu();
-
-        if (willOpen) {
-            searchPanel.classList.remove('hidden');
-            searchButton.setAttribute('aria-expanded', 'true');
-
-            const input = searchPanel.querySelector('input[type="search"]');
-
-            if (input) {
-                input.focus();
             }
 
-        } else {
-            closeSearch();
-        }
-
-    });
+        });
 
 
-    mobileNav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', closeMenu);
-    });
+        mobileNav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', closeMenu);
+        });
+
+    }
 
 
+    // SEARCH
+    if (searchButton && searchPanel) {
+
+        searchButton.addEventListener('click', function () {
+
+            const willOpen = searchPanel.classList.contains('hidden');
+
+            closeMenu();
+
+            if (willOpen) {
+
+                searchPanel.classList.remove('hidden');
+                searchButton.setAttribute('aria-expanded', 'true');
+
+                const input = searchPanel.querySelector('input[type="search"]');
+
+                if (input) input.focus();
+
+            } else {
+
+                closeSearch();
+
+            }
+
+        });
+
+    }
+
+
+    // CLOSE WHEN CLICKING OUTSIDE HEADER
     document.addEventListener('click', function (event) {
 
         if (!header.contains(event.target)) {
@@ -439,6 +525,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
+    // CLOSE ON ESCAPE
     document.addEventListener('keydown', function (event) {
 
         if (event.key === 'Escape') {
@@ -449,15 +536,15 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
+    // RESET WHEN SWITCHING TO DESKTOP
     window.addEventListener('resize', function () {
 
         if (window.innerWidth >= 1024) {
             closeMenu();
+            closeSearch();
         }
 
     });
 
 });
 </script>
-</body>
-</html>

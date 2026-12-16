@@ -1,7 +1,7 @@
 
 <?php
 /**
- * Dr. Saffron — Premium Responsive Product Carousel
+ * Dr. Saffron — Responsive Product Carousel
  * File: template-parts/home/product-carousel.php
  */
 
@@ -15,9 +15,9 @@ $ds_shop_url = function_exists('wc_get_page_permalink')
     ? wc_get_page_permalink('shop')
     : home_url('/shop/');
 
-/* ======================================================
+/* =====================================================
    FETCH PRODUCTS
-====================================================== */
+===================================================== */
 
 if (function_exists('wc_get_products')) {
 
@@ -68,14 +68,14 @@ if (function_exists('wc_get_products')) {
 
 <section
     id="ds-most-loved"
-    class="w-full overflow-hidden bg-white py-10 sm:py-14 lg:py-16"
+    class="w-full overflow-hidden bg-white py-9 sm:py-12 lg:py-16 [&_a.added_to_cart]:hidden [&_a.wc-forward]:hidden"
     aria-labelledby="ds-loved-title"
 >
 
     <div class="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
 
         <!-- SECTION HEADER -->
-        <div class="mb-7 flex items-end justify-between gap-4 sm:mb-9">
+        <div class="mb-6 flex items-end justify-between gap-3 sm:mb-9">
 
             <div class="min-w-0">
 
@@ -86,7 +86,7 @@ if (function_exists('wc_get_products')) {
 
                 <h2
                     id="ds-loved-title"
-                    class="font-serif text-[29px] font-medium leading-tight tracking-tight text-[#2E1065] sm:text-4xl lg:text-[46px]"
+                    class="font-serif text-[28px] font-medium leading-tight tracking-tight text-[#2E1065] sm:text-4xl lg:text-[46px]"
                 >
                     Discover Your
                     <span class="text-[#6D28D9]">Skincare Ritual.</span>
@@ -98,7 +98,7 @@ if (function_exists('wc_get_products')) {
 
             </div>
 
-            <!-- HEADER CONTROLS -->
+            <!-- HEADER ACTIONS -->
             <div class="flex shrink-0 items-center gap-2">
 
                 <a
@@ -111,39 +111,21 @@ if (function_exists('wc_get_products')) {
 
                 <button
                     type="button"
-                    class="ds-loved-prev flex size-9 items-center justify-center border border-[#E9D5FF] bg-white text-[#2E1065] transition hover:border-[#6D28D9] hover:bg-[#6D28D9] hover:text-white disabled:cursor-not-allowed disabled:opacity-30 sm:size-10"
+                    class="ds-loved-prev flex size-9 items-center justify-center rounded-lg border border-[#E9D5FF] bg-white text-[#2E1065] transition hover:border-[#6D28D9] hover:bg-[#6D28D9] hover:text-white disabled:cursor-not-allowed disabled:opacity-30 sm:size-10"
                     aria-label="Previous products"
                     disabled
                 >
-                    <svg
-                        viewBox="0 0 24 24"
-                        class="size-4"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
+                    <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M19 12H5m7 7-7-7 7-7"/>
                     </svg>
                 </button>
 
                 <button
                     type="button"
-                    class="ds-loved-next flex size-9 items-center justify-center border border-[#E9D5FF] bg-white text-[#2E1065] transition hover:border-[#6D28D9] hover:bg-[#6D28D9] hover:text-white disabled:cursor-not-allowed disabled:opacity-30 sm:size-10"
+                    class="ds-loved-next flex size-9 items-center justify-center rounded-lg border border-[#E9D5FF] bg-white text-[#2E1065] transition hover:border-[#6D28D9] hover:bg-[#6D28D9] hover:text-white disabled:cursor-not-allowed disabled:opacity-30 sm:size-10"
                     aria-label="Next products"
                 >
-                    <svg
-                        viewBox="0 0 24 24"
-                        class="size-4"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
+                    <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M5 12h14m-7-7 7 7-7 7"/>
                     </svg>
                 </button>
@@ -175,7 +157,7 @@ if (function_exists('wc_get_products')) {
                         $rating = (float) $product->get_average_rating();
                         $review_count = (int) $product->get_review_count();
 
-                        /* MAIN PRODUCT IMAGE */
+                        /* MAIN IMAGE */
 
                         $product_image = $product->get_image(
                             'woocommerce_single',
@@ -199,7 +181,7 @@ if (function_exists('wc_get_products')) {
                                 'woocommerce_single',
                                 false,
                                 [
-                                    'class' => 'ds-hover-image absolute inset-0 block h-full w-full object-contain object-center opacity-0 transition-opacity duration-300',
+                                    'class' => 'ds-hover-image absolute inset-0 block h-full w-full object-contain object-center opacity-0 transition-opacity duration-300 md:group-hover/image:opacity-100',
                                     'alt' => $product_name,
                                     'loading' => 'lazy',
                                     'decoding' => 'async',
@@ -207,10 +189,9 @@ if (function_exists('wc_get_products')) {
                             );
                         }
 
-                        /* DISCOUNT CALCULATION */
+                        /* DISCOUNT */
 
                         $discount = 0;
-
                         $regular_price = (float) $product->get_regular_price();
                         $sale_price = (float) $product->get_sale_price();
 
@@ -225,11 +206,9 @@ if (function_exists('wc_get_products')) {
                             );
                         }
 
-                        /* PRODUCT STATUS */
-
                         $is_featured = $product->is_featured();
 
-                        /* ADD TO CART */
+                        /* CART BEHAVIOUR */
 
                         $can_add = $product->is_purchasable()
                             && $product->is_in_stock();
@@ -239,17 +218,15 @@ if (function_exists('wc_get_products')) {
                             && $product->supports('ajax_add_to_cart');
 
                         if ($is_ajax) {
-
                             $button_url = $product->add_to_cart_url();
                             $button_text = __('Add to cart', 'drsaffron-custom');
-
                         } elseif ($can_add && $product->is_type('variable')) {
-
                             $button_url = $product_url;
                             $button_text = __('Choose options', 'drsaffron-custom');
-
+                        } elseif ($can_add && $product->is_type('grouped')) {
+                            $button_url = $product_url;
+                            $button_text = __('View options', 'drsaffron-custom');
                         } else {
-
                             $button_url = $product_url;
                             $button_text = __('View product', 'drsaffron-custom');
                         }
@@ -264,15 +241,15 @@ if (function_exists('wc_get_products')) {
                             $button_classes[] = 'add_to_cart_button';
                             $button_classes[] = 'ajax_add_to_cart';
                         }
-                        ?>
 
+                        $button_class_string = implode(' ', $button_classes);
+                        ?>
 
                         <!-- PRODUCT CARD -->
                         <article class="ds-loved-card flex w-[78vw] max-w-[340px] shrink-0 flex-col bg-white sm:w-[calc((100vw-5rem)/2)] sm:max-w-none lg:w-[calc((min(100vw,1600px)-10rem)/4)]">
 
-
-                            <!-- PRODUCT IMAGE AREA -->
-                            <div class="ds-loved-image-wrap group/image relative isolate aspect-square overflow-hidden bg-[#FAF7FF]">
+                            <!-- IMAGE -->
+                            <div class="ds-loved-image-wrap group/image relative isolate aspect-square overflow-hidden rounded-lg border border-[#F0E8F7] bg-[#FAF7FF]">
 
                                 <a
                                     href="<?php echo esc_url($product_url); ?>"
@@ -280,79 +257,50 @@ if (function_exists('wc_get_products')) {
                                     aria-label="<?php echo esc_attr(sprintf(__('View %s', 'drsaffron-custom'), $product_name)); ?>"
                                 >
 
-                                    <!-- MAIN IMAGE -->
                                     <?php echo $product_image; ?>
 
-                                    <!-- SECOND IMAGE ON DESKTOP HOVER -->
                                     <?php if ($hover_image) : ?>
-
-                                        <span class="pointer-events-none absolute inset-0 z-[1] hidden md:block">
-
-                                            <?php echo $hover_image; ?>
-
-                                        </span>
-
+                                        <?php echo $hover_image; ?>
                                     <?php endif; ?>
 
                                 </a>
 
-
-                                <!-- IMAGE BADGES -->
-                                <div class="pointer-events-none absolute left-2 top-2 z-10 flex flex-wrap gap-1.5 sm:left-3 sm:top-3 sm:gap-2">
+                                <!-- BADGES -->
+                                <div class="pointer-events-none absolute left-2 top-2 z-10 flex flex-wrap gap-1.5 sm:left-3 sm:top-3">
 
                                     <?php if ($discount > 0) : ?>
-
-                                        <span class="bg-[#E9A0AA] px-2.5 py-1 text-[9px] font-bold tracking-wide text-white sm:px-3 sm:text-[11px]">
+                                        <span class="rounded-lg bg-[#E9A0AA] px-2.5 py-1 text-[9px] font-bold tracking-wide text-white sm:text-[10px]">
                                             <?php echo esc_html($discount); ?>% OFF
                                         </span>
-
                                     <?php endif; ?>
 
                                     <?php if ($is_featured) : ?>
-
-                                        <span class="bg-[#2E1065] px-2.5 py-1 text-[9px] font-bold tracking-wide text-white sm:px-3 sm:text-[11px]">
+                                        <span class="rounded-lg bg-[#2E1065] px-2.5 py-1 text-[9px] font-bold tracking-wide text-white sm:text-[10px]">
                                             BESTSELLER
                                         </span>
-
                                     <?php endif; ?>
 
                                 </div>
 
-
-                                <!-- DESKTOP HOVER ADD TO CART -->
-                                <div class="pointer-events-none invisible absolute inset-x-3 bottom-3 z-20 hidden translate-y-3 opacity-0 transition-all duration-300 ease-out group-hover/image:visible group-hover/image:translate-y-0 group-hover/image:opacity-100 group-focus-within/image:visible group-focus-within/image:translate-y-0 group-focus-within/image:opacity-100 md:block">
+                                <!-- DESKTOP ADD TO CART -->
+                                <div class="pointer-events-none invisible absolute inset-x-2 bottom-2 z-20 hidden translate-y-2 opacity-0 transition-all duration-300 group-hover/image:visible group-hover/image:translate-y-0 group-hover/image:opacity-100 group-focus-within/image:visible group-focus-within/image:translate-y-0 group-focus-within/image:opacity-100 sm:inset-x-3 sm:bottom-3 md:block">
 
                                     <a
                                         href="<?php echo esc_url($button_url); ?>"
                                         data-quantity="1"
                                         data-product_id="<?php echo esc_attr($product_id); ?>"
                                         data-product_sku="<?php echo esc_attr($product->get_sku()); ?>"
-                                        class="<?php echo esc_attr(implode(' ', $button_classes)); ?> pointer-events-auto !flex !min-h-[52px] !w-full !items-center !justify-center !gap-3 !border !border-[#E9D5FF] !bg-[#2E1065] !px-5 !py-3 !text-sm !font-bold !tracking-wide !text-white !no-underline !shadow-[0_8px_25px_rgba(46,16,101,0.25)] !transition-colors hover:!border-[#D4A43A] hover:!bg-[#6D28D9] hover:!text-white"
+                                        class="<?php echo esc_attr($button_class_string); ?> pointer-events-auto !flex !min-h-[46px] !w-full !items-center !justify-center !gap-2 !rounded-lg !border !border-[#6D28D9] !bg-[#2E1065] !px-3 !py-3 !text-xs !font-bold !tracking-wide !text-white !no-underline !shadow-lg !transition-colors hover:!border-[#D4A43A] hover:!bg-[#6D28D9] hover:!text-white sm:!min-h-[50px] sm:!text-sm"
                                         rel="nofollow"
                                         aria-label="<?php echo esc_attr($button_text . ' - ' . $product_name); ?>"
                                     >
-
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            class="size-[18px]"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="1.8"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
+                                        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 2-1.6L22 7H6"/>
                                             <circle cx="10" cy="21" r="1"/>
                                             <circle cx="19" cy="21" r="1"/>
                                         </svg>
 
-                                        <span>
-                                            <?php echo esc_html($button_text); ?>
-                                        </span>
-
-                                        <span aria-hidden="true">→</span>
-
+                                        <span><?php echo esc_html($button_text); ?></span>
                                     </a>
 
                                 </div>
@@ -363,34 +311,25 @@ if (function_exists('wc_get_products')) {
                             <!-- PRODUCT DETAILS -->
                             <div class="flex flex-1 flex-col pt-3 sm:pt-4">
 
-
-                                <!-- PRODUCT RATING -->
-                                <div class="mb-2 flex min-h-5 flex-wrap items-center gap-1.5 text-[11px] sm:text-sm">
+                                <!-- RATING -->
+                                <div class="mb-2 flex min-h-5 flex-wrap items-center gap-1.5 text-[11px] sm:text-xs">
 
                                     <?php if ($review_count > 0) : ?>
 
-                                        <?php
-                                        $rating_html = wc_get_rating_html(
-                                            $rating,
-                                            $review_count
-                                        );
-                                        ?>
-
-                                        <?php if ($rating_html) : ?>
-
-                                            <span class="ds-loved-rating inline-flex items-center">
-                                                <?php echo wp_kses_post($rating_html); ?>
-                                            </span>
-
-                                        <?php endif; ?>
+                                        <span class="inline-flex items-center [&_.star-rating]:m-0 [&_.star-rating]:text-[#D4A43A]">
+                                            <?php
+                                            echo wp_kses_post(
+                                                wc_get_rating_html($rating, $review_count)
+                                            );
+                                            ?>
+                                        </span>
 
                                         <span class="font-semibold text-[#342344]">
                                             <?php echo esc_html(number_format_i18n($rating, 1)); ?>
                                         </span>
 
                                         <span class="text-[#78658C]">
-                                            (<?php echo esc_html(number_format_i18n($review_count)); ?>
-                                            <?php echo $review_count === 1 ? 'Review' : 'Reviews'; ?>)
+                                            (<?php echo esc_html(number_format_i18n($review_count)); ?>)
                                         </span>
 
                                     <?php else : ?>
@@ -403,35 +342,26 @@ if (function_exists('wc_get_products')) {
 
                                 </div>
 
-
-                                <!-- PRODUCT NAME -->
+                                <!-- NAME -->
                                 <h3 class="line-clamp-2 min-h-[2.8em] text-[13px] font-semibold leading-[1.4] text-[#342344] sm:text-base sm:leading-6">
-
                                     <a
                                         href="<?php echo esc_url($product_url); ?>"
                                         class="transition-colors hover:text-[#6D28D9]"
                                     >
                                         <?php echo esc_html($product_name); ?>
                                     </a>
-
                                 </h3>
 
-
-                                <!-- PRODUCT PRICE -->
+                                <!-- PRICE -->
                                 <div class="mt-2 flex min-h-7 flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-extrabold text-[#2E1065] sm:text-lg [&_del]:text-xs [&_del]:font-normal [&_del]:text-[#A89BAF] [&_ins]:text-[#2E1065] [&_ins]:no-underline">
-
                                     <?php echo wp_kses_post($product->get_price_html()); ?>
 
                                     <?php if ($discount > 0) : ?>
-
-                                        <span class="bg-[#F0E8F7] px-1.5 py-0.5 text-[10px] font-bold text-[#6D28D9] sm:text-xs">
+                                        <span class="rounded-lg bg-[#F0E8F7] px-1.5 py-0.5 text-[10px] font-bold text-[#6D28D9] sm:text-xs">
                                             SAVE <?php echo esc_html($discount); ?>%
                                         </span>
-
                                     <?php endif; ?>
-
                                 </div>
-
 
                                 <!-- MOBILE ADD TO CART BELOW PRICE -->
                                 <div class="mt-3 md:hidden">
@@ -441,32 +371,17 @@ if (function_exists('wc_get_products')) {
                                         data-quantity="1"
                                         data-product_id="<?php echo esc_attr($product_id); ?>"
                                         data-product_sku="<?php echo esc_attr($product->get_sku()); ?>"
-                                        class="<?php echo esc_attr(implode(' ', $button_classes)); ?> !flex !min-h-[46px] !w-full !items-center !justify-center !gap-2 !border !border-[#6D28D9] !bg-[#6D28D9] !px-4 !py-3 !text-xs !font-bold !tracking-wide !text-white !no-underline !shadow-[0_5px_15px_rgba(109,40,217,0.16)] !transition-all active:!scale-[0.98] hover:!border-[#2E1065] hover:!bg-[#2E1065] hover:!text-white"
+                                        class="<?php echo esc_attr($button_class_string); ?> !flex !min-h-[43px] !w-full !items-center !justify-center !gap-2 !rounded-lg !border !border-[#6D28D9] !bg-[#6D28D9] !px-3 !py-2.5 !text-xs !font-bold !tracking-wide !text-white !no-underline !shadow-sm !transition-colors active:!bg-[#2E1065] hover:!bg-[#2E1065] hover:!text-white"
                                         rel="nofollow"
                                         aria-label="<?php echo esc_attr($button_text . ' - ' . $product_name); ?>"
                                     >
-
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            class="size-4"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="1.8"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
+                                        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 2-1.6L22 7H6"/>
                                             <circle cx="10" cy="21" r="1"/>
                                             <circle cx="19" cy="21" r="1"/>
                                         </svg>
 
-                                        <span>
-                                            <?php echo esc_html($button_text); ?>
-                                        </span>
-
-                                        <span aria-hidden="true">→</span>
-
+                                        <span><?php echo esc_html($button_text); ?></span>
                                     </a>
 
                                 </div>
@@ -481,12 +396,10 @@ if (function_exists('wc_get_products')) {
 
             </div>
 
-
-            <!-- CAROUSEL PROGRESS -->
+            <!-- PROGRESS -->
             <div class="mt-5 h-[3px] w-full overflow-hidden bg-[#F0E8F7]">
                 <span class="ds-loved-progress-bar block h-full w-0 bg-[#6D28D9] transition-all duration-150"></span>
             </div>
-
 
             <!-- MOBILE FOOTER -->
             <div class="mt-3 flex items-center justify-between sm:hidden">
@@ -519,7 +432,6 @@ if (function_exists('wc_get_products')) {
 
 <script>
 (function () {
-
     'use strict';
 
     function initDsLovedCarousel() {
@@ -545,10 +457,7 @@ if (function_exists('wc_get_products')) {
             var reducedMotion = window.matchMedia &&
                 window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-
-            /* CARD SCROLL DISTANCE */
             function getStep() {
-
                 var card = track.querySelector('.ds-loved-card');
 
                 if (!card) {
@@ -556,16 +465,12 @@ if (function_exists('wc_get_products')) {
                 }
 
                 var styles = window.getComputedStyle(track);
-
                 var gap = parseFloat(styles.columnGap || styles.gap) || 0;
 
                 return card.getBoundingClientRect().width + gap;
             }
 
-
-            /* UPDATE CONTROLS */
             function updateControls() {
-
                 var maxScroll = Math.max(
                     0,
                     viewport.scrollWidth - viewport.clientWidth
@@ -577,7 +482,6 @@ if (function_exists('wc_get_products')) {
                 );
 
                 previous.disabled = current <= 2;
-
                 next.disabled = maxScroll <= 2 || current >= maxScroll - 2;
 
                 progress.style.width = maxScroll > 2
@@ -585,69 +489,44 @@ if (function_exists('wc_get_products')) {
                     : '100%';
             }
 
-
-            /* PREVIOUS */
             previous.addEventListener('click', function () {
-
                 viewport.scrollBy({
                     left: -getStep(),
                     behavior: reducedMotion ? 'auto' : 'smooth'
                 });
-
             });
 
-
-            /* NEXT */
             next.addEventListener('click', function () {
-
                 viewport.scrollBy({
                     left: getStep(),
                     behavior: reducedMotion ? 'auto' : 'smooth'
                 });
-
             });
 
-
-            /* SCROLL */
             viewport.addEventListener('scroll', updateControls, {
                 passive: true
             });
 
-
-            /* RESIZE */
             window.addEventListener('resize', updateControls, {
                 passive: true
             });
 
-
-            /* OBSERVE LAYOUT CHANGES */
             if ('ResizeObserver' in window) {
-
                 var observer = new ResizeObserver(updateControls);
-
                 observer.observe(viewport);
                 observer.observe(track);
             }
 
-
             requestAnimationFrame(updateControls);
-
         });
     }
 
-
     if (document.readyState === 'loading') {
-
-        document.addEventListener(
-            'DOMContentLoaded',
-            initDsLovedCarousel,
-            { once: true }
-        );
-
+        document.addEventListener('DOMContentLoaded', initDsLovedCarousel, {
+            once: true
+        });
     } else {
-
         initDsLovedCarousel();
-
     }
 
 })();

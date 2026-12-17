@@ -2,12 +2,6 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-?>
-
-<?php
-/* =========================================
-   DR SAFFRON FINAL SHOPPING CTA
-========================================= */
 
 $ds_final_shop_url = function_exists('wc_get_page_permalink')
     ? wc_get_page_permalink('shop')
@@ -16,614 +10,98 @@ $ds_final_shop_url = function_exists('wc_get_page_permalink')
 if (empty($ds_final_shop_url)) {
     $ds_final_shop_url = home_url('/shop/');
 }
-
-
-/* =========================================
-   GET FEATURED PRODUCT IMAGE
-========================================= */
-
-$ds_final_product = null;
-
-if (function_exists('wc_get_products')) {
-
-    // First preference: featured product
-    $ds_final_products = wc_get_products([
-        'status'   => 'publish',
-        'limit'    => 1,
-        'featured' => true,
-        'orderby'  => 'menu_order',
-        'order'    => 'ASC',
-    ]);
-
-    // Fallback: latest product
-    if (empty($ds_final_products)) {
-
-        $ds_final_products = wc_get_products([
-            'status'  => 'publish',
-            'limit'   => 1,
-            'orderby' => 'date',
-            'order'   => 'DESC',
-        ]);
-    }
-
-    if (!empty($ds_final_products)) {
-        $ds_final_product = $ds_final_products[0];
-    }
-}
-
 ?>
 
-<!-- =========================================
-     DR SAFFRON FINAL SHOPPING CTA
-========================================= -->
+<!-- DR SAFFRON MODERN FINAL CTA -->
 
-<section class="ds-final-cta-section">
+<section class="w-full bg-[#EDECFA] px-4 py-10 sm:px-6 lg:px-8">
 
-    <div class="ds-final-cta-container">
+    <div class="relative mx-auto max-w-[1250px] overflow-hidden rounded-2xl bg-[#49327F] px-6 py-9 sm:px-10 sm:py-11 lg:px-14">
 
-        <div class="ds-final-cta-content">
+        <!-- BACKGROUND DECORATION -->
 
-            <!-- EYEBROW -->
-            <span class="ds-final-cta-eyebrow">
-                YOUR SKIN. YOUR RITUAL. YOUR GLOW.
-            </span>
+        <div class="pointer-events-none absolute -right-20 -top-32 size-[330px] rounded-full border border-white/[0.10]"></div>
+        <div class="pointer-events-none absolute -right-5 -top-16 size-[230px] rounded-full border border-white/[0.10]"></div>
+        <div class="pointer-events-none absolute -bottom-28 right-[20%] size-[240px] rounded-full bg-[#D4A43A]/10 blur-3xl"></div>
 
+        <div class="relative z-10 grid grid-cols-1 items-center gap-8 md:grid-cols-[1fr_auto] md:gap-10">
 
-            <!-- MAIN HEADING -->
-            <h2 class="ds-final-cta-title">
-                Your Daily Skincare
-                <span>Ritual Starts Here.</span>
-            </h2>
+            <!-- LEFT CONTENT -->
 
+            <div class="max-w-[690px] text-center md:text-left">
 
-            <!-- DESCRIPTION -->
-            <p class="ds-final-cta-description">
-                Give your skin the attention it deserves.
-                Discover thoughtfully crafted skincare essentials
-                and find the formulas that feel right for you.
-            </p>
+                <!-- EYEBROW -->
 
+                <div class="mb-4 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.08] px-3.5 py-2">
 
-            <!-- SHOP BUTTON -->
-            <div class="ds-final-cta-actions">
+                    <span class="size-1.5 rounded-full bg-[#D4A43A]"></span>
+
+                    <span class="text-[9px] font-bold uppercase tracking-[2px] text-[#E9DDFB]">
+                        YOUR SKINCARE JOURNEY STARTS HERE
+                    </span>
+
+                </div>
+
+                <!-- HEADING -->
+
+                <h2 class="m-0 font-serif text-[36px] font-medium leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[58px]">
+                    Your Daily Skincare
+                    <span class="block text-[#DCC9FF]">Ritual Starts Here.</span>
+                </h2>
+
+                <!-- DESCRIPTION -->
+
+                <p class="mx-auto mt-4 max-w-[540px] text-[12px] leading-[1.8] text-white/75 sm:text-sm md:mx-0">
+                    Give your skin the attention it deserves. Discover thoughtfully crafted skincare essentials and find the formulas that feel right for you.
+                </p>
+
+            </div>
+
+            <!-- RIGHT CTA -->
+
+            <div class="flex flex-col items-center justify-center md:items-end">
 
                 <a
                     href="<?php echo esc_url($ds_final_shop_url); ?>"
-                    class="ds-final-cta-button"
+                    class="group inline-flex min-h-[46px] items-center justify-center gap-5 rounded-lg bg-white px-6 py-2.5 text-[11px] font-extrabold tracking-wide text-[#49327F] no-underline shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#EDECFA] hover:shadow-xl sm:min-h-[50px] sm:px-7 sm:text-xs"
                 >
 
                     <span>Explore All Products</span>
 
-                    <span class="ds-final-cta-arrow" aria-hidden="true">
-                        →
+                    <span class="flex size-6 items-center justify-center rounded-full bg-[#EDECFA] transition-all duration-300 group-hover:translate-x-1 group-hover:bg-[#5B40A1] group-hover:text-white">
+
+                        <svg
+                            class="size-3.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            aria-hidden="true"
+                        >
+                            <path d="M5 12h14M13 5l7 7-7 7"/>
+                        </svg>
+
                     </span>
 
                 </a>
 
+                <span class="mt-3 text-[10px] font-medium tracking-wide text-white/60">
+                    A little self-care goes a long way.
+                </span>
+
             </div>
-
-
-            <!-- SUPPORTING TEXT -->
-            <span class="ds-final-cta-note">
-                A little self-care goes a long way.
-            </span>
 
         </div>
 
+        <!-- BOTTOM ACCENT -->
 
-        <!-- =================================
-             PRODUCT VISUAL
-        ================================== -->
+        <div class="relative z-10 mt-8 flex items-center gap-2">
 
+            <span class="h-[2px] w-9 rounded-full bg-[#D4A43A]"></span>
+            <span class="h-px w-16 bg-white/20"></span>
+
+        </div>
 
     </div>
 
 </section>
-
-
-<style>
-
-/* =========================================
-   DR SAFFRON FINAL CTA
-========================================= */
-
-.ds-final-cta-section,
-.ds-final-cta-section * {
-    box-sizing: border-box;
-}
-
-.ds-final-cta-section {
-    position: relative;
-    width: 100%;
-    margin: 0;
-    padding: 75px 25px;
-    overflow: hidden;
-
-    background:
-        radial-gradient(
-            circle at 82% 45%,
-            rgba(151, 64, 219, 0.42),
-            transparent 36%
-        ),
-        linear-gradient(
-            115deg,
-            #280044 0%,
-            #35005e 55%,
-            #4c1675 100%
-        );
-}
-
-
-/* =========================================
-   MAIN CONTAINER
-========================================= */
-
-.ds-final-cta-container {
-    position: relative;
-    z-index: 2;
-
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: center;
-    gap: 55px;
-
-    width: 100%;
-    max-width: 1250px;
-    margin: 0 auto;
-}
-
-
-/* =========================================
-   CONTENT
-========================================= */
-
-.ds-final-cta-content {
-    width: 100%;
-    max-width: 640px;
-}
-
-
-/* EYEBROW */
-
-.ds-final-cta-eyebrow {
-    display: inline-block;
-    margin-bottom: 19px;
-
-    color: #e0befa;
-
-    font-family: 'Manrope', sans-serif;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-}
-
-
-/* HEADING */
-
-.ds-final-cta-title {
-    margin: 0;
-    padding: 0;
-
-    color: #ffffff;
-
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(42px, 5vw, 64px);
-    font-weight: 400;
-    line-height: 1.12;
-    letter-spacing: -0.5px;
-}
-
-.ds-final-cta-title span {
-    display: block;
-    color: #d9b2fa;
-}
-
-
-/* DESCRIPTION */
-
-.ds-final-cta-description {
-    max-width: 500px;
-    margin: 22px 0 0;
-
-    color: #e1d0ed;
-
-    font-family: 'Manrope', sans-serif;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.9;
-}
-
-
-/* =========================================
-   BUTTON
-========================================= */
-
-.ds-final-cta-actions {
-    display: flex;
-    align-items: center;
-    margin-top: 30px;
-}
-
-.ds-final-cta-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
-
-    min-height: 53px;
-    padding: 13px 23px;
-
-    border: 1px solid #ffffff;
-    border-radius: 7px;
-
-    background: #ffffff;
-    color: #35005e;
-
-    font-family: 'Manrope', sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-
-    text-decoration: none !important;
-
-    transition:
-        background 0.3s ease,
-        color 0.3s ease,
-        transform 0.3s ease,
-        border-color 0.3s ease;
-}
-
-.ds-final-cta-button:hover {
-    background: #9740db;
-    border-color: #9740db;
-    color: #ffffff;
-    transform: translateY(-3px);
-}
-
-.ds-final-cta-arrow {
-    font-size: 21px;
-    line-height: 1;
-    transition: transform 0.3s ease;
-}
-
-.ds-final-cta-button:hover .ds-final-cta-arrow {
-    transform: translateX(5px);
-}
-
-
-/* SUPPORTING TEXT */
-
-.ds-final-cta-note {
-    display: block;
-    margin-top: 22px;
-
-    color: #cba5f0;
-
-    font-family: 'Manrope', sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.3px;
-}
-
-
-/* =========================================
-   PRODUCT IMAGE VISUAL
-========================================= */
-
-.ds-final-cta-visual {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    min-height: 440px;
-}
-
-
-/* SOFT BACKGROUND GLOW */
-
-.ds-final-cta-glow {
-    position: absolute;
-
-    width: 340px;
-    height: 340px;
-
-    border-radius: 50%;
-
-    background: radial-gradient(
-        circle,
-        rgba(203, 165, 240, 0.36),
-        rgba(151, 64, 219, 0.08) 60%,
-        transparent 75%
-    );
-
-    filter: blur(8px);
-}
-
-
-/* PRODUCT IMAGE AREA */
-
-.ds-final-cta-product {
-    position: relative;
-    z-index: 2;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    max-width: 420px;
-    height: 420px;
-
-    transition: transform 0.5s ease;
-}
-
-.ds-final-cta-product:hover {
-    transform: translateY(-7px);
-}
-
-.ds-final-cta-product a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    height: 100%;
-}
-
-.ds-final-cta-image {
-    display: block;
-
-    width: 100% !important;
-    height: 100% !important;
-
-    max-width: 100% !important;
-    max-height: 100% !important;
-
-    margin: 0 !important;
-    padding: 20px;
-
-    border: none !important;
-
-    object-fit: contain !important;
-    object-position: center;
-
-    filter: drop-shadow(
-        0 22px 28px rgba(0, 0, 0, 0.23)
-    );
-}
-
-
-/* =========================================
-   DECORATIVE ELEMENTS
-========================================= */
-
-.ds-final-cta-decoration {
-    position: absolute;
-    z-index: 1;
-
-    border-radius: 50%;
-
-    border: 1px solid rgba(224, 190, 250, 0.20);
-
-    pointer-events: none;
-}
-
-.ds-final-cta-decoration-one {
-    width: 410px;
-    height: 410px;
-}
-
-.ds-final-cta-decoration-two {
-    width: 475px;
-    height: 475px;
-
-    border-color: rgba(224, 190, 250, 0.10);
-}
-
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media screen and (max-width: 1024px) {
-
-    .ds-final-cta-section {
-        padding: 65px 24px;
-    }
-
-    .ds-final-cta-container {
-        gap: 25px;
-    }
-
-    .ds-final-cta-title {
-        font-size: 46px;
-    }
-
-    .ds-final-cta-visual {
-        min-height: 350px;
-    }
-
-    .ds-final-cta-product {
-        height: 350px;
-    }
-
-    .ds-final-cta-glow {
-        width: 280px;
-        height: 280px;
-    }
-
-    .ds-final-cta-decoration-one {
-        width: 330px;
-        height: 330px;
-    }
-
-    .ds-final-cta-decoration-two {
-        width: 380px;
-        height: 380px;
-    }
-
-}
-
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media screen and (max-width: 767px) {
-
-    .ds-final-cta-section {
-        padding: 55px 20px 45px;
-
-        background:
-            radial-gradient(
-                circle at 50% 75%,
-                rgba(151, 64, 219, 0.32),
-                transparent 45%
-            ),
-            linear-gradient(
-                145deg,
-                #280044,
-                #35005e 65%,
-                #4c1675
-            );
-    }
-
-    .ds-final-cta-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 22px;
-
-        text-align: center;
-    }
-
-
-    /* CONTENT */
-
-    .ds-final-cta-content {
-        max-width: 450px;
-    }
-
-    .ds-final-cta-eyebrow {
-        margin-bottom: 13px;
-        font-size: 9px;
-        letter-spacing: 1.7px;
-    }
-
-    .ds-final-cta-title {
-        font-size: clamp(36px, 9vw, 47px);
-        line-height: 1.13;
-    }
-
-    .ds-final-cta-description {
-        max-width: 340px;
-        margin: 14px auto 0;
-
-        font-size: 12px;
-        line-height: 1.8;
-    }
-
-
-    /* BUTTON */
-
-    .ds-final-cta-actions {
-        justify-content: center;
-        margin-top: 22px;
-    }
-
-    .ds-final-cta-button {
-        min-height: 47px;
-        padding: 11px 19px;
-        gap: 17px;
-        font-size: 11px;
-    }
-
-    .ds-final-cta-note {
-        margin-top: 15px;
-        font-size: 10px;
-    }
-
-
-    /* PRODUCT IMAGE */
-
-    .ds-final-cta-visual {
-        width: 100%;
-        min-height: 270px;
-        margin-top: 3px;
-    }
-
-    .ds-final-cta-product {
-        width: 100%;
-        max-width: 300px;
-        height: 290px;
-    }
-
-    .ds-final-cta-image {
-        padding: 12px;
-    }
-
-    .ds-final-cta-glow {
-        width: 230px;
-        height: 230px;
-    }
-
-    .ds-final-cta-decoration-one {
-        width: 270px;
-        height: 270px;
-    }
-
-    .ds-final-cta-decoration-two {
-        width: 320px;
-        height: 320px;
-    }
-
-}
-
-
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
-@media screen and (max-width: 380px) {
-
-    .ds-final-cta-section {
-        padding: 47px 17px 38px;
-    }
-
-    .ds-final-cta-title {
-        font-size: 34px;
-    }
-
-    .ds-final-cta-description {
-        font-size: 11px;
-    }
-
-    .ds-final-cta-visual {
-        min-height: 245px;
-    }
-
-    .ds-final-cta-product {
-        height: 255px;
-    }
-
-}
-
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .ds-final-cta-product,
-    .ds-final-cta-button,
-    .ds-final-cta-arrow {
-        transition: none;
-    }
-
-}
-
-</style>

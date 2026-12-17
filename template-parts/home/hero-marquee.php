@@ -12,14 +12,14 @@ $hero_mobile  = $theme_uri . '/assets/images/hero-mobile1.png';
 $shop_url = home_url('/shop/');
 ?>
 
-<!-- DR SAFFRON HERO -->
-<section class="w-full overflow-hidden bg-[#FAF7FF]">
+<!-- DR SAFFRON MODERN HERO -->
+<section class="relative isolate w-full overflow-hidden bg-[#EDECFA]">
 
     <!-- RESPONSIVE CLICKABLE HERO IMAGE -->
     <a
         href="<?php echo esc_url($shop_url); ?>"
-        aria-label="Explore Dr. Saffron shop"
-        class="group relative block w-full cursor-pointer overflow-hidden"
+        aria-label="Explore Dr. Saffron products"
+        class="group relative block w-full overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#5B40A1]"
     >
 
         <picture class="block w-full">
@@ -36,59 +36,103 @@ $shop_url = home_url('/shop/');
                 alt="Dr. Saffron skincare collection"
                 fetchpriority="high"
                 decoding="async"
-                class="block h-auto w-full max-w-full object-contain transition duration-500 ease-out motion-reduce:transition-none md:group-hover:brightness-[0.98]"
+                class="block h-auto w-full max-w-full object-contain"
             >
 
         </picture>
 
+        <!-- VERY SUBTLE HOVER FEEDBACK -->
+        <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 bg-[#5B40A1] opacity-0 transition-opacity duration-300 group-hover:opacity-[0.025]"
+        ></span>
+
     </a>
 
 
-    <!-- PREMIUM MARQUEE STRIP -->
-    <div class="relative w-full overflow-hidden border-y border-[#D4A43A]/40 bg-[#2E1065] text-white">
+    <!-- MODERN MARQUEE -->
+    <div class="relative w-full overflow-hidden border-y border-[#D4A43A]/35 bg-[#5B40A1] text-white">
 
-        <!-- GOLD ACCENT -->
-        <div class="h-[2px] w-full bg-gradient-to-r from-[#2E1065] via-[#D4A43A] to-[#2E1065]"></div>
+        <!-- GOLD TOP ACCENT -->
+        <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-[#D4A43A] to-transparent"></div>
 
-        <div class="flex w-max animate-[ds-ticker-scroll_30s_linear_infinite] items-center motion-reduce:animate-none hover:[animation-play-state:paused]">
+        <!-- MARQUEE TRACK -->
+        <div class="flex w-max animate-[ds-ticker-scroll_32s_linear_infinite] items-center motion-reduce:animate-none hover:[animation-play-state:paused]">
 
             <?php for ($i = 0; $i < 2; $i++) : ?>
 
                 <div
-                    class="flex shrink-0 items-center gap-6 px-4 py-3.5 sm:gap-10 sm:px-7 sm:py-4"
+                    class="flex shrink-0 items-center gap-5 px-4 py-3 sm:gap-9 sm:px-7 sm:py-3.5 lg:gap-12 lg:px-10"
                     <?php echo $i === 1 ? 'aria-hidden="true"' : ''; ?>
                 >
 
-                    <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[1.5px] sm:text-xs sm:tracking-[2px]">
-                        <span class="mr-2 text-[#D4A43A]">✦</span>
+                    <!-- ITEM 1 -->
+                    <span class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[9px] font-bold uppercase tracking-[1.3px] sm:text-[11px] sm:tracking-[1.8px]">
+
+                        <span class="text-[#EDECFA]">✦</span>
+
                         Saffron Inspired Skincare
+
                     </span>
 
-                    <span class="text-sm text-[#D4A43A]">✧</span>
 
-                    <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[1.5px] sm:text-xs sm:tracking-[2px]">
+                    <!-- SEPARATOR -->
+                    <span class="shrink-0 text-sm text-[#D4A43A]">✧</span>
+
+
+                    <!-- ITEM 2 -->
+                    <span class="shrink-0 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[1.3px] sm:text-[11px] sm:tracking-[1.8px]">
+
                         Your Skin Deserves Daily Care
+
                     </span>
 
-                    <span class="text-sm text-[#D4A43A]">✧</span>
 
-                    <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[1.5px] sm:text-xs sm:tracking-[2px]">
+                    <!-- SEPARATOR -->
+                    <span class="shrink-0 text-sm text-[#D4A43A]">✧</span>
+
+
+                    <!-- ITEM 3 -->
+                    <span class="shrink-0 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[1.3px] sm:text-[11px] sm:tracking-[1.8px]">
+
                         Discover Your Skincare Essentials
+
                     </span>
 
-                    <span class="text-sm text-[#D4A43A]">✧</span>
 
-                    <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[1.5px] sm:text-xs sm:tracking-[2px]">
+                    <!-- SEPARATOR -->
+                    <span class="shrink-0 text-sm text-[#D4A43A]">✧</span>
+
+
+                    <!-- ITEM 4 -->
+                    <span class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[1.3px] sm:text-[11px] sm:tracking-[1.8px]">
+
                         Premium Skincare For Your Skin
+
+                        <span class="text-[#EDECFA]">✦</span>
+
                     </span>
 
-                    <span class="text-sm text-[#D4A43A]">✧</span>
+
+                    <!-- LIMITED OFFER -->
+                    <span class="shrink-0 text-sm text-[#D4A43A]">✧</span>
+
+                    <span class="shrink-0 whitespace-nowrap text-[9px] font-bold uppercase tracking-[1.3px] sm:text-[11px] sm:tracking-[1.8px]">
+
+                        5% OFF — Limited Offer
+
+                    </span>
+
+                    <span class="shrink-0 text-sm text-[#D4A43A]">✧</span>
 
                 </div>
 
             <?php endfor; ?>
 
         </div>
+
+        <!-- GOLD BOTTOM ACCENT -->
+        <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-[#D4A43A]/70 to-transparent"></div>
 
     </div>
 

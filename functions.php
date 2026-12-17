@@ -4,6 +4,9 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/**
+ * Theme setup.
+ */
 function drsaffron_custom_setup() {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
@@ -17,13 +20,11 @@ function drsaffron_custom_setup() {
 }
 add_action('after_setup_theme', 'drsaffron_custom_setup');
 
-
-
+/**
+ * Enqueue theme assets.
+ */
 function drsaffron_custom_assets() {
-
-    $theme_version = wp_get_theme()->get('Version');
-
-    // Compiled Tailwind CSS
+    // Compiled Tailwind CSS.
     $tailwind_file = get_template_directory() . '/assets/css/tailwind.css';
 
     if (file_exists($tailwind_file)) {
@@ -35,7 +36,7 @@ function drsaffron_custom_assets() {
         );
     }
 
-    // Main WordPress theme stylesheet
+    // Main WordPress theme stylesheet.
     $style_file = get_stylesheet_directory() . '/style.css';
 
     if (file_exists($style_file)) {
@@ -47,7 +48,7 @@ function drsaffron_custom_assets() {
         );
     }
 
-    // Theme JavaScript
+    // Theme JavaScript.
     $js_file = get_template_directory() . '/assets/js/storefront.js';
 
     if (file_exists($js_file)) {
@@ -63,16 +64,12 @@ function drsaffron_custom_assets() {
 add_action('wp_enqueue_scripts', 'drsaffron_custom_assets');
 
 
-
-
 /**
- * Dr. Saffron — Global branded page loader
- * Works across all frontend pages.
+ * Dr. Saffron — global branded page loader.
+ * Uses assets/images/logo.png with an animated ring.
  */
 
 // 1. Loader styles and early loading state.
-add_action('wp_head', 'drsaffron_global_loader_head', 1);
-
 function drsaffron_global_loader_head() {
     if (is_admin()) {
         return;
@@ -86,7 +83,7 @@ function drsaffron_global_loader_head() {
             display: grid;
             place-items: center;
             padding: 24px;
-            background: #FAF7FF;
+            background: #EDECFA;
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
@@ -105,46 +102,129 @@ function drsaffron_global_loader_head() {
             pointer-events: none;
         }
 
-        #ds-global-page-loader .ds-loader-content {
+        #ds-global-page-loader .ds-loader-widget {
+            display: flex;
+            width: min(100%, 280px);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 28px 26px;
+            border: 1px solid rgba(91, 64, 161, .10);
+            border-radius: 24px;
+            background: rgba(255, 255, 255, .82);
+            box-shadow: 0 18px 55px rgba(52, 35, 68, .08);
             text-align: center;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        #ds-global-page-loader .ds-loader-logo-wrap {
+            position: relative;
+            display: grid;
+            width: 96px;
+            height: 96px;
+            flex: 0 0 96px;
+            place-items: center;
+            margin: 0 auto 21px;
+        }
+
+        /* Animated spinner ring around the brand logo. */
+        #ds-global-page-loader .ds-loader-logo-wrap::before {
+            position: absolute;
+            inset: 0;
+            border: 2px solid #E6E0F1;
+            border-top-color: #5B40A1;
+            border-right-color: #BDA7E7;
+            border-radius: 50%;
+            content: "";
+            animation: ds-global-spin .9s linear infinite;
+        }
+
+        #ds-global-page-loader .ds-loader-logo {
+            display: block;
+            width: 70px;
+            height: 70px;
+            max-width: 70px;
+            max-height: 70px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            object-fit: contain;
+            animation: ds-global-logo-pulse 1.8s ease-in-out infinite;
         }
 
         #ds-global-page-loader .ds-loader-brand {
-            color: #2E1065;
-            font: 400 29px/1.1 Georgia, serif;
+            margin: 0;
+            color: #342344;
+            font: 400 25px/1.15 Georgia, serif;
             letter-spacing: -.025em;
         }
 
         #ds-global-page-loader .ds-loader-subtitle {
-            margin-top: 10px;
+            margin-top: 9px;
             color: #78658C;
-            font: 700 9px/1.5 Manrope, sans-serif;
-            letter-spacing: .2em;
+            font: 400 9px/1.6 "Avenir Next", Avenir, sans-serif;
+            letter-spacing: .16em;
             text-transform: uppercase;
         }
 
-        #ds-global-page-loader .ds-loader-spinner {
-            width: 36px;
-            height: 36px;
-            margin: 0 auto 20px;
-            border: 2px solid #E9DDF5;
-            border-top-color: #6D28D9;
-            border-right-color: #6D28D9;
-            border-radius: 50%;
-            animation: ds-global-spin .8s linear infinite;
+        #ds-global-page-loader .ds-loader-progress {
+            width: 112px;
+            height: 2px;
+            margin-top: 19px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #E7E0F1;
+        }
+
+        #ds-global-page-loader .ds-loader-progress::after {
+            display: block;
+            width: 42%;
+            height: 100%;
+            border-radius: inherit;
+            background: #5B40A1;
+            content: "";
+            animation: ds-global-progress 1.35s ease-in-out infinite;
         }
 
         @keyframes ds-global-spin {
             to { transform: rotate(360deg); }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            #ds-global-page-loader {
-                transition: none;
+        @keyframes ds-global-logo-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(.96); }
+        }
+
+        @keyframes ds-global-progress {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(270%); }
+        }
+
+        @media (max-width: 480px) {
+            #ds-global-page-loader .ds-loader-widget {
+                width: min(100%, 250px);
+                padding: 26px 22px 23px;
+                border-radius: 21px;
             }
 
-            #ds-global-page-loader .ds-loader-spinner {
-                animation-duration: 1.8s;
+        
+
+            #ds-global-page-loader .ds-loader-logo {
+                width: 62px;
+                height: 62px;
+                max-width: 62px;
+                max-height: 62px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #ds-global-page-loader,
+            #ds-global-page-loader * {
+                transition: none !important;
+                animation-duration: 1.8s !important;
             }
         }
     </style>
@@ -154,15 +234,16 @@ function drsaffron_global_loader_head() {
     </script>
     <?php
 }
+add_action('wp_head', 'drsaffron_global_loader_head', 1);
 
 
 // 2. Loader HTML at the beginning of the body.
-add_action('wp_body_open', 'drsaffron_global_loader_markup', 1);
-
 function drsaffron_global_loader_markup() {
     if (is_admin()) {
         return;
     }
+
+    $ds_loader_logo = get_template_directory_uri() . '/assets/images/logo.png';
     ?>
     <div
         id="ds-global-page-loader"
@@ -171,21 +252,27 @@ function drsaffron_global_loader_markup() {
         aria-label="Loading Dr. Saffron"
         aria-hidden="false"
     >
-        <div class="ds-loader-content">
-            <div class="ds-loader-spinner" aria-hidden="true"></div>
-            <div class="ds-loader-brand">Dr. Saffron</div>
-            <div class="ds-loader-subtitle">
-                Preparing your skincare ritual
+        <div class="ds-loader-widget">
+            <div class="ds-loader-logo-wrap" aria-hidden="true">
+                <img
+                    class="ds-loader-logo"
+                    src="<?php echo esc_url($ds_loader_logo); ?>"
+                    alt=""
+                    width="70"
+                    height="70"
+                    fetchpriority="high"
+                    decoding="async"
+                >
             </div>
+            
         </div>
     </div>
     <?php
 }
+add_action('wp_body_open', 'drsaffron_global_loader_markup', 1);
 
 
 // 3. Loader behavior.
-add_action('wp_footer', 'drsaffron_global_loader_script', 99);
-
 function drsaffron_global_loader_script() {
     if (is_admin()) {
         return;
@@ -207,7 +294,7 @@ function drsaffron_global_loader_script() {
                 loader.setAttribute('aria-hidden', 'true');
             }
 
-            clearTimeout(failsafe);
+            window.clearTimeout(failsafe);
 
             window.setTimeout(function () {
                 html.classList.remove('ds-global-loaded');
@@ -215,14 +302,19 @@ function drsaffron_global_loader_script() {
         }
 
         function showLoader() {
-            html.classList.remove('ds-global-loaded');
-            html.classList.add('ds-global-loading');
-
-            if (loader) {
-                loader.setAttribute('aria-hidden', 'false');
+            // Keep the loader element in the DOM so it can be reused
+            // for subsequent internal page navigations.
+            if (!loader) {
+                loader = document.getElementById('ds-global-page-loader');
             }
 
-            clearTimeout(failsafe);
+            if (!loader) return;
+
+            html.classList.remove('ds-global-loaded');
+            html.classList.add('ds-global-loading');
+            loader.setAttribute('aria-hidden', 'false');
+
+            window.clearTimeout(failsafe);
             failsafe = window.setTimeout(hideLoader, 10000);
         }
 
@@ -246,7 +338,10 @@ function drsaffron_global_loader_script() {
                 return;
             }
 
-            var link = event.target.closest('a[href]');
+            var target = event.target;
+            var link = target && typeof target.closest === 'function'
+                ? target.closest('a[href]')
+                : null;
 
             if (!link ||
                 link.hasAttribute('download') ||
@@ -294,13 +389,13 @@ function drsaffron_global_loader_script() {
             }
         });
 
-        // Failsafe.
+        // Failsafe: never leave the page covered indefinitely.
         failsafe = window.setTimeout(hideLoader, 10000);
-
     })();
     </script>
     <?php
 }
+add_action('wp_footer', 'drsaffron_global_loader_script', 99);
 
 
 /**

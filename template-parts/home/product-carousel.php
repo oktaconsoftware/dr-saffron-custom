@@ -533,21 +533,7 @@ if (function_exists('wc_get_products')) {
             </div>
 
 
-            <!-- MOBILE FOOTER -->
-            <div class="mt-3 flex items-center justify-between sm:hidden">
 
-                <a
-                    href="<?php echo esc_url($ds_shop_url); ?>"
-                    class="text-xs font-bold text-[#5B40A1]"
-                >
-                    View all products →
-                </a>
-
-                <span class="text-[9px] font-semibold tracking-wider text-[#78658C]">
-                    SWIPE TO EXPLORE
-                </span>
-
-            </div>
 
         </div>
 

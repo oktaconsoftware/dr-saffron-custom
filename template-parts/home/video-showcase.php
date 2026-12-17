@@ -63,7 +63,7 @@ $ds_video_count = count($ds_video_items);
 <!-- DR SAFFRON INTEGRATED SHOPPABLE VIDEOS -->
 <section
     id="ds-video-stories"
-    class="w-full overflow-hidden bg-[#EDECFA] py-9 sm:py-12 lg:py-16"
+    class="w-full overflow-hidden bg-[#EDECFA] py-1 pb-10"
     aria-label="Dr. Saffron shoppable videos"
 >
 
@@ -71,19 +71,11 @@ $ds_video_count = count($ds_video_items);
 
 
         <!-- SECTION HEADING -->
-        <div class="mb-6 flex items-end justify-between gap-3 sm:mb-8">
+        <div class="mb-4 flex items-end justify-between gap-3 ">
 
             <div class="min-w-0">
 
-                <div class="mb-2 flex items-center gap-2">
-
-                    <span class="size-1.5 rounded-full bg-[#5B40A1]"></span>
-
-                    <span class="text-[9px] font-bold uppercase tracking-[1.7px] text-[#5B40A1] sm:text-[10px]">
-                        DR. SAFFRON
-                    </span>
-
-                </div>
+           
 
                 <h2 class="m-0 font-serif text-[30px] font-normal leading-tight tracking-tight text-[#342344] sm:text-4xl lg:text-[44px]">
                     Watch.
@@ -442,6 +434,46 @@ $ds_video_count = count($ds_video_items);
                 return card.querySelector('.ds-vs-video');
             });
 
+            // CLICK A VIDEO TO ENABLE / DISABLE ITS AUDIO.
+            // Only one video can play with sound at a time.
+            videos.forEach(function (video) {
+                if (!video) return;
+
+                video.style.cursor = 'pointer';
+                video.dataset.dsAudioEnabled = 'false';
+
+                video.addEventListener('click', function () {
+                    var enableAudio = video.dataset.dsAudioEnabled !== 'true';
+
+                    videos.forEach(function (otherVideo) {
+                        if (!otherVideo || otherVideo === video) return;
+
+                        otherVideo.dataset.dsAudioEnabled = 'false';
+                        otherVideo.muted = true;
+                        otherVideo.defaultMuted = true;
+                    });
+
+                    video.dataset.dsAudioEnabled = enableAudio ? 'true' : 'false';
+                    video.muted = !enableAudio;
+                    video.defaultMuted = !enableAudio;
+                    video.playsInline = true;
+
+                    if (enableAudio) {
+                        // Ensure the video is in the loading/visible queue.
+                        enqueueVideo(video);
+
+                        if (video.readyState >= 2) {
+                            var playPromise = video.play();
+                            if (playPromise && typeof playPromise.catch === 'function') {
+                                playPromise.catch(function () {
+                                    // Browser may block audio playback.
+                                });
+                            }
+                        }
+                    }
+                });
+            });
+
             var activeIndex = 0;
             var scrollFrame = null;
 
@@ -465,8 +497,10 @@ $ds_video_count = count($ds_video_items);
 
                 if (video.readyState < 2) return;
 
-                video.muted = true;
-                video.defaultMuted = true;
+                // Keep autoplay muted unless the user explicitly enabled audio.
+                var audioEnabled = video.dataset.dsAudioEnabled === 'true';
+                video.muted = !audioEnabled;
+                video.defaultMuted = !audioEnabled;
                 video.playsInline = true;
 
                 var promise = video.play();

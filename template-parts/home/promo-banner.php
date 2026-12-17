@@ -1,21 +1,29 @@
 <?php
-$ds_promo_banner = get_template_directory_uri() . '/assets/images/promo-banner.png';
+$ds_promo_desktop = get_template_directory_uri() . '/assets/images/promo-banner.png';
+$ds_promo_mobile  = get_template_directory_uri() . '/assets/images/promo-banner-mobile.png';
 ?>
 
-<!-- DR SAFFRON PROMOTIONAL BANNER -->
+<!-- DR SAFFRON FULL WIDTH PROMOTIONAL BANNER -->
 
-<section class="w-full bg-[#EDECFA] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+<section class="m-0 w-full overflow-hidden bg-white p-0 leading-[0]">
 
-    <div class="mx-auto w-full max-w-[1440px] overflow-hidden rounded-xl">
+    <picture class="m-0 block w-full p-0">
 
+        <!-- MOBILE IMAGE -->
+        <source
+            media="(max-width: 767px)"
+            srcset="<?php echo esc_url($ds_promo_mobile); ?>"
+        >
+
+        <!-- DESKTOP IMAGE -->
         <img
-            src="<?php echo esc_url($ds_promo_banner); ?>"
+            src="<?php echo esc_url($ds_promo_desktop); ?>"
             alt="Discover Dr. Saffron skincare collection"
-            class="block h-[160px] w-full object-cover object-center sm:h-[220px] lg:h-[280px] xl:h-[320px]"
+            class="m-0 block h-auto w-full max-w-none rounded-none border-0 p-0"
             loading="lazy"
             decoding="async"
         >
 
-    </div>
+    </picture>
 
 </section>

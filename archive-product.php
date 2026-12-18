@@ -21,7 +21,6 @@ $ds_banner_mobile_path  = get_theme_file_path( 'assets/images/Shop-banner-mobile
 $ds_banner_mobile_uri   = get_theme_file_uri( 'assets/images/Shop-banner-mobile.png' );
 $ds_banner_desktop_exists = file_exists( $ds_banner_desktop_path );
 $ds_banner_mobile_exists  = file_exists( $ds_banner_mobile_path );
-$ds_banner_fallback_uri   = $ds_banner_desktop_exists ? $ds_banner_desktop_uri : $ds_banner_mobile_uri;
 $ds_current_term = null;
 
 if ( is_product_category() ) {
@@ -122,6 +121,22 @@ do_action( 'woocommerce_before_main_content' );
 		border-radius: 0 !important;
 		object-fit: unset !important;
 		box-shadow: none !important;
+	}
+
+	/* Explicitly switch between two separate banner files. */
+	#ds-shop-archive .ds-shop-banner img.ds-shop-banner-desktop {
+		display: block !important;
+	}
+	#ds-shop-archive .ds-shop-banner img.ds-shop-banner-mobile {
+		display: none !important;
+	}
+	@media (max-width: 767px) {
+		#ds-shop-archive .ds-shop-banner img.ds-shop-banner-desktop {
+			display: none !important;
+		}
+		#ds-shop-archive .ds-shop-banner img.ds-shop-banner-mobile {
+			display: block !important;
+		}
 	}
 
 	#ds-shop-archive .ds-shop-inner {
@@ -479,24 +494,28 @@ do_action( 'woocommerce_before_main_content' );
 <main id="ds-shop-archive" aria-label="Dr. Saffron shop">
 	<?php if ( $ds_banner_desktop_exists || $ds_banner_mobile_exists ) : ?>
 		<section class="ds-shop-banner" aria-label="<?php esc_attr_e( 'Dr. Saffron skincare collection', 'drsaffron-custom' ); ?>">
-			<picture>
-				<?php if ( $ds_banner_mobile_exists ) : ?>
-					<source
-						media="(max-width: 767px)"
-						srcset="<?php echo esc_url( $ds_banner_mobile_uri ); ?>"
-						width="800"
-						height="1067"
-					>
-				<?php endif; ?>
+			<?php if ( $ds_banner_desktop_exists ) : ?>
 				<img
-					src="<?php echo esc_url( $ds_banner_fallback_uri ); ?>"
-					alt="<?php esc_attr_e( 'Explore the Dr. Saffron skincare collection', 'drsaffron-custom' ); ?>"
+					class="ds-shop-banner-desktop"
+					src="<?php echo esc_url( $ds_banner_desktop_uri . '?ver=' . (string) filemtime( $ds_banner_desktop_path ) ); ?>"
+					alt="<?php esc_attr_e( 'Dr. Saffron skincare collection', 'drsaffron-custom' ); ?>"
 					width="1920"
 					height="720"
 					fetchpriority="high"
 					decoding="async"
 				>
-			</picture>
+			<?php endif; ?>
+			<?php if ( $ds_banner_mobile_exists ) : ?>
+				<img
+					class="ds-shop-banner-mobile"
+					src="<?php echo esc_url( $ds_banner_mobile_uri . '?ver=' . (string) filemtime( $ds_banner_mobile_path ) ); ?>"
+					alt="<?php esc_attr_e( 'Dr. Saffron skincare collection', 'drsaffron-custom' ); ?>"
+					width="800"
+					height="1067"
+					loading="eager"
+					decoding="async"
+				>
+			<?php endif; ?>
 		</section>
 	<?php endif; ?>
 

@@ -15,8 +15,8 @@ if ( ! function_exists( 'WC' ) ) {
 	return;
 }
 
-$ds_banner_desktop_path = get_theme_file_path( 'assets/images/Shop-banner.png' );
-$ds_banner_desktop_uri  = get_theme_file_uri( 'assets/images/Shop-banner.png' );
+$ds_banner_desktop_path = get_theme_file_path( 'assets/images/Shop-banner1.png' );
+$ds_banner_desktop_uri  = get_theme_file_uri( 'assets/images/Shop-banner1.png' );
 $ds_banner_mobile_path  = get_theme_file_path( 'assets/images/Shop-banner-mobile.png' );
 $ds_banner_mobile_uri   = get_theme_file_uri( 'assets/images/Shop-banner-mobile.png' );
 $ds_banner_desktop_exists = file_exists( $ds_banner_desktop_path );

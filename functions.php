@@ -410,3 +410,79 @@ add_action('wp', function () {
         );
     }
 }, 20);
+
+
+/**
+ * Hide WooCommerce added-to-cart success message
+ * on single product pages only.
+ */
+/**
+ * Remove WooCommerce "Added to cart" notification
+ * on single product pages only.
+ */
+add_action('wp_footer', function () {
+
+    if (!is_product()) {
+        return;
+    }
+    ?>
+    <script>
+    (function () {
+        'use strict';
+
+        function removeCartSuccessNotices(root) {
+            var selectors = [
+                '.woocommerce-message',
+                '.wc-block-components-notice-banner.is-success'
+            ].join(',');
+
+            var notices = [];
+
+            if (root && root.nodeType === 1 && root.matches(selectors)) {
+                notices.push(root);
+            }
+
+            if (root && root.querySelectorAll) {
+                notices = notices.concat(
+                    Array.from(root.querySelectorAll(selectors))
+                );
+            }
+
+            notices.forEach(function (notice) {
+                var message = (notice.textContent || '').toLowerCase();
+
+                if (
+                    message.includes('added to your cart') ||
+                    message.includes('added to the cart')
+                ) {
+                    notice.remove();
+                }
+            });
+        }
+
+        // Remove notices already present.
+        removeCartSuccessNotices(document.body);
+
+        // Watch for notices inserted by WooCommerce AJAX.
+        var observer = new MutationObserver(function (mutations) {
+            mutations.forEach(function (mutation) {
+                mutation.addedNodes.forEach(function (node) {
+                    removeCartSuccessNotices(node);
+                });
+
+                if (mutation.type === 'characterData') {
+                    removeCartSuccessNotices(mutation.target.parentElement);
+                }
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            characterData: true
+        });
+
+    })();
+    </script>
+    <?php
+}, 999);

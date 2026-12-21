@@ -273,9 +273,21 @@ remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_singl
 remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_sharing', 50 );
 remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10 );
 remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
-remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_related_products', 20 );
+
 
 add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_rating', 4 );
+
+
+// Remove default WooCommerce Related Products.
+remove_action(
+    'woocommerce_after_single_product_summary',
+    'woocommerce_output_related_products',
+    20
+);
+
+
+
+// Product title.
 add_action(
     'woocommerce_single_product_summary',
     static function () {
@@ -285,73 +297,137 @@ add_action(
             return;
         }
         ?>
-        <h1 class=" mb-3 font-semibold leading-[1.12] tracking-[-0.025em] text-[#342344] sm:mb-4 text-[24px] sm:text-[28px] ">
+        <h1 class="mb-3 text-[20px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#342344] sm:mb-4 sm:text-[28px]">
             <?php echo esc_html( $product->get_name() ); ?>
         </h1>
         <?php
     },
     5
 );
+
+
+// Product short description.
 add_action(
     'woocommerce_single_product_summary',
     static function () {
         global $product;
+
         if ( ! $product instanceof WC_Product ) {
             return;
         }
-        $short_description = apply_filters( 'woocommerce_short_description', $product->get_short_description() );
+
+        $short_description = apply_filters(
+            'woocommerce_short_description',
+            $product->get_short_description()
+        );
+
         if ( '' === trim( wp_strip_all_tags( $short_description ) ) ) {
             return;
         }
-        echo '<div data-ds-product-description class="mb-0 line-clamp-5 text-[14px] leading-[1.7] text-[#78658C] sm:text-[13px] sm:leading-[1.75] lg:text-[14px] [&_p]:mb-2 [&_p:last-child]:mb-0 [&_a]:text-[#5B40A1]">';
-        echo wp_kses_post( $short_description ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-        echo '</div>';
-        echo '<button type="button" data-ds-description-toggle class="mt-1 hidden cursor-pointer text-[11px] text-[#5B40A1] underline underline-offset-4 hover:text-[#49327F] sm:text-xs" aria-expanded="false" hidden>' . esc_html__( 'View More', 'drsaffron-custom' ) . '</button>';
+        ?>
+
+        <div
+            data-ds-product-description
+            class="mb-0 line-clamp-5 text-[12px] leading-[1.7] text-[#300261] sm:text-[12px] sm:leading-[1.75] lg:text-[14px] [&_p]:mb-2 [&_p:last-child]:mb-0 [&_a]:text-[#5B40A1]"
+        >
+            <?php echo wp_kses_post( $short_description ); ?>
+        </div>
+
+        <button
+            type="button"
+            data-ds-description-toggle
+            class="mt-1 hidden cursor-pointer text-[11px] text-[#5B40A1] underline underline-offset-4 hover:text-[#49327F] sm:text-xs"
+            aria-expanded="false"
+            hidden
+        >
+            <?php esc_html_e( 'View More', 'drsaffron-custom' ); ?>
+        </button>
+
+        <?php
     },
     10
 );
-add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_price', 20 );
+
+
+// Styled product price.
+add_action(
+    'woocommerce_single_product_summary',
+    static function () {
+        global $product;
+
+        if ( ! $product instanceof WC_Product ) {
+            return;
+        }
+
+        $price_html = $product->get_price_html();
+
+        if ( '' === $price_html ) {
+            return;
+        }
+        ?>
+
+        <div class="mb-4 mt-3 flex flex-wrap items-baseline gap-2 text-[20px] font-semibold leading-none text-[#5B40A1] sm:mt-4 sm:text-[24px] [&_.woocommerce-Price-amount]:font-semibold [&_.woocommerce-Price-currencySymbol]:mr-0.5 [&_del]:text-[14px] [&_del]:font-normal [&_del]:text-[#9A8EAA] [&_del]:opacity-100 [&_ins]:text-[#5B40A1] [&_ins]:no-underline">
+            <?php echo wp_kses_post( $price_html ); ?> <span class="text-[12px] font-normal text-[#1d0755]">Inclusive of all taxes</span>
+        </div>
+
+        <?php
+    },
+    20
+);
+
+
+
+
+
+
+$ds_sp_steps = $ds_sp_list(
+    $ds_sp_meta(
+        array(
+            '_ds_how_to_use',
+            'ds_how_to_use',
+            'how_to_use'
+        )
+    )
+);
+
+if ( empty( $ds_sp_steps ) ) {
+    $ds_sp_steps = $ds_sp_list(
+        $product->get_attribute( 'how-to-use' )
+    );
+}
 ?>
 
 <div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'w-full min-w-0 max-w-full overflow-x-clip bg-[#EDECFA] text-[#342344] antialiased', $product ); ?>>
     <div class="mx-auto grid min-w-0 w-[calc(100%_-_24px)] max-w-[1420px] grid-cols-1 items-start gap-5 py-3 pb-10 sm:w-[calc(100%_-_36px)] sm:gap-6 sm:py-5 sm:pb-12 lg:w-[calc(100%_-_48px)] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-start lg:gap-7 lg:py-6 lg:pb-16 xl:gap-9">
         <!-- Product gallery: one large image; thumbnails replace it on click. -->
-     <section
+    <section
     class="relative min-w-0 w-full self-start lg:sticky lg:top-24"
     data-ds-product-gallery
     aria-label="<?php esc_attr_e( 'Product images', 'drsaffron-custom' ); ?>"
 >
     <!-- MAIN PRODUCT IMAGE -->
-    <div class="relative flex aspect-square max-h-[min(82vw,620px)] w-full items-center justify-center overflow-hidden rounded-xl bg-[#F7F5FC] sm:rounded-2xl lg:max-h-[min(48vw,680px)]">
+    <div class="relative flex aspect-square max-h-[min(78vw,560px)] w-full items-center justify-center overflow-hidden rounded-2xl lg:max-h-[min(42vw,600px)]">
 
         <?php if ( $ds_sp_main_image_id ) : ?>
 
-            <?php
-            $ds_sp_main_src    = wp_get_attachment_image_url( $ds_sp_main_image_id, 'woocommerce_single' );
-            $ds_sp_main_srcset = wp_get_attachment_image_srcset( $ds_sp_main_image_id, 'woocommerce_single' );
-            $ds_sp_main_sizes  = wp_get_attachment_image_sizes( $ds_sp_main_image_id, 'woocommerce_single' );
-            $ds_sp_main_full   = wp_get_attachment_image_url( $ds_sp_main_image_id, 'full' );
-            $ds_sp_main_alt    = get_post_meta( $ds_sp_main_image_id, '_wp_attachment_image_alt', true );
-            $ds_sp_main_meta   = wp_get_attachment_metadata( $ds_sp_main_image_id );
-            ?>
+          <?php
+$ds_sp_main_full = wp_get_attachment_image_url( $ds_sp_main_image_id, 'full' );
+$ds_sp_main_src  = $ds_sp_main_full;
+$ds_sp_main_alt  = get_post_meta( $ds_sp_main_image_id, '_wp_attachment_image_alt', true );
+$ds_sp_main_meta = wp_get_attachment_metadata( $ds_sp_main_image_id );
+?>
 
-            <img
-                data-ds-gallery-main-image
-                src="<?php echo esc_url( $ds_sp_main_src ? $ds_sp_main_src : $ds_sp_main_full ); ?>"
-                <?php if ( $ds_sp_main_srcset ) : ?>
-                    srcset="<?php echo esc_attr( $ds_sp_main_srcset ); ?>"
-                <?php endif; ?>
-                <?php if ( $ds_sp_main_sizes ) : ?>
-                    sizes="<?php echo esc_attr( $ds_sp_main_sizes ); ?>"
-                <?php endif; ?>
-                alt="<?php echo esc_attr( $ds_sp_main_alt ? $ds_sp_main_alt : $product->get_name() ); ?>"
-                width="<?php echo esc_attr( isset( $ds_sp_main_meta['width'] ) ? (string) $ds_sp_main_meta['width'] : '900' ); ?>"
-                height="<?php echo esc_attr( isset( $ds_sp_main_meta['height'] ) ? (string) $ds_sp_main_meta['height'] : '900' ); ?>"
-                class="block h-full w-full min-w-0 object-contain object-center p-0 transition-opacity duration-300"
-                loading="eager"
-                decoding="async"
-                fetchpriority="high"
-            >
+       <img
+    data-ds-gallery-main-image
+    src="<?php echo esc_url( $ds_sp_main_src ); ?>"
+    alt="<?php echo esc_attr( $ds_sp_main_alt ? $ds_sp_main_alt : $product->get_name() ); ?>"
+    width="<?php echo esc_attr( $ds_sp_main_meta['width'] ?? '900' ); ?>"
+    height="<?php echo esc_attr( $ds_sp_main_meta['height'] ?? '900' ); ?>"
+class="!block !h-auto !w-auto !max-h-[99%] !max-w-[99%] !object-contain object-center p-0 transition-opacity duration-300 rounded-2xl"    
+loading="eager"
+    decoding="async"
+    fetchpriority="high"
+>
 
         <?php else : ?>
 
@@ -359,9 +435,7 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
             echo wp_kses_post(
                 wc_placeholder_img(
                     'woocommerce_single',
-                    array(
-                        'class' => 'h-full w-full object-contain p-0',
-                    )
+                    array( 'class' => 'h-full w-full object-contain p-0' )
                 )
             );
             ?>
@@ -370,24 +444,20 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
 
         <!-- SALE BADGE -->
         <?php if ( $product->is_on_sale() ) : ?>
-            <span class="absolute left-4 top-4 z-10 rounded-full bg-[#5B40A1] px-3 py-1.5 text-[10px] tracking-wide text-white">
+            <span class="absolute left-3 top-3 z-10 rounded-full bg-[#5B41A1] px-3 py-1.5 text-[14px] text-white sm:left-4 sm:top-4">
                 <?php esc_html_e( 'SALE', 'drsaffron-custom' ); ?>
             </span>
         <?php endif; ?>
 
-        <!-- IMAGE COUNTER -->
-        <span data-ds-gallery-counter class="absolute bottom-3 right-3 rounded-full bg-white/85 px-2.5 py-1.5 text-[9px] text-[#5B40A1] backdrop-blur-sm sm:bottom-4 sm:right-4 sm:px-3 sm:text-[10px]">
-            <?php echo esc_html( '01 / ' . str_pad( (string) count( $ds_sp_gallery_ids ), 2, '0', STR_PAD_LEFT ) ); ?>
-        </span>
+        
 
     </div>
 
-
-    <!-- PRODUCT THUMBNAILS -->
+    <!-- SMALL PRODUCT THUMBNAILS -->
     <?php if ( count( $ds_sp_gallery_ids ) > 1 ) : ?>
 
         <div
-            class="mt-3 flex w-full max-w-full flex-nowrap gap-2 overflow-x-auto overscroll-x-contain pb-2 sm:mt-4 sm:gap-3"
+            class="mt-3 flex w-full pl-10 max-w-full gap-2 overflow-x-auto overscroll-x-contain pb-2 sm:mt-4 sm:gap-2.5"
             role="group"
             aria-label="<?php esc_attr_e( 'Choose a product image', 'drsaffron-custom' ); ?>"
         >
@@ -404,7 +474,7 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
 
                 <button
                     type="button"
-                    class="aspect-square w-[18%] min-w-[58px] max-w-[92px] flex-none overflow-hidden rounded-lg bg-[#F7F5FC] p-0 transition-opacity duration-200 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B40A1] sm:rounded-xl <?php echo 0 === $ds_sp_gallery_index ? 'opacity-100 ring-1 ring-[#5B40A1]' : 'opacity-65'; ?>"
+                    class="aspect-square w-[14%] min-w-[46px] max-w-[72px] flex-none overflow-hidden rounded-lg border-2 bg-white p-0 transition-all duration-200 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B41A1] <?php echo 0 === $ds_sp_gallery_index ? 'border-[#5B41A1] opacity-100' : 'border-transparent opacity-60'; ?>"
                     data-ds-gallery-thumb
                     data-image-src="<?php echo esc_url( $ds_sp_thumb_src ? $ds_sp_thumb_src : $ds_sp_thumb_full ); ?>"
                     data-image-full="<?php echo esc_url( $ds_sp_thumb_full ? $ds_sp_thumb_full : $ds_sp_thumb_src ); ?>"
@@ -445,7 +515,7 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
 
         <!-- Purchase panel. Arbitrary Tailwind variants style WooCommerce's generated markup. -->
         <section
-            class="min-w-0 max-w-full rounded-xl bg-white p-4 sm:rounded-2xl sm:p-6 lg:p-7 xl:p-8
+            class="min-w-0 max-w-full rounded-xl  p-4 sm:rounded-2xl sm:p-6 lg:p-7 xl:p-8
             [&_.woocommerce-product-rating]:!mb-2 [&_.woocommerce-product-rating]:!flex [&_.woocommerce-product-rating]:!flex-wrap [&_.woocommerce-product-rating]:!items-center [&_.woocommerce-product-rating]:!gap-2 sm:[&_.woocommerce-product-rating]:!mb-3
             [&_.star-rating]:!m-0 [&_.star-rating]:!text-[10px] [&_.star-rating]:!text-[#D4A43A] sm:[&_.star-rating]:!text-xs
             [&_.woocommerce-review-link]:!text-[10px] [&_.woocommerce-review-link]:!text-[#78658C] [&_.woocommerce-review-link]:!no-underline sm:[&_.woocommerce-review-link]:!text-xs
@@ -466,7 +536,7 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
 
             <div class="mt-3 mb-4 flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="<?php esc_attr_e( 'Product suitability', 'drsaffron-custom' ); ?>">
                 <?php foreach ( $ds_sp_highlights as $highlight ) : ?>
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F8F3F7] px-2.5 py-1.5 text-[10px] leading-tight text-[#342344] sm:text-[11px]">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F8F3F7] px-2.5 py-1.5 text-[12px] leading-tight text-[#342344] sm:text-[11px]">
                         <svg class="size-3 shrink-0 text-[#5B40A1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
                         <?php echo esc_html( $highlight ); ?>
                     </span>
@@ -477,68 +547,42 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
 <?php if ( ! empty( $ds_sp_benefits ) ) : ?>
     <section class="mt-6" aria-label="<?php esc_attr_e( 'Product benefits', 'drsaffron-custom' ); ?>">
 
-        <!-- HEADING -->
         <div class="mb-3 flex items-center justify-between">
-            <h2 class="font-serif text-lg font-normal leading-tight text-[#342344] sm:text-xl">
+            <h2 class="font-serif text-lg font-normal text-[#342344] sm:text-xl">
                 <?php esc_html_e( 'Benefits', 'drsaffron-custom' ); ?>
             </h2>
-
-            <span class="text-[9px] uppercase tracking-[.15em] text-[#8B7BA5]">
-                <?php echo esc_html( count( $ds_sp_benefits ) ); ?> benefits
+            <span class="text-[9px] tracking-wide text-[#8B7BA5]">
+                <?php echo esc_html( count( $ds_sp_benefits ) ); ?> key benefits
             </span>
         </div>
 
-        <!-- BENEFIT GRID -->
-        <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+        <div class="flex flex-wrap gap-2">
 
-            <?php foreach ( $ds_sp_benefits as $benefit_index => $benefit ) : ?>
+            <?php foreach ( $ds_sp_benefits as $benefit ) : ?>
 
-                <div class="group flex min-w-0 items-center gap-2.5 rounded-xl bg-[#F7F5FC] p-3 transition-colors duration-200 hover:bg-[#EDECFA] sm:gap-3 sm:p-3.5">
+                <span class="inline-flex max-w-full items-center gap-2 rounded-full bg-white px-3 py-2 text-[12px] leading-snug text-[#514461] shadow-sm ring-1 ring-[#E8E2F2] sm:px-3.5 sm:text-[11px]">
 
-                    <!-- BENEFIT ICON -->
-                    <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#5B41A1] sm:size-10">
+        <svg
+    class="size-4 shrink-0 text-[#F5C331]"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+>
+    <path
+        d="M12 1.2 C13.1 5.9 15.2 8.5 22.8 11.7 C15.7 13.3 13.4 16.1 12 22.8 C10.6 16.1 8.3 13.3 1.2 11.7 C8.8 8.5 10.9 5.9 12 1.2 Z"
+        fill="currentColor"
+    />
+</svg>
+                    <span><?php echo esc_html( $benefit ); ?></span>
 
-                        <?php if ( 0 === $benefit_index % 3 ) : ?>
-
-                            <!-- HYDRATION / DROPLET -->
-                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M12 3C9.5 7 6 10.3 6 14a6 6 0 0 0 12 0c0-3.7-3.5-7-6-11Z"/>
-                                <path d="M9.5 15.5a2.5 2.5 0 0 0 2.5 2"/>
-                            </svg>
-
-                        <?php elseif ( 1 === $benefit_index % 3 ) : ?>
-
-                            <!-- BRIGHTENING / SPARKLE -->
-                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/>
-                                <path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14Z"/>
-                            </svg>
-
-                        <?php else : ?>
-
-                            <!-- SKIN BARRIER / SHIELD -->
-                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M12 3 19 6v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/>
-                                <path d="m9 12 2 2 4-4"/>
-                            </svg>
-
-                        <?php endif; ?>
-
-                    </span>
-
-                    <!-- BENEFIT NAME -->
-                    <span class="min-w-0 text-[10px] leading-snug text-[#4D405E] sm:text-[11px] sm:leading-relaxed">
-                        <?php echo esc_html( $benefit ); ?>
-                    </span>
-
-                </div>
+                </span>
 
             <?php endforeach; ?>
 
         </div>
-
     </section>
 <?php endif; ?>
+
 
 
      
@@ -592,6 +636,111 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
     </section>
             <?php endif; ?>
 
+            <?php
+// Get manually selected Related Products.
+$ds_sp_related_ids = get_post_meta(
+    $product_id,
+    '_ds_custom_related_products',
+    true
+);
+
+if ( ! is_array( $ds_sp_related_ids ) ) {
+    $ds_sp_related_ids = array();
+}
+
+$ds_sp_related_ids = array_slice(
+    array_values(
+        array_unique(
+            array_filter(
+                array_map( 'absint', $ds_sp_related_ids )
+            )
+        )
+    ),
+    0,
+    3
+);
+
+$ds_sp_related_products = array();
+
+foreach ( $ds_sp_related_ids as $related_id ) {
+
+    if (
+        $related_id === $product_id ||
+        'product' !== get_post_type( $related_id ) ||
+        'publish' !== get_post_status( $related_id )
+    ) {
+        continue;
+    }
+
+    $related_product = wc_get_product( $related_id );
+
+    if ( $related_product && $related_product->is_visible() ) {
+        $ds_sp_related_products[] = $related_product;
+    }
+}
+?>
+
+
+<?php
+// First read manually selected Custom Related Products.
+$ds_sp_related_ids = get_post_meta(
+    $product_id,
+    '_ds_custom_related_products',
+    true
+);
+
+// If custom selection is empty, use WooCommerce Upsells.
+if ( empty( $ds_sp_related_ids ) ) {
+    $ds_sp_related_ids = $product->get_upsell_ids();
+}
+
+if ( ! is_array( $ds_sp_related_ids ) ) {
+    $ds_sp_related_ids = array();
+}
+
+$ds_sp_related_ids = array_slice(
+    array_values(
+        array_unique(
+            array_filter(
+                array_map( 'absint', $ds_sp_related_ids )
+            )
+        )
+    ),
+    0,
+    3
+);
+
+// Realted Products array to hold WC_Product objects.
+
+$ds_sp_related_products = array();
+
+foreach ( $ds_sp_related_ids as $related_id ) {
+
+    if (
+        $related_id === $product_id ||
+        'product' !== get_post_type( $related_id ) ||
+        'publish' !== get_post_status( $related_id )
+    ) {
+        continue;
+    }
+
+    $related_product = wc_get_product( $related_id );
+
+    // Do not filter with is_visible(); manually selected products should display.
+    if ( $related_product ) {
+        $ds_sp_related_products[] = $related_product;
+    }
+}
+?>
+
+
+
+<?php $GLOBALS['product'] = $product; ?>
+
+
+
+
+
             <?php if ( ! empty( $ds_sp_ritual_ids ) ) : ?>
                 <section class="mt-5" aria-label="<?php esc_attr_e( 'Complete your routine', 'drsaffron-custom' ); ?>">
                     <h2 class="mb-2.5 font-serif text-base font-normal leading-tight text-[#5B40A1] sm:text-lg"><?php esc_html_e( 'Complete your routine', 'drsaffron-custom' ); ?></h2>
@@ -612,7 +761,7 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
                                 )
                             );
                             ?>
-                            <div class="grid grid-cols-[54px_minmax(0,1fr)_auto] items-center gap-2.5 border border-[#DCD5EC] bg-white p-2">
+                            <div class="grid grid-cols-[54px_minmax(0,1fr)_auto] items-center gap-2.5 border border-[#DCD5EC] bg-white p-2 rounded-lg">
                                 <a href="<?php echo esc_url( $ritual_url ); ?>" aria-label="<?php echo esc_attr( $ritual_product->get_name() ); ?>">
                                     <?php echo wp_kses_post( $ritual_image ); ?>
                                 </a>
@@ -623,10 +772,10 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
                                     <span class="mt-1 block text-[10px] text-[#78658C] sm:text-[11px] [&_del]:text-[#9B90A8] [&_ins]:text-[#5B40A1] [&_ins]:no-underline"><?php echo wp_kses_post( $ritual_product->get_price_html() ); ?></span>
                                 </div>
                                 <?php if ( $ritual_product->is_purchasable() && $ritual_product->is_in_stock() && $ritual_product->is_type( 'simple' ) ) : ?>
-                                    <a class="inline-flex min-h-7 items-center justify-center rounded-full bg-[#5B40A1] px-2.5 text-[9px] text-white sm:text-[10px] no-underline hover:bg-[#49327F]"
+                                    <a class="inline-flex min-h-7 items-center justify-center rounded-full bg-[#d6c5ff] px-2.5 text-[9px] text-white sm:text-[10px] no-underline hover:bg-[#49327F]"
                                        href="<?php echo esc_url( $ritual_product->add_to_cart_url() ); ?>"
                                        data-quantity="1" data-product_id="<?php echo esc_attr( $ritual_id ); ?>" data-product_sku="<?php echo esc_attr( $ritual_product->get_sku() ); ?>" rel="nofollow">
-                                        <?php esc_html_e( 'Add', 'drsaffron-custom' ); ?>
+                                        <?php esc_html_e( 'Add To Cart', 'drsaffron-custom' ); ?>
                                     </a>
                                 <?php else : ?>
                                     <a class="inline-flex min-h-7 items-center justify-center rounded-full bg-[#5B40A1] px-2.5 text-[9px] text-white sm:text-[10px] no-underline" href="<?php echo esc_url( $ritual_url ); ?>">
@@ -650,14 +799,16 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
                 </section>
             <?php endif; ?>
 
-            <div class="mt-5 min-w-0 max-w-full border-t border-[#DCD5EC] [&_details]:border-b [&_details]:border-[#DCD5EC] [&_summary]:flex [&_summary]:min-h-11 [&_summary]:cursor-pointer [&_summary]:items-center [&_summary]:justify-between [&_summary]:gap-3 [&_summary]:text-[11px] [&_summary]:text-[#342344] [&_summary]:list-none [&_summary::-webkit-details-marker]:hidden [&_.ds-accordion-content]:max-w-full [&_.ds-accordion-content]:overflow-x-auto [&_.ds-accordion-content]:break-words [&_.ds-accordion-content]:pb-3.5 [&_.ds-accordion-content]:text-[11px] [&_.ds-accordion-content]:leading-relaxed [&_.ds-accordion-content]:text-[#78658C] [&_.ds-accordion-content_p]:mb-2 [&_.ds-accordion-content_ul]:my-0 [&_.ds-accordion-content_ul]:pl-4 [&_.ds-accordion-content_a]:text-[#5B40A1] sm:[&_.ds-accordion-content]:text-xs sm:[&_summary]:text-xs [&_.ds-accordion-content_img]:h-auto [&_.ds-accordion-content_img]:max-w-full [&_.ds-accordion-content_table]:block [&_.ds-accordion-content_table]:max-w-full [&_.ds-accordion-content_table]:overflow-x-auto">
+            
+
+            <div class="mt-5 min-w-0 max-w-full text-[24px] border-t border-[#DCD5EC] [&_details]:border-b [&_details]:border-[#DCD5EC] [&_summary]:flex [&_summary]:min-h-11 [&_summary]:cursor-pointer [&_summary]:items-center [&_summary]:justify-between [&_summary]:gap-3 [&_summary]:text-[11px] [&_summary]:text-[#342344] [&_summary]:list-none [&_summary::-webkit-details-marker]:hidden [&_.ds-accordion-content]:max-w-full [&_.ds-accordion-content]:overflow-x-auto [&_.ds-accordion-content]:break-words [&_.ds-accordion-content]:pb-3.5 [&_.ds-accordion-content]:text-[11px] [&_.ds-accordion-content]:leading-relaxed [&_.ds-accordion-content]:text-[#78658C] [&_.ds-accordion-content_p]:mb-2 [&_.ds-accordion-content_ul]:my-0 [&_.ds-accordion-content_ul]:pl-4 [&_.ds-accordion-content_a]:text-[#5B40A1] sm:[&_.ds-accordion-content]:text-xs sm:[&_summary]:text-xs [&_.ds-accordion-content_img]:h-auto [&_.ds-accordion-content_img]:max-w-full [&_.ds-accordion-content_table]:block [&_.ds-accordion-content_table]:max-w-full [&_.ds-accordion-content_table]:overflow-x-auto">
                 <?php if ( '' !== trim( wp_strip_all_tags( $ds_sp_description ) ) ) : ?>
                     <details>
                         <summary>
                             <span><?php esc_html_e( 'More information', 'drsaffron-custom' ); ?></span>
-                            <span data-ds-accordion-icon aria-hidden="true" class="font-serif text-lg text-[#5B40A1]">+</span>
+                            <span data-ds-accordion-icon aria-hidden="true" class="font-serif text-lg text-[#40a17d]">+</span>
                         </summary>
-                        <div class="ds-accordion-content min-w-0 max-w-full break-words">
+                        <div class="ds-accordion-content min-w-0 max-w-full break-words ">
                             <?php echo wp_kses_post( apply_filters( 'the_content', $ds_sp_description ) ); ?>
                         </div>
                     </details>
@@ -677,7 +828,7 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
 
                 <?php if ( ! empty( $ds_sp_attributes ) ) : ?>
                     <details>
-                        <summary><span><?php esc_html_e( 'Product details', 'drsaffron-custom' ); ?></span><span data-ds-accordion-icon aria-hidden="true" class="font-serif text-lg text-[#5B40A1]">+</span></summary>
+                        <summary><span><?php esc_html_e( 'Product Specifications', 'drsaffron-custom' ); ?></span><span data-ds-accordion-icon aria-hidden="true" class="font-serif text-lg text-[#5B40A1]">+</span></summary>
                         <div class="ds-accordion-content min-w-0 max-w-full break-words">
                             <ul>
                                 <?php foreach ( $ds_sp_attributes as $attribute ) : ?>
@@ -711,12 +862,13 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
                 <?php endif; ?>
             </div>
 
-            <?php
-            /** Preserve third-party product extensions; core tabs/upsells/related are intentionally omitted. */
-            do_action( 'woocommerce_after_single_product_summary' );
-            ?>
         </section>
     </div>
+
+    <?php
+    /** Render extension output and the custom Related Products section below the full product layout. */
+    do_action( 'woocommerce_after_single_product_summary' );
+    ?>
 </div>
 
 <script>
@@ -785,18 +937,19 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
                     mainImage.onload = function () { mainImage.classList.remove('opacity-50'); };
                     mainImage.onerror = function () { mainImage.classList.remove('opacity-50'); };
                     mainImage.src = nextSrc;
+                    thumbnails.forEach(function (item) {
+    var active = item === button;
 
-                    thumbnails.forEach(function (item, index) {
-                        var active = item === button;
-                        item.setAttribute('aria-pressed', active ? 'true' : 'false');
-                        item.classList.toggle('ring-1', active);
-                        item.classList.toggle('ring-[#5B40A1]', active);
-                        item.classList.toggle('opacity-100', active);
-                        item.classList.toggle('opacity-65', !active);
-                        if (active && counter) {
-                            counter.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(thumbnails.length).padStart(2, '0');
-                        }
-                    });
+    item.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+    item.classList.toggle('border-[#5B41A1]', active);
+    item.classList.toggle('border-transparent', !active);
+
+    item.classList.toggle('opacity-100', active);
+    item.classList.toggle('opacity-60', !active);
+});
+
+               
                 });
             });
         });

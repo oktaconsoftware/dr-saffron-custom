@@ -134,14 +134,10 @@ $ds_footer_products = array(
 
                 <div>
                     <h2 class="mb-5 text-[10px] font-medium uppercase tracking-[.2em] text-[#E8DFFB] sm:mb-6 sm:text-[11px]">Get in touch</h2>
-                    <div class="flex flex-col gap-3.5 text-[12px] font-normal leading-6 text-white/80 sm:text-[13px]">
+                    <div class="flex flex-col gap-2.5 text-[12px] font-normal leading-6 text-white/80 sm:text-[13px]">
                         <a class="w-fit text-white/80 no-underline transition-colors hover:text-white" href="tel:+919325855012">+91 93258 55012</a>
                         <a class="w-fit break-all text-white/80 no-underline transition-colors hover:text-white" href="mailto:info@drsaffron.in">info@drsaffron.in</a>
-                        <address class="max-w-[260px] not-italic text-white/75">
-                            RS NO 705/4, PI NO 3,<br>
-                            Samrat Colony, Mangalwar Peth,<br>
-                            Kolhapur – 416012
-                        </address>
+              
                     </div>
                 </div>
             </div>

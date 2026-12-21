@@ -76,7 +76,7 @@ $ds_footer_products = array(
                         <img
                             src="<?php echo esc_url( $ds_footer_logo_url ); ?>"
                             alt="<?php echo esc_attr( $ds_footer_site_name ); ?>"
-                            class="block h-auto max-h-14 w-auto max-w-[210px] object-contain"
+                            class="block h-auto max-h-20 w-auto max-w-[410px] object-contain"
                             loading="lazy"
                             decoding="async"
                         >

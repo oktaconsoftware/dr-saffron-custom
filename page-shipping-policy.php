@@ -332,7 +332,7 @@ get_header();
         <section class="ds-sp-hero">
             <div class="ds-sp-shell">
                 <div class="ds-sp-hero-content">
-                    <p class="ds-sp-eyebrow">Dr. Saffron · Delivery information</p>
+                   
                     <h1 class="ds-sp-title">Shipping <em>Policy.</em></h1>
                     <p class="ds-sp-intro">Find the shipping and delivery information for your Dr. Saffron order. The details below are maintained in our policy content.</p>
                     <nav class="ds-sp-breadcrumbs" aria-label="Breadcrumb">

@@ -118,10 +118,28 @@ $ds_sp_list = static function ( $value ) {
  * _ds_product_highlights     Short chips such as skin type or formulation notes.
  * _ds_product_offers         Offer list (optional; do not add unverified claims).
  */
-$ds_sp_benefits = $ds_sp_list( $ds_sp_meta( array( '_ds_product_benefits', 'ds_product_benefits', 'product_benefits' ) ) );
+$ds_sp_benefits = $ds_sp_list(
+    $ds_sp_meta(
+        array(
+            '_ds_product_benefits',
+            'ds_product_benefits',
+            'product_benefits'
+        )
+    )
+);
+
 if ( empty( $ds_sp_benefits ) ) {
-    $ds_sp_benefits = $ds_sp_list( $product->get_attribute( 'benefits' ) );
+    $ds_sp_benefits = $ds_sp_list(
+        $product->get_attribute( 'benefits' )
+    );
 }
+
+// Remove duplicates and limit the displayed benefits.
+$ds_sp_benefits = array_slice(
+    array_values( array_unique( $ds_sp_benefits ) ),
+    0,
+    3
+);
 
 $ds_sp_steps = $ds_sp_list( $ds_sp_meta( array( '_ds_how_to_use', 'ds_how_to_use', 'how_to_use' ) ) );
 
@@ -455,62 +473,77 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
                 <?php endforeach; ?>
             </div>
 
-            <?php if ( ! empty( $ds_sp_benefits ) ) : ?>
-                <section class="mt-5" aria-label="<?php esc_attr_e( 'Benefits', 'drsaffron-custom' ); ?>">
-                    <h2 class="mb-2.5 font-serif text-base font-normal leading-tight text-[#342344] sm:text-lg"><?php esc_html_e( 'Benefits', 'drsaffron-custom' ); ?></h2>
-                    <div class="grid grid-cols-3 border-y border-[#DCD5EC]">
-                        <?php foreach ( $ds_sp_benefits as $benefit_index => $benefit ) : ?>
-                            <div class="flex min-h-[54px] min-w-0 items-center gap-1.5 px-1.5 py-2 text-[10px] leading-snug text-[#78658C] sm:gap-2 sm:px-2.5 sm:text-[11px] [&+div]:border-l [&+div]:border-[#DCD5EC]">
-                                <span class="inline-flex size-[25px] shrink-0 items-center justify-center rounded-full bg-[#F8F3F7] text-[#5B40A1]" aria-hidden="true">
-                                    <?php if ( 0 === $benefit_index % 3 ) : ?>
-                                        <svg class="size-[13px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-2.8 4-5.2 6.8-5.2 10a5.2 5.2 0 0 0 10.4 0c0-3.2-2.4-6-5.2-10Z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.6 2.6"/></svg>
-                                    <?php elseif ( 1 === $benefit_index % 3 ) : ?>
-                                        <svg class="size-[13px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2.5 12h2m15 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-                                    <?php else : ?>
-                                        <svg class="size-[13px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-                                    <?php endif; ?>
-                                </span>
-                                <span><?php echo esc_html( $benefit ); ?></span>
-                            </div>
-                        <?php endforeach; ?>
-                    </div>
-                </section>
-            <?php endif; ?>
 
-            <?php if ( $ds_sp_dermatologically_tested || $ds_sp_report_title || $ds_sp_report_text || $ds_sp_report_url ) : ?>
-                <section class="mt-5" aria-label="<?php esc_attr_e( 'Dermatologically tested', 'drsaffron-custom' ); ?>">
-                    <h2 class="mb-2.5 font-serif text-base font-normal leading-tight text-[#342344] sm:text-lg"><?php esc_html_e( 'Clinical testing', 'drsaffron-custom' ); ?></h2>
-                    <div class="flex min-h-[92px] max-w-[300px] items-center justify-between gap-3.5 bg-[#FBF3EC] p-3.5 text-[#342344]">
-                        <div>
-                            <p class="mb-1 text-[11px] font-medium text-[#342344] sm:text-xs"><?php echo esc_html( $ds_sp_report_title ? $ds_sp_report_title : __( 'Dermatologically Tested', 'drsaffron-custom' ) ); ?></p>
-                            <p class="m-0 text-[10px] leading-relaxed text-[#78658C] sm:text-[11px]"><?php echo esc_html( $ds_sp_report_text ? $ds_sp_report_text : __( 'Dermatologically tested.', 'drsaffron-custom' ) ); ?></p>
-                        </div>
-                        <?php if ( $ds_sp_report_url ) : ?>
-                            <a class="inline-flex min-h-8 shrink-0 items-center rounded-full bg-[#5B40A1] px-3 text-[9px] text-white no-underline sm:text-[10px]" href="<?php echo esc_url( $ds_sp_report_url ); ?>" target="_blank" rel="noopener noreferrer">
-                                <?php esc_html_e( 'Check report', 'drsaffron-custom' ); ?>
-                            </a>
+<?php if ( ! empty( $ds_sp_benefits ) ) : ?>
+    <section class="mt-6" aria-label="<?php esc_attr_e( 'Product benefits', 'drsaffron-custom' ); ?>">
+
+        <!-- HEADING -->
+        <div class="mb-3 flex items-center justify-between">
+            <h2 class="font-serif text-lg font-normal leading-tight text-[#342344] sm:text-xl">
+                <?php esc_html_e( 'Benefits', 'drsaffron-custom' ); ?>
+            </h2>
+
+            <span class="text-[9px] uppercase tracking-[.15em] text-[#8B7BA5]">
+                <?php echo esc_html( count( $ds_sp_benefits ) ); ?> benefits
+            </span>
+        </div>
+
+        <!-- BENEFIT GRID -->
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+
+            <?php foreach ( $ds_sp_benefits as $benefit_index => $benefit ) : ?>
+
+                <div class="group flex min-w-0 items-center gap-2.5 rounded-xl bg-[#F7F5FC] p-3 transition-colors duration-200 hover:bg-[#EDECFA] sm:gap-3 sm:p-3.5">
+
+                    <!-- BENEFIT ICON -->
+                    <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#5B41A1] sm:size-10">
+
+                        <?php if ( 0 === $benefit_index % 3 ) : ?>
+
+                            <!-- HYDRATION / DROPLET -->
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3C9.5 7 6 10.3 6 14a6 6 0 0 0 12 0c0-3.7-3.5-7-6-11Z"/>
+                                <path d="M9.5 15.5a2.5 2.5 0 0 0 2.5 2"/>
+                            </svg>
+
+                        <?php elseif ( 1 === $benefit_index % 3 ) : ?>
+
+                            <!-- BRIGHTENING / SPARKLE -->
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/>
+                                <path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14Z"/>
+                            </svg>
+
+                        <?php else : ?>
+
+                            <!-- SKIN BARRIER / SHIELD -->
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3 19 6v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+
                         <?php endif; ?>
-                    </div>
-                </section>
-            <?php endif; ?>
 
-            <section class="mt-5" aria-label="<?php esc_attr_e( 'How to use', 'drsaffron-custom' ); ?>">
+                    </span>
 
-    <h2 class="mb-2.5 font-serif text-base font-normal leading-tight text-[#342344] sm:text-lg">
-        <?php esc_html_e( 'How to use', 'drsaffron-custom' ); ?>
-    </h2>
+                    <!-- BENEFIT NAME -->
+                    <span class="min-w-0 text-[10px] leading-snug text-[#4D405E] sm:text-[11px] sm:leading-relaxed">
+                        <?php echo esc_html( $benefit ); ?>
+                    </span>
 
-    <img
-        src="<?php echo esc_url( get_theme_file_uri( 'assets/images/HowtoUse.png' ) ); ?>"
-        alt="<?php echo esc_attr( sprintf( __( 'How to use %s', 'drsaffron-custom' ), $product->get_name() ) ); ?>"
-        class="block h-auto max-h-[230px] w-full object-contain object-left"
-        loading="lazy"
-        decoding="async"
-    >
+                </div>
 
-             </section>
+            <?php endforeach; ?>
 
-         <?php if ( ! empty( $ds_sp_videos ) ) : ?>
+        </div>
+
+    </section>
+<?php endif; ?>
+
+
+     
+
+            <?php if ( ! empty( $ds_sp_videos ) ) : ?>
     <section
         class="mt-6"
         aria-label="<?php esc_attr_e( 'Product videos', 'drsaffron-custom' ); ?>"
@@ -557,7 +590,8 @@ add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_p
 
         </div>
     </section>
-<?php endif; ?>
+            <?php endif; ?>
+
             <?php if ( ! empty( $ds_sp_ritual_ids ) ) : ?>
                 <section class="mt-5" aria-label="<?php esc_attr_e( 'Complete your routine', 'drsaffron-custom' ); ?>">
                     <h2 class="mb-2.5 font-serif text-base font-normal leading-tight text-[#5B40A1] sm:text-lg"><?php esc_html_e( 'Complete your routine', 'drsaffron-custom' ); ?></h2>

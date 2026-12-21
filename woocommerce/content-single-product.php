@@ -400,119 +400,119 @@ if ( empty( $ds_sp_steps ) ) {
 <div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'w-full min-w-0 max-w-full overflow-x-clip bg-[#EDECFA] text-[#342344] antialiased', $product ); ?>>
     <div class="mx-auto grid min-w-0 w-[calc(100%_-_24px)] max-w-[1420px] grid-cols-1 items-start gap-5 py-3 pb-10 sm:w-[calc(100%_-_36px)] sm:gap-6 sm:py-5 sm:pb-12 lg:w-[calc(100%_-_48px)] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-start lg:gap-7 lg:py-6 lg:pb-16 xl:gap-9">
         <!-- Product gallery: one large image; thumbnails replace it on click. -->
-    <section
-    class="relative min-w-0 w-full self-start lg:sticky lg:top-24"
-    data-ds-product-gallery
-    aria-label="<?php esc_attr_e( 'Product images', 'drsaffron-custom' ); ?>"
->
-    <!-- MAIN PRODUCT IMAGE -->
-    <div class="relative flex aspect-square max-h-[min(78vw,560px)] w-full items-center justify-center overflow-hidden rounded-2xl lg:max-h-[min(42vw,600px)]">
+        <section
+        class="relative min-w-0 w-full self-start lg:sticky lg:top-24"
+        data-ds-product-gallery
+        aria-label="<?php esc_attr_e( 'Product images', 'drsaffron-custom' ); ?>"
+    >
+        <!-- MAIN PRODUCT IMAGE -->
+        <div class="relative flex aspect-square max-h-[min(78vw,560px)] w-full items-center justify-center overflow-hidden rounded-2xl lg:max-h-[min(42vw,600px)]">
 
-        <?php if ( $ds_sp_main_image_id ) : ?>
-
-          <?php
-$ds_sp_main_full = wp_get_attachment_image_url( $ds_sp_main_image_id, 'full' );
-$ds_sp_main_src  = $ds_sp_main_full;
-$ds_sp_main_alt  = get_post_meta( $ds_sp_main_image_id, '_wp_attachment_image_alt', true );
-$ds_sp_main_meta = wp_get_attachment_metadata( $ds_sp_main_image_id );
-?>
-
-       <img
-    data-ds-gallery-main-image
-    src="<?php echo esc_url( $ds_sp_main_src ); ?>"
-    alt="<?php echo esc_attr( $ds_sp_main_alt ? $ds_sp_main_alt : $product->get_name() ); ?>"
-    width="<?php echo esc_attr( $ds_sp_main_meta['width'] ?? '900' ); ?>"
-    height="<?php echo esc_attr( $ds_sp_main_meta['height'] ?? '900' ); ?>"
-class="!block !h-auto !w-auto !max-h-[99%] !max-w-[99%] !object-contain object-center p-0 transition-opacity duration-300 rounded-2xl"    
-loading="eager"
-    decoding="async"
-    fetchpriority="high"
->
-
-        <?php else : ?>
+            <?php if ( $ds_sp_main_image_id ) : ?>
 
             <?php
-            echo wp_kses_post(
-                wc_placeholder_img(
-                    'woocommerce_single',
-                    array( 'class' => 'h-full w-full object-contain p-0' )
-                )
-            );
-            ?>
+    $ds_sp_main_full = wp_get_attachment_image_url( $ds_sp_main_image_id, 'full' );
+    $ds_sp_main_src  = $ds_sp_main_full;
+    $ds_sp_main_alt  = get_post_meta( $ds_sp_main_image_id, '_wp_attachment_image_alt', true );
+    $ds_sp_main_meta = wp_get_attachment_metadata( $ds_sp_main_image_id );
+    ?>
 
-        <?php endif; ?>
+        <img
+        data-ds-gallery-main-image
+        src="<?php echo esc_url( $ds_sp_main_src ); ?>"
+        alt="<?php echo esc_attr( $ds_sp_main_alt ? $ds_sp_main_alt : $product->get_name() ); ?>"
+        width="<?php echo esc_attr( $ds_sp_main_meta['width'] ?? '900' ); ?>"
+        height="<?php echo esc_attr( $ds_sp_main_meta['height'] ?? '900' ); ?>"
+    class="!block !h-auto !w-auto !max-h-[99%] !max-w-[99%] !object-contain object-center p-0 transition-opacity duration-300 rounded-2xl"    
+    loading="eager"
+        decoding="async"
+        fetchpriority="high"
+    >
 
-        <!-- SALE BADGE -->
-        <?php if ( $product->is_on_sale() ) : ?>
-            <span class="absolute left-3 top-3 z-10 rounded-full bg-[#5B41A1] px-3 py-1.5 text-[14px] text-white sm:left-4 sm:top-4">
-                <?php esc_html_e( 'SALE', 'drsaffron-custom' ); ?>
-            </span>
-        <?php endif; ?>
-
-        
-
-    </div>
-
-    <!-- SMALL PRODUCT THUMBNAILS -->
-    <?php if ( count( $ds_sp_gallery_ids ) > 1 ) : ?>
-
-        <div
-            class="mt-3 flex w-full pl-10 max-w-full gap-2 overflow-x-auto overscroll-x-contain pb-2 sm:mt-4 sm:gap-2.5"
-            role="group"
-            aria-label="<?php esc_attr_e( 'Choose a product image', 'drsaffron-custom' ); ?>"
-        >
-
-            <?php foreach ( $ds_sp_gallery_ids as $ds_sp_gallery_index => $ds_sp_gallery_image_id ) : ?>
+            <?php else : ?>
 
                 <?php
-                $ds_sp_thumb_src    = wp_get_attachment_image_url( $ds_sp_gallery_image_id, 'woocommerce_single' );
-                $ds_sp_thumb_srcset = wp_get_attachment_image_srcset( $ds_sp_gallery_image_id, 'woocommerce_single' );
-                $ds_sp_thumb_sizes  = wp_get_attachment_image_sizes( $ds_sp_gallery_image_id, 'woocommerce_single' );
-                $ds_sp_thumb_full   = wp_get_attachment_image_url( $ds_sp_gallery_image_id, 'full' );
-                $ds_sp_thumb_alt    = get_post_meta( $ds_sp_gallery_image_id, '_wp_attachment_image_alt', true );
+                echo wp_kses_post(
+                    wc_placeholder_img(
+                        'woocommerce_single',
+                        array( 'class' => 'h-full w-full object-contain p-0' )
+                    )
+                );
                 ?>
 
-                <button
-                    type="button"
-                    class="aspect-square w-[14%] min-w-[46px] max-w-[72px] flex-none overflow-hidden rounded-lg border-2 bg-white p-0 transition-all duration-200 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B41A1] <?php echo 0 === $ds_sp_gallery_index ? 'border-[#5B41A1] opacity-100' : 'border-transparent opacity-60'; ?>"
-                    data-ds-gallery-thumb
-                    data-image-src="<?php echo esc_url( $ds_sp_thumb_src ? $ds_sp_thumb_src : $ds_sp_thumb_full ); ?>"
-                    data-image-full="<?php echo esc_url( $ds_sp_thumb_full ? $ds_sp_thumb_full : $ds_sp_thumb_src ); ?>"
-                    <?php if ( $ds_sp_thumb_srcset ) : ?>
-                        data-image-srcset="<?php echo esc_attr( $ds_sp_thumb_srcset ); ?>"
-                    <?php endif; ?>
-                    <?php if ( $ds_sp_thumb_sizes ) : ?>
-                        data-image-sizes="<?php echo esc_attr( $ds_sp_thumb_sizes ); ?>"
-                    <?php endif; ?>
-                    data-image-alt="<?php echo esc_attr( $ds_sp_thumb_alt ? $ds_sp_thumb_alt : $product->get_name() ); ?>"
-                    aria-label="<?php echo esc_attr( sprintf( __( 'Show product image %d', 'drsaffron-custom' ), $ds_sp_gallery_index + 1 ) ); ?>"
-                    aria-pressed="<?php echo 0 === $ds_sp_gallery_index ? 'true' : 'false'; ?>"
-                >
+            <?php endif; ?>
 
-                    <?php
-                    echo wp_get_attachment_image(
-                        $ds_sp_gallery_image_id,
-                        'woocommerce_thumbnail',
-                        false,
-                        array(
-                            'class'    => 'block h-full w-full object-contain p-0',
-                            'alt'      => $ds_sp_thumb_alt ? $ds_sp_thumb_alt : $product->get_name(),
-                            'loading'  => 0 === $ds_sp_gallery_index ? 'eager' : 'lazy',
-                            'decoding' => 'async',
-                        )
-                    );
-                    ?>
+            <!-- SALE BADGE -->
+            <?php if ( $product->is_on_sale() ) : ?>
+                <span class="absolute left-3 top-3 z-10 rounded-full bg-[#5B41A1] px-3 py-1.5 text-[14px] text-white sm:left-4 sm:top-4">
+                    <?php esc_html_e( 'SALE', 'drsaffron-custom' ); ?>
+                </span>
+            <?php endif; ?>
 
-                </button>
-
-            <?php endforeach; ?>
+            
 
         </div>
 
-    <?php endif; ?>
+        <!-- SMALL PRODUCT THUMBNAILS -->
+        <?php if ( count( $ds_sp_gallery_ids ) > 1 ) : ?>
 
-</section>
+            <div
+                class="mt-3 flex w-full pl-10 max-w-full gap-2 overflow-x-auto overscroll-x-contain pb-2 sm:mt-4 sm:gap-2.5"
+                role="group"
+                aria-label="<?php esc_attr_e( 'Choose a product image', 'drsaffron-custom' ); ?>"
+            >
 
+                <?php foreach ( $ds_sp_gallery_ids as $ds_sp_gallery_index => $ds_sp_gallery_image_id ) : ?>
+
+                    <?php
+                    $ds_sp_thumb_src    = wp_get_attachment_image_url( $ds_sp_gallery_image_id, 'woocommerce_single' );
+                    $ds_sp_thumb_srcset = wp_get_attachment_image_srcset( $ds_sp_gallery_image_id, 'woocommerce_single' );
+                    $ds_sp_thumb_sizes  = wp_get_attachment_image_sizes( $ds_sp_gallery_image_id, 'woocommerce_single' );
+                    $ds_sp_thumb_full   = wp_get_attachment_image_url( $ds_sp_gallery_image_id, 'full' );
+                    $ds_sp_thumb_alt    = get_post_meta( $ds_sp_gallery_image_id, '_wp_attachment_image_alt', true );
+                    ?>
+
+                    <button
+                        type="button"
+                        class="aspect-square w-[14%] min-w-[46px] max-w-[72px] flex-none overflow-hidden rounded-lg border-2 bg-white p-0 transition-all duration-200 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B41A1] <?php echo 0 === $ds_sp_gallery_index ? 'border-[#5B41A1] opacity-100' : 'border-transparent opacity-60'; ?>"
+                        data-ds-gallery-thumb
+                        data-image-src="<?php echo esc_url( $ds_sp_thumb_src ? $ds_sp_thumb_src : $ds_sp_thumb_full ); ?>"
+                        data-image-full="<?php echo esc_url( $ds_sp_thumb_full ? $ds_sp_thumb_full : $ds_sp_thumb_src ); ?>"
+                        <?php if ( $ds_sp_thumb_srcset ) : ?>
+                            data-image-srcset="<?php echo esc_attr( $ds_sp_thumb_srcset ); ?>"
+                        <?php endif; ?>
+                        <?php if ( $ds_sp_thumb_sizes ) : ?>
+                            data-image-sizes="<?php echo esc_attr( $ds_sp_thumb_sizes ); ?>"
+                        <?php endif; ?>
+                        data-image-alt="<?php echo esc_attr( $ds_sp_thumb_alt ? $ds_sp_thumb_alt : $product->get_name() ); ?>"
+                        aria-label="<?php echo esc_attr( sprintf( __( 'Show product image %d', 'drsaffron-custom' ), $ds_sp_gallery_index + 1 ) ); ?>"
+                        aria-pressed="<?php echo 0 === $ds_sp_gallery_index ? 'true' : 'false'; ?>"
+                    >
+
+                        <?php
+                        echo wp_get_attachment_image(
+                            $ds_sp_gallery_image_id,
+                            'woocommerce_thumbnail',
+                            false,
+                            array(
+                                'class'    => 'block h-full w-full object-contain p-0',
+                                'alt'      => $ds_sp_thumb_alt ? $ds_sp_thumb_alt : $product->get_name(),
+                                'loading'  => 0 === $ds_sp_gallery_index ? 'eager' : 'lazy',
+                                'decoding' => 'async',
+                            )
+                        );
+                        ?>
+
+                    </button>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        <?php endif; ?>
+
+        </section>
+ 
         <!-- Purchase panel. Arbitrary Tailwind variants style WooCommerce's generated markup. -->
         <section
             class="min-w-0 max-w-full rounded-xl  p-4 sm:rounded-2xl sm:p-6 lg:p-7 xl:p-8
@@ -544,48 +544,44 @@ loading="eager"
             </div>
 
 
-<?php if ( ! empty( $ds_sp_benefits ) ) : ?>
-    <section class="mt-6" aria-label="<?php esc_attr_e( 'Product benefits', 'drsaffron-custom' ); ?>">
+            <?php if ( ! empty( $ds_sp_benefits ) ) : ?>
+                <section class="mt-6" aria-label="<?php esc_attr_e( 'Product benefits', 'drsaffron-custom' ); ?>">
 
-        <div class="mb-3 flex items-center justify-between">
-            <h2 class="font-serif text-lg font-normal text-[#342344] sm:text-xl">
-                <?php esc_html_e( 'Benefits', 'drsaffron-custom' ); ?>
-            </h2>
-            <span class="text-[9px] tracking-wide text-[#8B7BA5]">
-                <?php echo esc_html( count( $ds_sp_benefits ) ); ?> key benefits
-            </span>
-        </div>
+                    <div class="mb-3 flex items-center justify-between">
+                        <h2 class="font-serif text-lg font-normal text-[#342344] sm:text-xl">
+                            <?php esc_html_e( 'Benefits', 'drsaffron-custom' ); ?>
+                        </h2>
+                        <span class="text-[9px] tracking-wide text-[#8B7BA5]">
+                            <?php echo esc_html( count( $ds_sp_benefits ) ); ?> key benefits
+                        </span>
+                    </div>
 
-        <div class="flex flex-wrap gap-2">
+                    <div class="flex flex-wrap gap-2">
 
-            <?php foreach ( $ds_sp_benefits as $benefit ) : ?>
+                        <?php foreach ( $ds_sp_benefits as $benefit ) : ?>
 
-                <span class="inline-flex max-w-full items-center gap-2 rounded-full bg-white px-3 py-2 text-[12px] leading-snug text-[#514461] shadow-sm ring-1 ring-[#E8E2F2] sm:px-3.5 sm:text-[11px]">
+                            <span class="inline-flex max-w-full items-center gap-2 rounded-full bg-white px-3 py-2 text-[12px] leading-snug text-[#514461] shadow-sm ring-1 ring-[#E8E2F2] sm:px-3.5 sm:text-[11px]">
 
-        <svg
-    class="size-4 shrink-0 text-[#F5C331]"
-    viewBox="0 0 24 24"
-    fill="none"
-    aria-hidden="true"
->
-    <path
-        d="M12 1.2 C13.1 5.9 15.2 8.5 22.8 11.7 C15.7 13.3 13.4 16.1 12 22.8 C10.6 16.1 8.3 13.3 1.2 11.7 C8.8 8.5 10.9 5.9 12 1.2 Z"
-        fill="currentColor"
-    />
-</svg>
-                    <span><?php echo esc_html( $benefit ); ?></span>
+                                    <svg
+                                        class="size-4 shrink-0 text-[#F5C331]"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        aria-hidden="true"
+                                    >
+                                    <path
+                                        d="M12 1.2 C13.1 5.9 15.2 8.5 22.8 11.7 C15.7 13.3 13.4 16.1 12 22.8 C10.6 16.1 8.3 13.3 1.2 11.7 C8.8 8.5 10.9 5.9 12 1.2 Z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                                <span><?php echo esc_html( $benefit ); ?></span>
 
-                </span>
+                            </span>
 
-            <?php endforeach; ?>
+                        <?php endforeach; ?>
 
-        </div>
-    </section>
-<?php endif; ?>
-
-
-
-     
+                    </div>
+                </section>
+            <?php endif; ?>
 
             <?php if ( ! empty( $ds_sp_videos ) ) : ?>
     <section
@@ -636,157 +632,133 @@ loading="eager"
     </section>
             <?php endif; ?>
 
-            <?php
-// Get manually selected Related Products.
-$ds_sp_related_ids = get_post_meta(
-    $product_id,
-    '_ds_custom_related_products',
-    true
-);
-
-if ( ! is_array( $ds_sp_related_ids ) ) {
-    $ds_sp_related_ids = array();
-}
-
-$ds_sp_related_ids = array_slice(
-    array_values(
-        array_unique(
-            array_filter(
-                array_map( 'absint', $ds_sp_related_ids )
-            )
-        )
-    ),
-    0,
-    3
-);
-
-$ds_sp_related_products = array();
-
-foreach ( $ds_sp_related_ids as $related_id ) {
-
-    if (
-        $related_id === $product_id ||
-        'product' !== get_post_type( $related_id ) ||
-        'publish' !== get_post_status( $related_id )
-    ) {
-        continue;
-    }
-
-    $related_product = wc_get_product( $related_id );
-
-    if ( $related_product && $related_product->is_visible() ) {
-        $ds_sp_related_products[] = $related_product;
-    }
-}
-?>
-
-
-<?php
-// First read manually selected Custom Related Products.
-$ds_sp_related_ids = get_post_meta(
-    $product_id,
-    '_ds_custom_related_products',
-    true
-);
-
-// If custom selection is empty, use WooCommerce Upsells.
-if ( empty( $ds_sp_related_ids ) ) {
-    $ds_sp_related_ids = $product->get_upsell_ids();
-}
-
-if ( ! is_array( $ds_sp_related_ids ) ) {
-    $ds_sp_related_ids = array();
-}
-
-$ds_sp_related_ids = array_slice(
-    array_values(
-        array_unique(
-            array_filter(
-                array_map( 'absint', $ds_sp_related_ids )
-            )
-        )
-    ),
-    0,
-    3
-);
-
-// Realted Products array to hold WC_Product objects.
-
-$ds_sp_related_products = array();
-
-foreach ( $ds_sp_related_ids as $related_id ) {
-
-    if (
-        $related_id === $product_id ||
-        'product' !== get_post_type( $related_id ) ||
-        'publish' !== get_post_status( $related_id )
-    ) {
-        continue;
-    }
-
-    $related_product = wc_get_product( $related_id );
-
-    // Do not filter with is_visible(); manually selected products should display.
-    if ( $related_product ) {
-        $ds_sp_related_products[] = $related_product;
-    }
-}
-?>
-
-
-
-<?php $GLOBALS['product'] = $product; ?>
+         
 
 
 
 
 
-            <?php if ( ! empty( $ds_sp_ritual_ids ) ) : ?>
-                <section class="mt-5" aria-label="<?php esc_attr_e( 'Complete your routine', 'drsaffron-custom' ); ?>">
-                    <h2 class="mb-2.5 font-serif text-base font-normal leading-tight text-[#5B40A1] sm:text-lg"><?php esc_html_e( 'Complete your routine', 'drsaffron-custom' ); ?></h2>
-                    <div class="grid gap-2">
-                        <?php foreach ( $ds_sp_ritual_ids as $ritual_id ) : ?>
-                            <?php
-                            $ritual_product = wc_get_product( $ritual_id );
-                            if ( ! $ritual_product || ! $ritual_product->is_visible() ) {
-                                continue;
-                            }
-                            $ritual_url = get_permalink( $ritual_id );
-                            $ritual_image = $ritual_product->get_image(
-                                'woocommerce_thumbnail',
-                                array(
-                                    'class'   => 'h-[54px] w-[54px] object-contain',
-                                    'loading' => 'lazy',
-                                    'alt'     => $ritual_product->get_name(),
-                                )
-                            );
-                            ?>
-                            <div class="grid grid-cols-[54px_minmax(0,1fr)_auto] items-center gap-2.5 border border-[#DCD5EC] bg-white p-2 rounded-lg">
-                                <a href="<?php echo esc_url( $ritual_url ); ?>" aria-label="<?php echo esc_attr( $ritual_product->get_name() ); ?>">
-                                    <?php echo wp_kses_post( $ritual_image ); ?>
-                                </a>
-                                <div>
-                                    <a class="block text-[11px] leading-snug text-[#342344] no-underline sm:text-xs" href="<?php echo esc_url( $ritual_url ); ?>">
-                                        <?php echo esc_html( $ritual_product->get_name() ); ?>
-                                    </a>
-                                    <span class="mt-1 block text-[10px] text-[#78658C] sm:text-[11px] [&_del]:text-[#9B90A8] [&_ins]:text-[#5B40A1] [&_ins]:no-underline"><?php echo wp_kses_post( $ritual_product->get_price_html() ); ?></span>
-                                </div>
-                                <?php if ( $ritual_product->is_purchasable() && $ritual_product->is_in_stock() && $ritual_product->is_type( 'simple' ) ) : ?>
-                                    <a class="inline-flex min-h-7 items-center justify-center rounded-full bg-[#d6c5ff] px-2.5 text-[9px] text-white sm:text-[10px] no-underline hover:bg-[#49327F]"
-                                       href="<?php echo esc_url( $ritual_product->add_to_cart_url() ); ?>"
-                                       data-quantity="1" data-product_id="<?php echo esc_attr( $ritual_id ); ?>" data-product_sku="<?php echo esc_attr( $ritual_product->get_sku() ); ?>" rel="nofollow">
-                                        <?php esc_html_e( 'Add To Cart', 'drsaffron-custom' ); ?>
-                                    </a>
-                                <?php else : ?>
-                                    <a class="inline-flex min-h-7 items-center justify-center rounded-full bg-[#5B40A1] px-2.5 text-[9px] text-white sm:text-[10px] no-underline" href="<?php echo esc_url( $ritual_url ); ?>">
-                                        <?php esc_html_e( 'View', 'drsaffron-custom' ); ?>
-                                    </a>
-                                <?php endif; ?>
-                            </div>
-                        <?php endforeach; ?>
+
+
+<?php if ( ! empty( $ds_sp_ritual_ids ) ) : ?>
+
+    <section
+        class="mt-5 rounded-lg bg-[#F5F2FA] p-3 sm:p-4"
+        aria-label="<?php esc_attr_e( 'Complete your routine', 'drsaffron-custom' ); ?>"
+    >
+
+        <!-- SECTION HEADING -->
+        <div class="mb-3 flex items-center justify-between gap-2">
+            <div>
+                <h2 class="m-0 font-serif text-base font-normal leading-tight text-[#342344] sm:text-lg">
+                    <?php esc_html_e( 'Complete your routine', 'drsaffron-custom' ); ?>
+                </h2>
+
+                <p class="mt-1 text-[10px] leading-relaxed text-[#78658C]">
+                    Pair your skincare essentials for a complete routine.
+                </p>
+            </div>
+
+            <span class="shrink-0 rounded-lg bg-white px-2 py-1 text-[9px] font-medium text-[#5B40A1]">
+                <?php echo esc_html( count( $ds_sp_ritual_ids ) ); ?> ITEMS
+            </span>
+        </div>
+
+        <!-- PRODUCT LIST -->
+        <div class="grid gap-2.5">
+
+            <?php foreach ( $ds_sp_ritual_ids as $ritual_id ) : ?>
+
+                <?php
+                $ritual_product = wc_get_product( $ritual_id );
+
+                if ( ! $ritual_product || ! $ritual_product->is_visible() ) {
+                    continue;
+                }
+
+                $ritual_url = $ritual_product->get_permalink();
+
+                $ritual_image = $ritual_product->get_image(
+                    'woocommerce_thumbnail',
+                    array(
+                        'class'   => 'h-full w-full object-contain',
+                        'loading' => 'lazy',
+                        'alt'     => $ritual_product->get_name(),
+                    )
+                );
+                ?>
+
+                <article class="grid min-w-0 grid-cols-[60px_minmax(0,1fr)_auto] items-center gap-3 rounded-lg  p-2.5 transition-all duration-200 hover:border-[#CFC0E5] shadow-sm sm:gap-3.5 sm:p-3">
+
+                    <!-- PRODUCT IMAGE -->
+                    <a
+                        href="<?php echo esc_url( $ritual_url ); ?>"
+                        class="flex size-[60px] items-center justify-center overflow-hidden rounded-lg"
+                        aria-label="<?php echo esc_attr( $ritual_product->get_name() ); ?>"
+                    >
+                        <?php echo wp_kses_post( $ritual_image ); ?>
+                    </a>
+
+                    <!-- PRODUCT DETAILS -->
+                    <div class="min-w-0">
+
+                        <a
+                            href="<?php echo esc_url( $ritual_url ); ?>"
+                            class="block truncate text-[12px] font-medium leading-snug text-[#342344] no-underline transition-colors hover:text-[#5B40A1] sm:text-[13px]"
+                        >
+                            <?php echo esc_html( $ritual_product->get_name() ); ?>
+                        </a>
+
+                        <div class="mt-1 text-[12px] font-semibold text-[#5B40A1] [&_del]:mr-1 [&_del]:text-[10px] [&_del]:font-normal [&_del]:text-[#9B90A8] [&_ins]:no-underline">
+                            <?php echo wp_kses_post( $ritual_product->get_price_html() ); ?>
+                        </div>
+
                     </div>
-                </section>
-            <?php endif; ?>
+
+                    <!-- ACTION BUTTON -->
+                    <div class="shrink-0 text-white">
+
+                        <?php if (
+                            $ritual_product->is_purchasable() &&
+                            $ritual_product->is_in_stock() &&
+                            $ritual_product->is_type( 'simple' )
+                        ) : ?>
+
+                            <a
+                                class="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-[#5B41A1] px-3 text-[11px] font-medium text-black no-underline transition-colors duration-200 hover:bg-[#49327F]  hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A995D5] sm:min-h-9 sm:px-3.5 sm:text-[11px]"
+                                href="<?php echo esc_url( $ritual_product->add_to_cart_url() ); ?>"
+                                data-quantity="1"
+                                data-product_id="<?php echo esc_attr( $ritual_id ); ?>"
+                                data-product_sku="<?php echo esc_attr( $ritual_product->get_sku() ); ?>"
+                                rel="nofollow"
+                                aria-label="<?php echo esc_attr( $ritual_product->add_to_cart_description() ); ?>"
+                            >
+                                Add To Cart
+                            </a>
+
+                        <?php else : ?>
+
+                            <a
+                                class="inline-flex min-h-8 items-center justify-center rounded-lg border border-[#5B40A1] bg-white px-3 text-[10px] font-medium text-[#5B40A1] no-underline transition-colors hover:bg-[#F3EFFA] sm:min-h-9 sm:px-3.5 sm:text-[11px]"
+                                href="<?php echo esc_url( $ritual_url ); ?>"
+                            >
+                                View
+                            </a>
+
+                        <?php endif; ?>
+
+                    </div>
+
+                </article>
+
+            <?php endforeach; ?>
+
+        </div>
+
+    </section>
+
+<?php endif; ?>
+            
 
             <?php if ( ! empty( $ds_sp_offers ) ) : ?>
                 <section class="mt-5" aria-label="<?php esc_attr_e( 'Available offers', 'drsaffron-custom' ); ?>">
@@ -871,116 +843,116 @@ foreach ( $ds_sp_related_ids as $related_id ) {
     ?>
 </div>
 
-<script>
-(function () {
-    'use strict';
+        <script>
+        (function () {
+            'use strict';
 
-    function initProductDescription() {
-        document.querySelectorAll('[data-ds-product-description]').forEach(function (description) {
-            if (description.dataset.ready === 'true') return;
-            description.dataset.ready = 'true';
-            var toggle = description.parentElement.querySelector('[data-ds-description-toggle]');
-            if (!toggle) return;
+            function initProductDescription() {
+                document.querySelectorAll('[data-ds-product-description]').forEach(function (description) {
+                    if (description.dataset.ready === 'true') return;
+                    description.dataset.ready = 'true';
+                    var toggle = description.parentElement.querySelector('[data-ds-description-toggle]');
+                    if (!toggle) return;
 
-            function updateToggle() {
-                if (description.classList.contains('line-clamp-none')) {
-                    toggle.hidden = false;
-                    toggle.classList.remove('hidden');
-                    return;
-                }
-                var hasMore = description.scrollHeight > description.clientHeight + 2;
-                toggle.hidden = !hasMore;
-                toggle.classList.toggle('hidden', !hasMore);
-            }
+                    function updateToggle() {
+                        if (description.classList.contains('line-clamp-none')) {
+                            toggle.hidden = false;
+                            toggle.classList.remove('hidden');
+                            return;
+                        }
+                        var hasMore = description.scrollHeight > description.clientHeight + 2;
+                        toggle.hidden = !hasMore;
+                        toggle.classList.toggle('hidden', !hasMore);
+                    }
 
-            window.requestAnimationFrame(function () {
-                window.requestAnimationFrame(updateToggle);
-            });
-            if ('ResizeObserver' in window) {
-                var descriptionObserver = new ResizeObserver(updateToggle);
-                descriptionObserver.observe(description);
-            }
-            toggle.addEventListener('click', function () {
-                var expanded = description.classList.toggle('line-clamp-none');
-                description.classList.toggle('line-clamp-5', !expanded);
-                toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-                toggle.textContent = expanded ? 'View Less' : 'View More';
-            });
-            window.addEventListener('resize', updateToggle, { passive: true });
-        });
-    }
-
-    function initProductGallery() {
-        document.querySelectorAll('[data-ds-product-gallery]').forEach(function (gallery) {
-            if (gallery.dataset.galleryReady === 'true') return;
-            gallery.dataset.galleryReady = 'true';
-
-            var mainImage = gallery.querySelector('[data-ds-gallery-main-image]');
-            var thumbnails = Array.prototype.slice.call(gallery.querySelectorAll('[data-ds-gallery-thumb]'));
-            var counter = gallery.querySelector('[data-ds-gallery-counter]');
-            if (!mainImage || !thumbnails.length) return;
-
-            thumbnails.forEach(function (button) {
-                button.addEventListener('click', function () {
-                    var nextSrc = button.getAttribute('data-image-src');
-                    if (!nextSrc) return;
-
-                    mainImage.classList.add('opacity-50');
-                    var nextSrcset = button.getAttribute('data-image-srcset');
-                    var nextSizes = button.getAttribute('data-image-sizes');
-                    if (nextSrcset) mainImage.setAttribute('srcset', nextSrcset);
-                    else mainImage.removeAttribute('srcset');
-                    if (nextSizes) mainImage.setAttribute('sizes', nextSizes);
-                    else mainImage.removeAttribute('sizes');
-
-                    mainImage.alt = button.getAttribute('data-image-alt') || '';
-                    mainImage.onload = function () { mainImage.classList.remove('opacity-50'); };
-                    mainImage.onerror = function () { mainImage.classList.remove('opacity-50'); };
-                    mainImage.src = nextSrc;
-                    thumbnails.forEach(function (item) {
-    var active = item === button;
-
-    item.setAttribute('aria-pressed', active ? 'true' : 'false');
-
-    item.classList.toggle('border-[#5B41A1]', active);
-    item.classList.toggle('border-transparent', !active);
-
-    item.classList.toggle('opacity-100', active);
-    item.classList.toggle('opacity-60', !active);
-});
-
-               
+                    window.requestAnimationFrame(function () {
+                        window.requestAnimationFrame(updateToggle);
+                    });
+                    if ('ResizeObserver' in window) {
+                        var descriptionObserver = new ResizeObserver(updateToggle);
+                        descriptionObserver.observe(description);
+                    }
+                    toggle.addEventListener('click', function () {
+                        var expanded = description.classList.toggle('line-clamp-none');
+                        description.classList.toggle('line-clamp-5', !expanded);
+                        toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+                        toggle.textContent = expanded ? 'View Less' : 'View More';
+                    });
+                    window.addEventListener('resize', updateToggle, { passive: true });
                 });
-            });
+            }
+
+            function initProductGallery() {
+                document.querySelectorAll('[data-ds-product-gallery]').forEach(function (gallery) {
+                    if (gallery.dataset.galleryReady === 'true') return;
+                    gallery.dataset.galleryReady = 'true';
+
+                    var mainImage = gallery.querySelector('[data-ds-gallery-main-image]');
+                    var thumbnails = Array.prototype.slice.call(gallery.querySelectorAll('[data-ds-gallery-thumb]'));
+                    var counter = gallery.querySelector('[data-ds-gallery-counter]');
+                    if (!mainImage || !thumbnails.length) return;
+
+                    thumbnails.forEach(function (button) {
+                        button.addEventListener('click', function () {
+                            var nextSrc = button.getAttribute('data-image-src');
+                            if (!nextSrc) return;
+
+                            mainImage.classList.add('opacity-50');
+                            var nextSrcset = button.getAttribute('data-image-srcset');
+                            var nextSizes = button.getAttribute('data-image-sizes');
+                            if (nextSrcset) mainImage.setAttribute('srcset', nextSrcset);
+                            else mainImage.removeAttribute('srcset');
+                            if (nextSizes) mainImage.setAttribute('sizes', nextSizes);
+                            else mainImage.removeAttribute('sizes');
+
+                            mainImage.alt = button.getAttribute('data-image-alt') || '';
+                            mainImage.onload = function () { mainImage.classList.remove('opacity-50'); };
+                            mainImage.onerror = function () { mainImage.classList.remove('opacity-50'); };
+                            mainImage.src = nextSrc;
+                            thumbnails.forEach(function (item) {
+            var active = item === button;
+
+            item.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+            item.classList.toggle('border-[#5B41A1]', active);
+            item.classList.toggle('border-transparent', !active);
+
+            item.classList.toggle('opacity-100', active);
+            item.classList.toggle('opacity-60', !active);
         });
-    }
 
-    function initAccordionIndicators() {
-        document.querySelectorAll('details').forEach(function (details) {
-            if (details.dataset.iconReady === 'true') return;
-            var icon = details.querySelector('[data-ds-accordion-icon]');
-            if (!icon) return;
-            details.dataset.iconReady = 'true';
-            details.addEventListener('toggle', function () {
-                icon.textContent = details.open ? '−' : '+';
-            });
-        });
-    }
+                    
+                        });
+                    });
+                });
+            }
 
-    function initProductPage() {
-        initProductDescription();
-        initProductGallery();
-        initAccordionIndicators();
-    }
+            function initAccordionIndicators() {
+                document.querySelectorAll('details').forEach(function (details) {
+                    if (details.dataset.iconReady === 'true') return;
+                    var icon = details.querySelector('[data-ds-accordion-icon]');
+                    if (!icon) return;
+                    details.dataset.iconReady = 'true';
+                    details.addEventListener('toggle', function () {
+                        icon.textContent = details.open ? '−' : '+';
+                    });
+                });
+            }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initProductPage, { once: true });
-    } else {
-        initProductPage();
-    }
-    window.addEventListener('load', initProductDescription, { once: true });
-})();
-</script>
+            function initProductPage() {
+                initProductDescription();
+                initProductGallery();
+                initAccordionIndicators();
+            }
 
-<?php
- do_action( 'woocommerce_after_single_product' );
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initProductPage, { once: true });
+            } else {
+                initProductPage();
+            }
+            window.addEventListener('load', initProductDescription, { once: true });
+        })();
+        </script>
+
+        <?php
+        do_action( 'woocommerce_after_single_product' );

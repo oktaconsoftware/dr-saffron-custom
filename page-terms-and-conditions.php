@@ -4,99 +4,114 @@
  * Template Post Type: page
  *
  * Assign this template to the existing Terms & Conditions page.
- * The actual terms are read from the WordPress page editor; this template
- * controls presentation only and does not invent or replace legal terms.
- * Pure Tailwind CSS using the theme's compiled assets/css/tailwind.css.
+ * Legal content remains managed in the WordPress page editor.
+ * Uses the theme's compiled Tailwind stylesheet.
  *
  * @package DrSaffron
  */
 
 defined( 'ABSPATH' ) || exit;
 
+$ds_terms_shop_url = function_exists( 'wc_get_page_permalink' )
+    ? wc_get_page_permalink( 'shop' )
+    : home_url( '/shop/' );
+
+if ( ! $ds_terms_shop_url ) {
+    $ds_terms_shop_url = home_url( '/shop/' );
+}
+
 get_header();
 ?>
 
-<main id="ds-terms-page" class="w-full overflow-x-clip bg-[#EDECFA] text-[#342344] antialiased">
-    <!-- Editorial hero -->
-    <section class="relative isolate overflow-hidden bg-[#EDECFA]">
-        <div aria-hidden="true" class="pointer-events-none absolute -right-28 -top-36 -z-10 size-[26rem] rounded-full border border-[#5B41A1]/10"></div>
-        <div aria-hidden="true" class="pointer-events-none absolute -bottom-52 left-[8%] -z-10 size-[25rem] rounded-full border border-[#5B41A1]/10"></div>
+<main id="ds-terms-page" class="w-full overflow-x-clip bg-[#FAF7FF] text-[#342344]">
 
-        <div class="mx-auto w-[calc(100%-32px)] max-w-[1240px] py-10 sm:w-[calc(100%-48px)] ">
-            <div class="max-w-[800px]">
-                <p class="mb-4 inline-flex items-center gap-2 text-[9px] font-normal uppercase tracking-[.2em] text-[#5B41A1] sm:text-[10px]">
-                    <span class="size-1.5 rounded-full bg-[#D4A43A]"></span>
+    <!-- HERO -->
+    <section class="relative isolate overflow-hidden bg-[#EDECFA]">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-32 -top-40 -z-10 size-[27rem] rounded-full border border-[#5B41A1]/10"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -right-12 -top-20 -z-10 size-[19rem] rounded-full border border-[#D4A43A]/15"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -bottom-48 left-[7%] -z-10 size-[22rem] rounded-full border border-[#5B41A1]/10"></div>
+
+        <div class="mx-auto w-[calc(100%-36px)] max-w-[1240px] py-12 sm:w-[calc(100%-56px)] sm:py-16 lg:py-[86px]">
+            <div class="relative z-10 max-w-[820px]">
+                <p class="mb-4 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[.2em] text-[#5B41A1] sm:text-[10px]">
+                    <span aria-hidden="true" class="size-1.5 rounded-full bg-[#D4A43A]"></span>
                     Dr. Saffron · Website information
                 </p>
-                <h1 class="m-0 font-serif text-[clamp(38px,6vw,68px)] font-normal leading-[1.04] tracking-[-.04em] text-[#342344]">
+
+                <h1 class="m-0 font-serif text-[clamp(40px,6.2vw,76px)] font-normal leading-[1.04] tracking-[-.045em] text-[#342344]">
                     Terms &amp; <span class="italic text-[#5B41A1]">Conditions.</span>
                 </h1>
-                <p class="mb-0 mt-5 max-w-[650px] text-[12px] font-normal leading-7 text-[#78658C] sm:mt-6 sm:text-[14px] sm:leading-8">
-                    Please read the terms that apply when you browse or use the Dr. Saffron website. The full terms below are provided by the website administrator.
+
+                <p class="mb-0 mt-5 max-w-[650px] text-[13px] font-normal leading-7 text-[#62536F] sm:mt-6 sm:text-[14px] sm:leading-8">
+                    Please read the terms that apply when you browse or use the Dr. Saffron website. The complete terms below are maintained by the website administrator.
                 </p>
+
+                <nav class="mt-7 flex flex-wrap items-center gap-2 text-[10px] font-medium text-[#78658C] sm:mt-8 sm:text-[11px]" aria-label="Breadcrumb">
+                    <a class="text-[#5B41A1] no-underline transition-colors hover:text-[#49327F]" href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
+                    <span aria-hidden="true" class="text-[#B6A9C8]">/</span>
+                    <span aria-current="page" class="text-[#62536F]">Terms &amp; Conditions</span>
+                </nav>
+
                 <div class="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
-                    <a href="#ds-terms-content" class="inline-flex min-h-11 items-center justify-center rounded-full bg-[#c8a7fd] px-5 text-[10px] font-normal tracking-wide text-white no-underline transition-colors hover:bg-[#49327F] sm:text-[11px]">
-                        Read the terms <span class="ml-2" aria-hidden="true">↓</span>
+                    <a href="#ds-terms-content" class="inline-flex  min-h-11 items-center justify-center gap-2 rounded-full bg-[#5B41A1] px-5 text-[10px] font-semibold  transition-colors hover:bg-[#49327F]  focus-visible:outline-offset-2 focus-visible:outline-[#5B41A1] sm:text-[11px]">
+                        Read the terms <span aria-hidden="true">↓</span>
                     </a>
-                    <a href="mailto:info@drsaffron.in" class="inline-flex min-h-11 items-center justify-center rounded-full border border-[#5B41A1]/25 bg-white/60 px-5 text-[10px] font-normal tracking-wide text-[#5B41A1] no-underline transition-colors hover:bg-white sm:text-[11px]">
-                        Contact us <span class="ml-2" aria-hidden="true">↗</span>
+                    <a href="mailto:info@drsaffron.in" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#5B41A1]/25 bg-white/70 px-5 text-[10px] font-semibold tracking-wide text-[#5B41A1] no-underline transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B41A1] sm:text-[11px]">
+                        Contact us <span aria-hidden="true">↗</span>
                     </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Terms content from the WordPress editor -->
+    <!-- TERMS CONTENT -->
     <section id="ds-terms-content" class="scroll-mt-8 bg-white py-12 sm:py-16 lg:py-20">
-        <div class="mx-auto w-[calc(100%-32px)] max-w-[1000px] sm:w-[calc(100%-48px)]">
-            <div class="mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                    <p class="mb-2 text-[9px] font-normal uppercase tracking-[.2em] text-[#b8a1f7] sm:text-[10px]">Please review carefully</p>
-                    <h2 class="m-0 font-serif text-[30px] font-normal leading-tight tracking-[-.025em] text-[#342344] sm:text-[38px]">Website terms.</h2>
+        <div class="mx-auto w-[calc(100%-36px)] max-w-[1120px] sm:w-[calc(100%-56px)]">
+            <div class="mb-8 flex flex-col gap-4 border-b border-[#E7E1F0] pb-7 sm:mb-10 sm:pb-8 md:flex-row md:items-end md:justify-between">
+                <div class="max-w-[620px]">
+                    <p class="mb-2 text-[9px] font-semibold uppercase tracking-[.2em] text-[#5B41A1] sm:text-[10px]">Please review carefully</p>
+                    <h2 class="m-0 font-serif text-[30px] font-normal leading-tight tracking-[-.03em] text-[#342344] sm:text-[38px]">Website terms.</h2>
                 </div>
-                <p class="m-0 max-w-[360px] text-[11px] leading-6 text-[#78658C] sm:text-right sm:text-[12px]">
-                    This page displays the terms saved in your WordPress page editor. Please contact us if you need help understanding any section.
+                <p class="m-0 max-w-[390px] text-[12px] leading-6 text-[#62536F] md:text-right sm:text-[13px]">
+                    The information in this section is taken directly from the Terms &amp; Conditions page editor. Contact our team if you need help with any section.
                 </p>
             </div>
 
-            <article class="ds-terms-content min-w-0 text-[12px] font-normal leading-7 text-[#78658C] sm:text-[13px] sm:leading-8
-                [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:font-serif [&_h2]:text-[22px] [&_h2]:font-normal [&_h2]:leading-tight [&_h2]:text-[#342344] [&_h2:first-child]:mt-0
-                [&_h3]:mb-2 [&_h3]:mt-7 [&_h3]:font-serif [&_h3]:text-[17px] [&_h3]:font-normal [&_h3]:leading-snug [&_h3]:text-[#5B41A1]
-                [&_h4]:mb-2 [&_h4]:mt-6 [&_h4]:text-[12px] [&_h4]:font-medium [&_h4]:text-[#342344]
-                [&_p]:mb-4 [&_p:last-child]:mb-0
-                [&_a]:text-[#5B41A1] [&_a]:underline [&_a]:decoration-[#5B41A1]/30 [&_a]:underline-offset-4 [&_a:hover]:text-[#49327F]
-                [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5
-                [&_li]:pl-1 [&_strong]:font-medium [&_strong]:text-[#342344]
-                [&_table]:my-6 [&_table]:w-full [&_table]:border-collapse [&_table]:text-left [&_th]:border-b [&_th]:border-[#DCD5EC] [&_th]:bg-[#F7F5FC] [&_th]:p-3 [&_th]:font-medium [&_th]:text-[#342344] [&_td]:border-b [&_td]:border-[#EAE6F3] [&_td]:p-3
-                [&_details]:my-3 [&_details]:overflow-hidden [&_details]:rounded-xl [&_details]:border [&_details]:border-[#E5DFF0] [&_details]:bg-[#FCFBFE]
-                [&_details>summary]:flex [&_details>summary]:min-h-14 [&_details>summary]:cursor-pointer [&_details>summary]:list-none [&_details>summary]:items-center [&_details>summary]:justify-between [&_details>summary]:gap-4 [&_details>summary]:px-4 [&_details>summary]:py-3 [&_details>summary]:font-medium [&_details>summary]:text-[#342344] [&_details>summary]:marker:content-none [&_details>summary::-webkit-details-marker]:hidden
-                [&_details>summary::after]:text-xl [&_details>summary::after]:font-normal [&_details>summary::after]:text-[#5B41A1] [&_details>summary::after]:content-['+'] [&_details[open]>summary::after]:content-['−']
-                [&_details>p]:px-4 [&_details>p]:pb-4 [&_details>p]:pt-0 [&_details>ul]:px-9 [&_details>ul]:pb-4 [&_details>ol]:px-9 [&_details>ol]:pb-4
-                [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-xl">
+            <article class="ds-terms-content mx-auto min-w-0 max-w-[940px] break-words text-[13px] font-normal leading-[1.9] text-[#62536F] sm:text-[14px] sm:leading-[2]">
                 <?php
                 while ( have_posts() ) :
                     the_post();
-                    the_content();
+                    if ( '' !== trim( (string) get_the_content() ) ) {
+                        the_content();
+                    } elseif ( current_user_can( 'edit_pages' ) ) {
+                        echo '<p class="rounded-lg border border-[#E7E1F0] bg-[#F7F5FC] p-5 text-[#62536F]">Add your approved Terms &amp; Conditions in the WordPress page editor. This template will display that content here.</p>';
+                    } else {
+                        echo '<p>Our Terms &amp; Conditions are currently being updated. Please contact our team if you have a question.</p>';
+                    }
                 endwhile;
                 ?>
             </article>
         </div>
     </section>
 
-    <!-- Support close -->
+    <!-- CONTACT CTA -->
     <section class="bg-[#F7F5FC] py-12 sm:py-16">
-        <div class="mx-auto flex w-[calc(100%-32px)] max-w-[1240px] flex-col items-start justify-between gap-6 sm:w-[calc(100%-48px)] md:flex-row md:items-center">
-            <div class="max-w-[650px]">
-                <p class="mb-2 text-[9px] font-normal uppercase tracking-[.2em] text-[#5B41A1]">Questions about these terms?</p>
-                <h2 class="m-0 font-serif text-[28px] font-normal leading-tight text-[#342344] sm:text-[36px]">We’re here to help.</h2>
-                <p class="mb-0 mt-3 text-[11px] leading-6 text-[#78658C] sm:text-[12px]">Contact the Dr. Saffron team if you need clarification or assistance.</p>
-            </div>
-            <div class="flex w-full flex-wrap gap-3 md:w-auto">
-                <a href="tel:+919325855012" class="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-[#5B41A1] px-5 text-[10px] text-white no-underline transition-colors hover:bg-[#49327F] sm:flex-none sm:text-[11px]">Call +91 93258 55012</a>
-                <a href="mailto:info@drsaffron.in" class="inline-flex min-h-11 flex-1 items-center justify-center rounded-full border border-[#5B41A1]/25 bg-white px-5 text-[10px] text-[#5B41A1] no-underline transition-colors hover:bg-[#EDECFA] sm:flex-none sm:text-[11px]">Email us</a>
+        <div class="mx-auto w-[calc(100%-36px)] max-w-[1240px] sm:w-[calc(100%-56px)]">
+            <div class="relative isolate flex flex-col items-start justify-between gap-6 overflow-hidden bg-[#49327F] px-6 py-8 text-white sm:px-9 sm:py-10 md:flex-row md:items-center lg:px-12 lg:py-12">
+                <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-36 -z-10 size-[22rem] rounded-full border border-white/10"></div>
+                <div class="relative z-10 max-w-[650px]">
+                    <p class="mb-2 text-[9px] font-semibold uppercase tracking-[.2em] text-[#E7DDF9]">Questions about these terms?</p>
+                    <h2 class="m-0 font-serif text-[29px] font-normal leading-tight text-white sm:text-[36px]">We’re here to help.</h2>
+                    <p class="mb-0 mt-3 text-[12px] leading-6 text-white/85 sm:text-[13px]">Contact the Dr. Saffron team if you need clarification or assistance.</p>
+                </div>
+                <div class="relative z-10 flex w-full flex-wrap gap-3 md:w-auto md:shrink-0">
+                    <a href="tel:+919325855012" class="inline-flex min-h-11 flex-1 items-center justify-center rounded-full border border-white/70 px-5 text-[10px] font-semibold text-white no-underline transition-colors hover:bg-white hover:text-[#49327F] sm:flex-none sm:text-[11px]">Call +91 93258 55012</a>
+                    <a href="mailto:info@drsaffron.in" class="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-white px-5 text-[10px] font-semibold text-[#49327F] no-underline transition-colors hover:bg-[#EDECFA] sm:flex-none sm:text-[11px]">Email us</a>
+                </div>
             </div>
         </div>
     </section>
+
 </main>
 
 <?php get_footer(); ?>

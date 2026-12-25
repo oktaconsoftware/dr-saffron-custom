@@ -433,13 +433,10 @@ $ds_product_cache = array();
  </button>
 
  <div class="relative h-[100dvh] max-h-[900px] w-full max-w-[480px] overflow-hidden rounded-lg bg-black sm:h-[min(92dvh,900px)] sm:w-[min(88vw,480px)]">
- <video
- data-ds-vs-modal-video
- class="absolute inset-0 size-full rounded-lg object-contain"
- playsinline
- controls
- preload="metadata"
- ></video>
+ <div
+ data-ds-vs-modal-video-container
+ class="absolute inset-0 overflow-hidden rounded-lg"
+ ></div>
 
  <div
  data-ds-vs-modal-product
@@ -499,84 +496,137 @@ $ds_product_cache = array();
  return card.querySelector('.ds-vs-video');
  });
 
- // Clicking or tapping a gallery video opens the full-screen viewer.
+ // Reuse the actual gallery video element inside the modal.
+ // This preserves its already-buffered media and avoids assigning the same
+ // large MP4 URL to a second video element when the viewer opens.
  var activeIndex = 0;
  var modal = gallery.parentElement.querySelector('[data-ds-vs-modal]');
- var modalVideo = modal ? modal.querySelector('[data-ds-vs-modal-video]') : null;
+ var modalVideoContainer = modal ? modal.querySelector('[data-ds-vs-modal-video-container]') : null;
+ var modalVideo = null;
+ var modalVideoRestore = null;
  var modalProduct = modal ? modal.querySelector('[data-ds-vs-modal-product]') : null;
  var modalPrevious = modal ? modal.querySelector('[data-ds-vs-modal-prev]') : null;
  var modalNext = modal ? modal.querySelector('[data-ds-vs-modal-next]') : null;
  var modalClose = modal ? modal.querySelector('[data-ds-vs-modal-close]') : null;
  var modalCount = modal ? modal.querySelector('[data-ds-vs-modal-count]') : null;
  var modalOpen = false;
- var modalCanPlayHandler = null;
  var lastFocusedElement = null;
 
+ function restoreModalVideo() {
+ if (!modalVideo || !modalVideoRestore) return;
+
+ var video = modalVideo;
+ var restore = modalVideoRestore;
+
+ video.pause();
+ video.className = restore.className;
+ video.controls = restore.controls;
+ video.muted = restore.muted;
+ video.defaultMuted = restore.defaultMuted;
+ video.volume = restore.volume;
+ video.playsInline = restore.playsInline;
+ video.preload = restore.preload;
+ if (restore.role !== null) video.setAttribute('role', restore.role);
+ else video.removeAttribute('role');
+ if (restore.tabindex !== null) video.setAttribute('tabindex', restore.tabindex);
+ else video.removeAttribute('tabindex');
+
+ if (restore.parent && restore.parent.isConnected) {
+     if (restore.nextSibling && restore.nextSibling.parentNode === restore.parent) {
+         restore.parent.insertBefore(video, restore.nextSibling);
+     } else {
+         restore.parent.appendChild(video);
+     }
+ }
+
+ modalVideo = null;
+ modalVideoRestore = null;
+ }
+
  function loadModalVideo(index) {
- if (!modal || !modalVideo || !cards.length) return;
+ if (!modal || !modalVideoContainer || !cards.length) return;
 
  // Wrap navigation so Previous/Next can move through every video.
  activeIndex = (index + cards.length) % cards.length;
 
+ // Return the previously displayed video to its original gallery card.
+ if (modalVideo) {
+     restoreModalVideo();
+ }
+
  var card = cards[activeIndex];
  var sourceVideo = videos[activeIndex];
  var sourceElement = sourceVideo ? sourceVideo.querySelector('source') : null;
- var videoUrl = sourceElement
- ? (sourceElement.getAttribute('src') || sourceElement.getAttribute('data-src'))
- : '';
+ if (!sourceVideo || !sourceElement) return;
 
- if (!videoUrl) return;
-
- // Pause the previous modal video and remove its pending play listener.
- modalVideo.pause();
-
- if (modalCanPlayHandler) {
- modalVideo.removeEventListener('canplay', modalCanPlayHandler);
- modalCanPlayHandler = null;
+ // Load the source only if this gallery card has not been loaded before.
+ // Do not call load() again for an already-buffering/loaded video.
+ if (sourceVideo.dataset.loaded !== 'true') {
+     var lazyUrl = sourceElement.getAttribute('data-src');
+     if (lazyUrl) {
+         sourceElement.src = lazyUrl;
+         sourceVideo.dataset.loaded = 'true';
+         sourceVideo.preload = 'auto';
+         sourceVideo.load();
+     }
  }
 
- modalVideo.removeAttribute('src');
- modalVideo.removeAttribute('muted');
- modalVideo.src = videoUrl;
+ // Remember where and how the inline video was displayed.
+ modalVideoRestore = {
+     parent: sourceVideo.parentNode,
+     nextSibling: sourceVideo.nextSibling,
+     className: sourceVideo.className,
+     controls: sourceVideo.controls,
+     muted: sourceVideo.muted,
+     defaultMuted: sourceVideo.defaultMuted,
+     volume: sourceVideo.volume,
+     playsInline: sourceVideo.playsInline,
+     preload: sourceVideo.preload,
+     role: sourceVideo.getAttribute('role'),
+     tabindex: sourceVideo.getAttribute('tabindex')
+ };
 
- // The gallery click/tap (or Previous/Next click) is the user's gesture.
- // Start playback with sound immediately in that same event stack.
- modalVideo.muted = false;
- modalVideo.defaultMuted = false;
- modalVideo.volume = 1;
- modalVideo.controls = true;
- modalVideo.playsInline = true;
+ sourceVideo.pause();
+ sourceVideo.className = 'ds-vs-video absolute inset-0 size-full rounded-lg object-contain';
+ sourceVideo.controls = true;
+ sourceVideo.muted = false;
+ sourceVideo.defaultMuted = false;
+ sourceVideo.volume = 1;
+ sourceVideo.playsInline = true;
+ sourceVideo.removeAttribute('role');
+ sourceVideo.removeAttribute('tabindex');
+
+ modalVideoContainer.appendChild(sourceVideo);
+ modalVideo = sourceVideo;
 
  // Keep the product details and cart action from the matching gallery card.
  if (modalProduct) {
- modalProduct.replaceChildren();
- var productContent = card.querySelector('[data-ds-vs-product-content]');
- if (productContent) {
- modalProduct.appendChild(productContent.cloneNode(true));
- }
+     modalProduct.replaceChildren();
+     var productContent = card.querySelector('[data-ds-vs-product-content]');
+     if (productContent) {
+         modalProduct.appendChild(productContent.cloneNode(true));
+     }
  }
 
  if (modalCount) {
- modalCount.textContent =
- String(activeIndex + 1).padStart(2, '0') +
- ' / ' +
- String(cards.length).padStart(2, '0');
+     modalCount.textContent =
+         String(activeIndex + 1).padStart(2, '0') +
+         ' / ' +
+         String(cards.length).padStart(2, '0');
  }
 
- // Call play() immediately after load(), rather than waiting for canplay.
- // Waiting for canplay can lose the browser's click/tap activation needed for audio.
- modalVideo.load();
- var playPromise = modalVideo.play();
+ // Reuse the same video element and its existing buffer. Calling play() in
+ // the click handler lets the browser begin playback without a second fetch.
+ var playPromise = sourceVideo.play();
  if (playPromise && typeof playPromise.catch === 'function') {
- playPromise.catch(function () {
- // Some browsers still restrict audible autoplay. Keep the player unmuted
- // and leave native controls available so the viewer can press Play if needed.
- });
+     playPromise.catch(function () {
+         // If audible autoplay is restricted, native video controls remain available.
+     });
  }
  }
 
  function openModal(index) {
- if (!modal || !modalVideo) return;
+ if (!modal || !modalVideoContainer) return;
 
  lastFocusedElement = document.activeElement;
  modalOpen = true;
@@ -585,9 +635,9 @@ $ds_product_cache = array();
  modal.setAttribute('aria-hidden', 'false');
  document.body.classList.add('overflow-hidden');
 
- // Pause inline gallery videos while the viewer is open.
+ // Pause all other inline videos. The selected video is moved into the modal.
  videos.forEach(function (video) {
- if (video) video.pause();
+     if (video) video.pause();
  });
 
  loadModalVideo(index);
@@ -596,18 +646,10 @@ $ds_product_cache = array();
  }
 
  function closeModal() {
- if (!modal || !modalVideo || !modalOpen) return;
+ if (!modal || !modalOpen) return;
 
  modalOpen = false;
- modalVideo.pause();
-
- if (modalCanPlayHandler) {
- modalVideo.removeEventListener('canplay', modalCanPlayHandler);
- modalCanPlayHandler = null;
- }
-
- modalVideo.removeAttribute('src');
- modalVideo.load();
+ restoreModalVideo();
 
  if (modalProduct) modalProduct.replaceChildren();
 
@@ -617,13 +659,13 @@ $ds_product_cache = array();
 
  // Resume only gallery videos that were already visible.
  visibleVideos.forEach(function (video) {
- tryPlay(video);
+     tryPlay(video);
  });
 
  loadNextVideo();
 
  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
- lastFocusedElement.focus();
+     lastFocusedElement.focus();
  }
  }
 
@@ -636,10 +678,11 @@ $ds_product_cache = array();
  video.setAttribute('aria-label', 'Open video ' + (index + 1) + ' in full view');
 
  video.addEventListener('click', function () {
- openModal(index);
+ if (!modalOpen) openModal(index);
  });
 
  video.addEventListener('keydown', function (event) {
+ if (modalOpen) return;
  if (event.key === 'Enter' || event.key === ' ') {
  event.preventDefault();
  openModal(index);

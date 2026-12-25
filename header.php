@@ -121,7 +121,7 @@ $ds_cart_count = (
 
         <!-- DESKTOP NAVIGATION: RIGHT ALIGNED -->
         <nav
-            class="ml-auto hidden items-center justify-end lg:flex lg:mr-5 xl:mr-8 [&_ul]:m-0 [&_ul]:flex [&_ul]:list-none [&_ul]:items-center [&_ul]:justify-end [&_ul]:gap-6 [&_ul]:p-0 xl:[&_ul]:gap-9 [&_li]:m-0 [&_li]:list-none [&_a]:inline-flex [&_a]:items-center [&_a]:py-3 [&_a]:text-[14px] [&_a]:font-medium [&_a]:text-[#342344] [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-200 [&_a:hover]:text-[#5B40A1] [&_.current-menu-item>a]:font-semibold [&_.current-menu-item>a]:text-[#5B40A1]"
+            class="ml-auto hidden items-center justify-end lg:flex lg:mr-5 xl:mr-8 [&_ul]:m-0 [&_ul]:flex [&_ul]:list-none [&_ul]:items-center [&_ul]:justify-end [&_ul]:gap-6 [&_ul]:p-0 xl:[&_ul]:gap-9 [&_li]:m-0 [&_li]:list-none [&_a]:inline-flex [&_a]:items-center [&_a]:py-3 [&_a]:text-[16px] [&_a]:font-semibold [&_a]:text-[#342344] [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-200 [&_a:hover]:text-[#5B40A1] [&_.current-menu-item>a]:font-semibold [&_.current-menu-item>a]:text-[#5B40A1]"
             aria-label="Main navigation"
         >
 
@@ -335,7 +335,7 @@ $ds_cart_count = (
         <!-- MOBILE MENU LINKS -->
         <nav
             aria-label="Mobile navigation"
-            class="[&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_li]:m-0 [&_li]:list-none [&_li]:border-b [&_li]:border-[#DCD7EF] [&_a]:flex [&_a]:min-h-[50px] [&_a]:items-center [&_a]:justify-between [&_a]:py-3 [&_a]:text-[14px] [&_a]:font-semibold [&_a]:text-[#342344] [&_a]:no-underline [&_a]:transition-colors [&_a:hover]:text-[#5B40A1] [&_.sub-menu]:ml-4 [&_.sub-menu]:border-l [&_.sub-menu]:border-[#D8D2EA] [&_.sub-menu]:pl-3 [&_.sub-menu_a]:min-h-[42px] [&_.sub-menu_a]:text-[13px] [&_.current-menu-item>a]:text-[#5B40A1]"
+            class="[&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_li]:m-0 [&_li]:list-none [&_li]:border-b [&_li]:border-[#DCD7EF] [&_a]:flex [&_a]:min-h-[50px] [&_a]:items-center [&_a]:justify-between [&_a]:py-3 [&_a]:text-[15px] [&_a]:font-semibold [&_a]:text-[#342344] [&_a]:no-underline [&_a]:transition-colors [&_a:hover]:text-[#5B40A1] [&_.sub-menu]:ml-4 [&_.sub-menu]:border-l [&_.sub-menu]:border-[#D8D2EA] [&_.sub-menu]:pl-3 [&_.sub-menu_a]:min-h-[42px] [&_.sub-menu_a]:text-[14px] [&_.current-menu-item>a]:text-[#5B40A1]"
         >
 
             <?php

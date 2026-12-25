@@ -156,7 +156,7 @@ $ds_footer_products = array(
 
             <p class="m-0 text-[10px] font-normal leading-6 text-white/65 sm:text-[11px]">
                 Website designed &amp; developed by
-                <a class="text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#E8DFFB]" href="https://oktacon.com" target="_blank" rel="noopener noreferrer">Oktacon Softwares</a>
+                <a class="text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#E8DFFB]" href="https://oktacon.com" target="_blank" rel="noopener noreferrer">Oktacon Softwares & Co </a>
             </p>
         </div>
     </div>

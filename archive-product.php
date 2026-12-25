@@ -15,12 +15,54 @@ if ( ! function_exists( 'WC' ) ) {
 	return;
 }
 
-$ds_banner_desktop_path = get_theme_file_path( 'assets/images/Shop-banner1.png' );
-$ds_banner_desktop_uri  = get_theme_file_uri( 'assets/images/Shop-banner1.png' );
-$ds_banner_mobile_path  = get_theme_file_path( 'assets/images/Shop-banner-mobile.png' );
-$ds_banner_mobile_uri   = get_theme_file_uri( 'assets/images/Shop-banner-mobile.png' );
-$ds_banner_desktop_exists = file_exists( $ds_banner_desktop_path );
-$ds_banner_mobile_exists  = file_exists( $ds_banner_mobile_path );
+// Desktop banner assets.
+$ds_banner_desktop_avif_path = get_theme_file_path( 'assets/images/Shop-banner.avif' );
+$ds_banner_desktop_avif_uri  = get_theme_file_uri( 'assets/images/Shop-banner.avif' );
+$ds_banner_desktop_png_path  = get_theme_file_path( 'assets/images/Shop-banner.png' );
+$ds_banner_desktop_png_uri   = get_theme_file_uri( 'assets/images/Shop-banner.png' );
+
+// Mobile banner assets.
+$ds_banner_mobile_avif_path = get_theme_file_path( 'assets/images/Shop-banner-mobile.avif' );
+$ds_banner_mobile_avif_uri  = get_theme_file_uri( 'assets/images/Shop-banner-mobile.avif' );
+$ds_banner_mobile_png_path  = get_theme_file_path( 'assets/images/Shop-banner-mobile.png' );
+$ds_banner_mobile_png_uri   = get_theme_file_uri( 'assets/images/Shop-banner-mobile.png' );
+
+// Keep PNG as fallback while preferring AVIF when the file exists and the browser supports it.
+$ds_banner_desktop_avif_exists = file_exists( $ds_banner_desktop_avif_path );
+$ds_banner_desktop_png_exists  = file_exists( $ds_banner_desktop_png_path );
+$ds_banner_mobile_avif_exists  = file_exists( $ds_banner_mobile_avif_path );
+$ds_banner_mobile_png_exists   = file_exists( $ds_banner_mobile_png_path );
+$ds_banner_desktop_exists = $ds_banner_desktop_avif_exists || $ds_banner_desktop_png_exists;
+$ds_banner_mobile_exists  = $ds_banner_mobile_avif_exists || $ds_banner_mobile_png_exists;
+
+// Select a real fallback image for the <img> element.
+if ( $ds_banner_desktop_png_exists ) {
+    $ds_banner_fallback_path   = $ds_banner_desktop_png_path;
+    $ds_banner_fallback_uri    = $ds_banner_desktop_png_uri;
+    $ds_banner_fallback_width  = 1920;
+    $ds_banner_fallback_height = 720;
+} elseif ( $ds_banner_desktop_avif_exists ) {
+    $ds_banner_fallback_path   = $ds_banner_desktop_avif_path;
+    $ds_banner_fallback_uri    = $ds_banner_desktop_avif_uri;
+    $ds_banner_fallback_width  = 1920;
+    $ds_banner_fallback_height = 720;
+} elseif ( $ds_banner_mobile_png_exists ) {
+    $ds_banner_fallback_path   = $ds_banner_mobile_png_path;
+    $ds_banner_fallback_uri    = $ds_banner_mobile_png_uri;
+    $ds_banner_fallback_width  = 800;
+    $ds_banner_fallback_height = 1067;
+} elseif ( $ds_banner_mobile_avif_exists ) {
+    $ds_banner_fallback_path   = $ds_banner_mobile_avif_path;
+    $ds_banner_fallback_uri    = $ds_banner_mobile_avif_uri;
+    $ds_banner_fallback_width  = 800;
+    $ds_banner_fallback_height = 1067;
+} else {
+    $ds_banner_fallback_path   = '';
+    $ds_banner_fallback_uri    = '';
+    $ds_banner_fallback_width  = 1920;
+    $ds_banner_fallback_height = 720;
+}
+
 $ds_current_term = null;
 
 if ( is_product_category() ) {
@@ -123,20 +165,10 @@ do_action( 'woocommerce_before_main_content' );
 		box-shadow: none !important;
 	}
 
-	/* Explicitly switch between two separate banner files. */
-	#ds-shop-archive .ds-shop-banner img.ds-shop-banner-desktop {
-		display: block !important;
-	}
-	#ds-shop-archive .ds-shop-banner img.ds-shop-banner-mobile {
-		display: none !important;
-	}
-	@media (max-width: 767px) {
-		#ds-shop-archive .ds-shop-banner img.ds-shop-banner-desktop {
-			display: none !important;
-		}
-		#ds-shop-archive .ds-shop-banner img.ds-shop-banner-mobile {
-			display: block !important;
-		}
+	/* The <picture> element selects the correct mobile/desktop AVIF asset. */
+	#ds-shop-archive .ds-shop-banner picture {
+		display: block;
+		width: 100%;
 	}
 
 	#ds-shop-archive .ds-shop-inner {
@@ -494,28 +526,47 @@ do_action( 'woocommerce_before_main_content' );
 <main id="ds-shop-archive" aria-label="Dr. Saffron shop">
 	<?php if ( $ds_banner_desktop_exists || $ds_banner_mobile_exists ) : ?>
 		<section class="ds-shop-banner" aria-label="<?php esc_attr_e( 'Dr. Saffron skincare collection', 'drsaffron-custom' ); ?>">
-			<?php if ( $ds_banner_desktop_exists ) : ?>
+			<picture>
+				<?php if ( $ds_banner_mobile_avif_exists ) : ?>
+					<source
+						media="(max-width: 767px)"
+						type="image/avif"
+						width="800"
+						height="1067"
+						srcset="<?php echo esc_url( $ds_banner_mobile_avif_uri . '?ver=' . (string) filemtime( $ds_banner_mobile_avif_path ) ); ?>"
+					>
+				<?php endif; ?>
+
+				<?php if ( $ds_banner_mobile_png_exists ) : ?>
+					<source
+						media="(max-width: 767px)"
+						width="800"
+						height="1067"
+						srcset="<?php echo esc_url( $ds_banner_mobile_png_uri . '?ver=' . (string) filemtime( $ds_banner_mobile_png_path ) ); ?>"
+					>
+				<?php endif; ?>
+
+				<?php if ( $ds_banner_desktop_avif_exists ) : ?>
+					<source
+						media="(min-width: 768px)"
+						type="image/avif"
+						width="1920"
+						height="720"
+						srcset="<?php echo esc_url( $ds_banner_desktop_avif_uri . '?ver=' . (string) filemtime( $ds_banner_desktop_avif_path ) ); ?>"
+					>
+				<?php endif; ?>
+
 				<img
-					class="ds-shop-banner-desktop"
-					src="<?php echo esc_url( $ds_banner_desktop_uri . '?ver=' . (string) filemtime( $ds_banner_desktop_path ) ); ?>"
+					class="ds-shop-banner-image"
+					src="<?php echo esc_url( $ds_banner_fallback_uri ? $ds_banner_fallback_uri . '?ver=' . (string) filemtime( $ds_banner_fallback_path ) : '' ); ?>"
 					alt="<?php esc_attr_e( 'Dr. Saffron skincare collection', 'drsaffron-custom' ); ?>"
-					width="1920"
-					height="720"
+					width="<?php echo esc_attr( (string) $ds_banner_fallback_width ); ?>"
+					height="<?php echo esc_attr( (string) $ds_banner_fallback_height ); ?>"
 					fetchpriority="high"
-					decoding="async"
-				>
-			<?php endif; ?>
-			<?php if ( $ds_banner_mobile_exists ) : ?>
-				<img
-					class="ds-shop-banner-mobile"
-					src="<?php echo esc_url( $ds_banner_mobile_uri . '?ver=' . (string) filemtime( $ds_banner_mobile_path ) ); ?>"
-					alt="<?php esc_attr_e( 'Dr. Saffron skincare collection', 'drsaffron-custom' ); ?>"
-					width="800"
-					height="1067"
 					loading="eager"
 					decoding="async"
 				>
-			<?php endif; ?>
+			</picture>
 		</section>
 	<?php endif; ?>
 

@@ -58,6 +58,9 @@ $ds_video_items = array(
 
 $ds_video_count = count($ds_video_items);
 
+// Reuse WooCommerce product objects when multiple videos feature the same product.
+$ds_product_cache = array();
+
 ?>
 
 <!-- DR SAFFRON INTEGRATED SHOPPABLE VIDEOS -->
@@ -157,12 +160,17 @@ $ds_video_count = count($ds_video_items);
 
  $ds_product_id = absint($ds_video_item['product_id']);
 
- $ds_product = (
- $ds_product_id > 0 &&
- function_exists('wc_get_product')
- )
- ? wc_get_product($ds_product_id)
- : false;
+ if ($ds_product_id > 0 && function_exists('wc_get_product')) {
+
+     if (!array_key_exists($ds_product_id, $ds_product_cache)) {
+         $ds_product_cache[$ds_product_id] = wc_get_product($ds_product_id);
+     }
+
+     $ds_product = $ds_product_cache[$ds_product_id];
+
+ } else {
+     $ds_product = false;
+ }
 
  $ds_product_available = (
  $ds_product &&
@@ -269,17 +277,7 @@ $ds_video_count = count($ds_video_items);
  aria-label="<?php echo esc_attr($ds_product->get_name()); ?>"
  class="flex size-[48px] shrink-0 items-center justify-center rounded-lg overflow-hidden sm:size-[54px]"
  >
- <?php
- echo wp_kses_post(
- $ds_product->get_image(
- 'woocommerce_thumbnail',
- array(
- 'class' => 'block size-full object-contain',
- 'loading' => 'lazy',
- )
- )
- );
- ?>
+ <?php echo wp_kses_post($ds_product_image); ?>
  </a>
 
 
@@ -470,7 +468,7 @@ $ds_video_count = count($ds_video_items);
 </section>
 
 
-<!-- VIDEO LAZY LOADING + STAGGERED AUTOPLAY + CAROUSEL -->
+<!-- VIEWPORT-BASED VIDEO LOADING + STAGGERED AUTOPLAY + CAROUSEL -->
 <script>
 (function () {
 
@@ -954,7 +952,7 @@ $ds_video_count = count($ds_video_items);
  {
  root: null,
  threshold: [0, 0.15, 0.4, 0.7],
- rootMargin: '80px 0px'
+ rootMargin: '0px'
  }
 
  );

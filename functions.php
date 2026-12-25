@@ -234,7 +234,8 @@ function drsaffron_global_loader_head() {
     </script>
     <?php
 }
-add_action('wp_head', 'drsaffron_global_loader_head', 1);
+
+//add_action('wp_head', 'drsaffron_global_loader_head', 1);
 
 
 // 2. Loader HTML at the beginning of the body.
@@ -269,7 +270,7 @@ function drsaffron_global_loader_markup() {
     </div>
     <?php
 }
-add_action('wp_body_open', 'drsaffron_global_loader_markup', 1);
+//add_action('wp_body_open', 'drsaffron_global_loader_markup', 1);
 
 
 // 3. Loader behavior.
@@ -395,7 +396,7 @@ function drsaffron_global_loader_script() {
     </script>
     <?php
 }
-add_action('wp_footer', 'drsaffron_global_loader_script', 99);
+//add_action('wp_footer', 'drsaffron_global_loader_script', 99);
 
 
 /**

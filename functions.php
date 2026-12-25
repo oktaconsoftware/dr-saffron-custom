@@ -22,41 +22,42 @@ add_action('after_setup_theme', 'drsaffron_custom_setup');
 
 /**
  * Enqueue theme assets.
+ * Empty JavaScript files are skipped to avoid an unnecessary request.
  */
 function drsaffron_custom_assets() {
     // Compiled Tailwind CSS.
     $tailwind_file = get_template_directory() . '/assets/css/tailwind.css';
 
-    if (file_exists($tailwind_file)) {
+    if (is_file($tailwind_file)) {
         wp_enqueue_style(
             'drsaffron-tailwind',
             get_template_directory_uri() . '/assets/css/tailwind.css',
             array(),
-            filemtime($tailwind_file)
+            (string) filemtime($tailwind_file)
         );
     }
 
     // Main WordPress theme stylesheet.
     $style_file = get_stylesheet_directory() . '/style.css';
 
-    if (file_exists($style_file)) {
+    if (is_file($style_file)) {
         wp_enqueue_style(
             'drsaffron-theme',
             get_stylesheet_uri(),
             array('drsaffron-tailwind'),
-            filemtime($style_file)
+            (string) filemtime($style_file)
         );
     }
 
-    // Theme JavaScript.
+    // Theme JavaScript. Do not enqueue the file if it is empty.
     $js_file = get_template_directory() . '/assets/js/storefront.js';
 
-    if (file_exists($js_file)) {
+    if (is_file($js_file) && filesize($js_file) > 0) {
         wp_enqueue_script(
             'drsaffron-script',
             get_template_directory_uri() . '/assets/js/storefront.js',
             array(),
-            filemtime($js_file),
+            (string) filemtime($js_file),
             true
         );
     }
@@ -65,11 +66,15 @@ add_action('wp_enqueue_scripts', 'drsaffron_custom_assets');
 
 
 /**
- * Dr. Saffron — global branded page loader.
- * Uses assets/images/logo.png with an animated ring.
+ * Dr. Saffron global page loader.
+ * The logo and animated ring are retained, but the white card behind them
+ * has been removed. The loader now hides after DOMContentLoaded rather than
+ * waiting for every image, video, font and other resource to finish loading.
  */
 
-// 1. Loader styles and early loading state.
+/**
+ * Output the loader styles and add the initial loading class early.
+ */
 function drsaffron_global_loader_head() {
     if (is_admin()) {
         return;
@@ -87,7 +92,7 @@ function drsaffron_global_loader_head() {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            transition: opacity .28s ease, visibility .28s ease;
+            transition: opacity .18s ease, visibility .18s ease;
         }
 
         html.ds-global-loading #ds-global-page-loader {
@@ -102,20 +107,22 @@ function drsaffron_global_loader_head() {
             pointer-events: none;
         }
 
+        /* Transparent loader wrapper: no white block, border or shadow. */
         #ds-global-page-loader .ds-loader-widget {
             display: flex;
-            width: min(100%, 280px);
+            width: auto;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 30px 28px 26px;
-            border: 1px solid rgba(91, 64, 161, .10);
-            border-radius: 24px;
-            background: rgba(255, 255, 255, .82);
-            box-shadow: 0 18px 55px rgba(52, 35, 68, .08);
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
             text-align: center;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
         }
 
         #ds-global-page-loader .ds-loader-logo-wrap {
@@ -125,10 +132,10 @@ function drsaffron_global_loader_head() {
             height: 96px;
             flex: 0 0 96px;
             place-items: center;
-            margin: 0 auto 21px;
+            margin: 0 auto;
         }
 
-        /* Animated spinner ring around the brand logo. */
+        /* Animated purple ring around the brand logo. */
         #ds-global-page-loader .ds-loader-logo-wrap::before {
             position: absolute;
             inset: 0;
@@ -155,40 +162,6 @@ function drsaffron_global_loader_head() {
             animation: ds-global-logo-pulse 1.8s ease-in-out infinite;
         }
 
-        #ds-global-page-loader .ds-loader-brand {
-            margin: 0;
-            color: #342344;
-            font: 400 25px/1.15 Georgia, serif;
-            letter-spacing: -.025em;
-        }
-
-        #ds-global-page-loader .ds-loader-subtitle {
-            margin-top: 9px;
-            color: #78658C;
-            font: 400 9px/1.6 "Avenir Next", Avenir, sans-serif;
-            letter-spacing: .16em;
-            text-transform: uppercase;
-        }
-
-        #ds-global-page-loader .ds-loader-progress {
-            width: 112px;
-            height: 2px;
-            margin-top: 19px;
-            overflow: hidden;
-            border-radius: 999px;
-            background: #E7E0F1;
-        }
-
-        #ds-global-page-loader .ds-loader-progress::after {
-            display: block;
-            width: 42%;
-            height: 100%;
-            border-radius: inherit;
-            background: #5B40A1;
-            content: "";
-            animation: ds-global-progress 1.35s ease-in-out infinite;
-        }
-
         @keyframes ds-global-spin {
             to { transform: rotate(360deg); }
         }
@@ -198,25 +171,18 @@ function drsaffron_global_loader_head() {
             50% { transform: scale(.96); }
         }
 
-        @keyframes ds-global-progress {
-            0% { transform: translateX(-110%); }
-            100% { transform: translateX(270%); }
-        }
-
         @media (max-width: 480px) {
-            #ds-global-page-loader .ds-loader-widget {
-                width: min(100%, 250px);
-                padding: 26px 22px 23px;
-                border-radius: 21px;
+            #ds-global-page-loader .ds-loader-logo-wrap {
+                width: 82px;
+                height: 82px;
+                flex-basis: 82px;
             }
 
-        
-
             #ds-global-page-loader .ds-loader-logo {
-                width: 62px;
-                height: 62px;
-                max-width: 62px;
-                max-height: 62px;
+                width: 60px;
+                height: 60px;
+                max-width: 60px;
+                max-height: 60px;
             }
         }
 
@@ -224,7 +190,7 @@ function drsaffron_global_loader_head() {
             #ds-global-page-loader,
             #ds-global-page-loader * {
                 transition: none !important;
-                animation-duration: 1.8s !important;
+                animation: none !important;
             }
         }
     </style>
@@ -237,7 +203,9 @@ function drsaffron_global_loader_head() {
 add_action('wp_head', 'drsaffron_global_loader_head', 1);
 
 
-// 2. Loader HTML at the beginning of the body.
+/**
+ * Add the loader immediately after the opening body tag.
+ */
 function drsaffron_global_loader_markup() {
     if (is_admin()) {
         return;
@@ -264,7 +232,6 @@ function drsaffron_global_loader_markup() {
                     decoding="async"
                 >
             </div>
-            
         </div>
     </div>
     <?php
@@ -272,7 +239,10 @@ function drsaffron_global_loader_markup() {
 add_action('wp_body_open', 'drsaffron_global_loader_markup', 1);
 
 
-// 3. Loader behavior.
+/**
+ * Loader behavior.
+ * Hide after the document has been parsed; do not wait for window.load.
+ */
 function drsaffron_global_loader_script() {
     if (is_admin()) {
         return;
@@ -284,7 +254,8 @@ function drsaffron_global_loader_script() {
 
         var html = document.documentElement;
         var loader = document.getElementById('ds-global-page-loader');
-        var failsafe;
+        var failsafe = null;
+        var hideTimer = null;
 
         function hideLoader() {
             html.classList.remove('ds-global-loading');
@@ -294,40 +265,63 @@ function drsaffron_global_loader_script() {
                 loader.setAttribute('aria-hidden', 'true');
             }
 
-            window.clearTimeout(failsafe);
+            if (failsafe) {
+                window.clearTimeout(failsafe);
+                failsafe = null;
+            }
 
-            window.setTimeout(function () {
+            if (hideTimer) {
+                window.clearTimeout(hideTimer);
+            }
+
+            hideTimer = window.setTimeout(function () {
                 html.classList.remove('ds-global-loaded');
-            }, 350);
+                hideTimer = null;
+            }, 220);
         }
 
         function showLoader() {
-            // Keep the loader element in the DOM so it can be reused
-            // for subsequent internal page navigations.
             if (!loader) {
                 loader = document.getElementById('ds-global-page-loader');
             }
 
-            if (!loader) return;
+            if (!loader) {
+                return;
+            }
+
+            if (hideTimer) {
+                window.clearTimeout(hideTimer);
+                hideTimer = null;
+            }
 
             html.classList.remove('ds-global-loaded');
             html.classList.add('ds-global-loading');
             loader.setAttribute('aria-hidden', 'false');
 
-            window.clearTimeout(failsafe);
-            failsafe = window.setTimeout(hideLoader, 10000);
+            if (failsafe) {
+                window.clearTimeout(failsafe);
+            }
+
+            // Never leave the screen covered if a navigation is interrupted.
+            failsafe = window.setTimeout(hideLoader, 8000);
         }
 
-        // Finish initial page loading.
-        if (document.readyState === 'complete') {
-            window.setTimeout(hideLoader, 180);
+        // Hide as soon as the HTML is parsed, not after every asset is loaded.
+        function finishInitialDocumentLoad() {
+            window.setTimeout(hideLoader, 80);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener(
+                'DOMContentLoaded',
+                finishInitialDocumentLoad,
+                { once: true }
+            );
         } else {
-            window.addEventListener('load', function () {
-                window.setTimeout(hideLoader, 180);
-            }, { once: true });
+            finishInitialDocumentLoad();
         }
 
-        // Show loader when navigating to another internal page.
+        // Show the loader only for normal same-site page navigations.
         document.addEventListener('click', function (event) {
             if (event.defaultPrevented ||
                 event.button !== 0 ||
@@ -353,7 +347,7 @@ function drsaffron_global_loader_script() {
             var href = link.getAttribute('href');
 
             if (!href ||
-                href.startsWith('#') ||
+                href.charAt(0) === '#' ||
                 /^(mailto:|tel:|javascript:)/i.test(href)) {
                 return;
             }
@@ -367,8 +361,7 @@ function drsaffron_global_loader_script() {
 
                 if (
                     destination.pathname === window.location.pathname &&
-                    destination.search === window.location.search &&
-                    destination.hash
+                    destination.search === window.location.search
                 ) {
                     return;
                 }
@@ -379,18 +372,18 @@ function drsaffron_global_loader_script() {
             }
         });
 
-        // Also handle refreshes and regular form/page navigation.
+        // Cover regular form submissions/navigation only while the old page exits.
         window.addEventListener('beforeunload', showLoader);
 
-        // Handle browser back/forward cache.
+        // Restore the correct state when returning through browser history.
         window.addEventListener('pageshow', function (event) {
             if (event.persisted) {
                 hideLoader();
             }
         });
 
-        // Failsafe: never leave the page covered indefinitely.
-        failsafe = window.setTimeout(hideLoader, 10000);
+        // Safety fallback for interrupted or unusually slow navigations.
+        failsafe = window.setTimeout(hideLoader, 8000);
     })();
     </script>
     <?php
@@ -399,52 +392,52 @@ add_action('wp_footer', 'drsaffron_global_loader_script', 99);
 
 
 /**
- * Remove default WooCommerce sidebar from single product pages.
+ * Remove the default WooCommerce sidebar from single product pages.
  */
-add_action('wp', function () {
-    if (is_product()) {
+function drsaffron_remove_single_product_sidebar() {
+    if (function_exists('is_product') && is_product()) {
         remove_action(
             'woocommerce_sidebar',
             'woocommerce_get_sidebar',
             10
         );
     }
-}, 20);
+}
+add_action('wp', 'drsaffron_remove_single_product_sidebar', 20);
 
 
 /**
- * Hide WooCommerce added-to-cart success message
- * on single product pages only.
+ * Hide WooCommerce's "added to cart" success notice on single product pages.
+ * This does not disable add-to-cart functionality or other notices.
  */
-/**
- * Remove WooCommerce "Added to cart" notification
- * on single product pages only.
- */
-add_action('wp_footer', function () {
-
-    if (!is_product()) {
+function drsaffron_remove_single_product_cart_success_notice() {
+    if (!function_exists('is_product') || !is_product()) {
         return;
     }
     ?>
-    <script>
+    <script id="drsaffron-remove-cart-success-notice">
     (function () {
         'use strict';
 
+        var selectors = [
+            '.woocommerce-message',
+            '.wc-block-components-notice-banner.is-success'
+        ].join(',');
+
         function removeCartSuccessNotices(root) {
-            var selectors = [
-                '.woocommerce-message',
-                '.wc-block-components-notice-banner.is-success'
-            ].join(',');
+            if (!root) {
+                return;
+            }
 
             var notices = [];
 
-            if (root && root.nodeType === 1 && root.matches(selectors)) {
+            if (root.nodeType === 1 && root.matches && root.matches(selectors)) {
                 notices.push(root);
             }
 
-            if (root && root.querySelectorAll) {
+            if (root.querySelectorAll) {
                 notices = notices.concat(
-                    Array.from(root.querySelectorAll(selectors))
+                    Array.prototype.slice.call(root.querySelectorAll(selectors))
                 );
             }
 
@@ -452,40 +445,49 @@ add_action('wp_footer', function () {
                 var message = (notice.textContent || '').toLowerCase();
 
                 if (
-                    message.includes('added to your cart') ||
-                    message.includes('added to the cart')
+                    message.indexOf('added to your cart') !== -1 ||
+                    message.indexOf('added to the cart') !== -1
                 ) {
                     notice.remove();
                 }
             });
         }
 
-        // Remove notices already present.
-        removeCartSuccessNotices(document.body);
+        function initCartNoticeObserver() {
+            if (!document.body || !('MutationObserver' in window)) {
+                return;
+            }
 
-        // Watch for notices inserted by WooCommerce AJAX.
-        var observer = new MutationObserver(function (mutations) {
-            mutations.forEach(function (mutation) {
-                mutation.addedNodes.forEach(function (node) {
-                    removeCartSuccessNotices(node);
+            removeCartSuccessNotices(document.body);
+
+            var observer = new MutationObserver(function (mutations) {
+                mutations.forEach(function (mutation) {
+                    mutation.addedNodes.forEach(function (node) {
+                        if (node.nodeType === 1) {
+                            removeCartSuccessNotices(node);
+                        }
+                    });
+
+                    if (mutation.type === 'characterData' && mutation.target.parentElement) {
+                        removeCartSuccessNotices(mutation.target.parentElement);
+                    }
                 });
-
-                if (mutation.type === 'characterData') {
-                    removeCartSuccessNotices(mutation.target.parentElement);
-                }
             });
-        });
 
-        observer.observe(document.body, {
-            childList: true,
-            subtree: true,
-            characterData: true
-        });
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true,
+                characterData: true
+            });
+        }
 
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initCartNoticeObserver, { once: true });
+        } else {
+            initCartNoticeObserver();
+        }
     })();
     </script>
     <?php
-}, 999);
-
-
-
+}
+add_action('wp_footer', 'drsaffron_remove_single_product_cart_success_notice', 999);

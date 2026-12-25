@@ -12,8 +12,17 @@ if ( ! $ds_footer_site_name ) {
     $ds_footer_site_name = 'Dr. Saffron';
 }
 
-$ds_footer_logo_path = get_theme_file_path( 'assets/images/whitelogo.png' );
-$ds_footer_logo_url  = get_theme_file_uri( 'assets/images/whitelogo.png' );
+$ds_footer_logo_path = get_theme_file_path( 'assets/images/whitelogo.avif' );
+$ds_footer_logo_url  = get_theme_file_uri( 'assets/images/whitelogo.avif' );
+
+// Add a file version so browsers refresh the logo when it is replaced.
+if ( file_exists( $ds_footer_logo_path ) ) {
+    $ds_footer_logo_url = add_query_arg(
+        'ver',
+        (string) filemtime( $ds_footer_logo_path ),
+        $ds_footer_logo_url
+    );
+}
 
 $ds_footer_shop = function_exists( 'wc_get_page_permalink' )
     ? wc_get_page_permalink( 'shop' )

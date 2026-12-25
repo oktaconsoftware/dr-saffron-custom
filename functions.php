@@ -211,7 +211,12 @@ function drsaffron_global_loader_markup() {
         return;
     }
 
-    $ds_loader_logo = get_template_directory_uri() . '/assets/images/logo.png';
+    $ds_loader_logo_path = get_template_directory() . '/assets/images/logo.avif';
+    $ds_loader_logo = get_template_directory_uri() . '/assets/images/logo.avif';
+
+    if (file_exists($ds_loader_logo_path)) {
+        $ds_loader_logo .= '?ver=' . filemtime($ds_loader_logo_path);
+    }
     ?>
     <div
         id="ds-global-page-loader"
@@ -229,6 +234,7 @@ function drsaffron_global_loader_markup() {
                     width="70"
                     height="70"
                     fetchpriority="high"
+                    loading="eager"
                     decoding="async"
                 >
             </div>
@@ -237,7 +243,6 @@ function drsaffron_global_loader_markup() {
     <?php
 }
 add_action('wp_body_open', 'drsaffron_global_loader_markup', 1);
-
 
 /**
  * Loader behavior.

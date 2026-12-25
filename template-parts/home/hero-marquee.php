@@ -4,10 +4,18 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$theme_uri = get_template_directory_uri();
 
-$hero_desktop = $theme_uri . '/assets/images/hero-desktop.png';
-$hero_mobile  = $theme_uri . '/assets/images/hero-mobile1.png';
+$theme_uri = get_template_directory_uri();
+$theme_dir = get_template_directory();
+
+$hero_desktop_avif_path = $theme_dir . '/assets/images/hero-desktop.avif';
+$hero_mobile_avif_path  = $theme_dir . '/assets/images/hero-mobile.avif';
+
+$hero_desktop_avif = $theme_uri . '/assets/images/hero-desktop.avif';
+$hero_mobile_avif  = $theme_uri . '/assets/images/hero-mobile.avif';
+
+$hero_desktop_png = $theme_uri . '/assets/images/hero-desktop.png';
+$hero_mobile_png  = $theme_uri . '/assets/images/hero-mobile.png';
 
 $shop_url = home_url('/shop/');
 ?>
@@ -22,24 +30,43 @@ $shop_url = home_url('/shop/');
         class="group relative block w-full overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#5B40A1]"
     >
 
-        <picture class="block w-full">
+  <picture class="block w-full">
 
-            <!-- MOBILE IMAGE -->
-            <source
-                media="(max-width: 767px)"
-                srcset="<?php echo esc_url($hero_mobile); ?>"
-            >
+    <!-- MOBILE AVIF -->
+    <?php if (file_exists($hero_mobile_avif_path)) : ?>
+        <source
+            media="(max-width: 767px)"
+            type="image/avif"
+            srcset="<?php echo esc_url($hero_mobile_avif . '?ver=' . filemtime($hero_mobile_avif_path)); ?>"
+        >
+    <?php endif; ?>
 
-            <!-- DESKTOP IMAGE -->
-            <img
-                src="<?php echo esc_url($hero_desktop); ?>"
-                alt="Dr. Saffron skincare collection"
-                fetchpriority="high"
-                decoding="async"
-                class="block h-auto w-full max-w-full object-contain"
-            >
+    <!-- MOBILE PNG FALLBACK -->
+    <source
+        media="(max-width: 767px)"
+        srcset="<?php echo esc_url($hero_mobile_png); ?>"
+    >
 
-        </picture>
+    <!-- DESKTOP AVIF -->
+    <?php if (file_exists($hero_desktop_avif_path)) : ?>
+        <source
+            media="(min-width: 768px)"
+            type="image/avif"
+            srcset="<?php echo esc_url($hero_desktop_avif . '?ver=' . filemtime($hero_desktop_avif_path)); ?>"
+        >
+    <?php endif; ?>
+
+    <!-- DESKTOP PNG FALLBACK -->
+    <img
+        src="<?php echo esc_url($hero_desktop_png); ?>"
+        alt="Dr. Saffron skincare collection"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+        class="block h-auto w-full max-w-full object-contain"
+    >
+
+</picture>
 
         <!-- VERY SUBTLE HOVER FEEDBACK -->
         <span

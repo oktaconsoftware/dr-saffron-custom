@@ -24,7 +24,7 @@ if (function_exists('wc_get_products')) {
 
     $ds_edit_featured_products = wc_get_products(array(
         'status'   => 'publish',
-        'limit'    => 8,
+        'limit'    => 4,
         'featured' => true,
         'orderby'  => 'menu_order',
         'order'    => 'ASC',
@@ -278,14 +278,33 @@ $ds_edit_get_button = static function ($product) {
                     /* COMPLETE PRODUCT IMAGE */
 
                     $ds_edit_image = $ds_edit_product->get_image(
-                        'full',
+                        'woocommerce_single',
                         array(
-                            'class'    => 'block size-full max-h-full max-w-full object-contain object-center',
-                            'alt'      => $ds_edit_product->get_name(),
-                            'loading'  => $ds_edit_slide_active ? 'eager' : 'lazy',
-                            'decoding' => 'async',
+                            'class'        => 'block size-full max-h-full max-w-full object-contain object-center',
+                            'alt'          => $ds_edit_product->get_name(),
+                            'loading'      => $ds_edit_slide_active ? 'eager' : 'lazy',
+                            'fetchpriority'=> $ds_edit_slide_active ? 'high' : 'low',
+                            'decoding'     => 'async',
+                            'sizes'        => '(max-width: 1023px) 100vw, 52vw',
                         )
                     );
+
+                    // Do not download hidden carousel slides during the initial page load.
+                    if (!$ds_edit_slide_active && $ds_edit_image) {
+                        $ds_edit_image = preg_replace_callback(
+                            '/\s(src|srcset)=("[^"]*"|\'[^\']*\')/i',
+                            static function ($matches) {
+                                return ' data-' . $matches[1] . '=' . $matches[2];
+                            },
+                            $ds_edit_image
+                        );
+
+                        $ds_edit_image = str_replace(
+                            '<img ',
+                            '<img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" ',
+                            $ds_edit_image
+                        );
+                    }
 
                     ?>
 
@@ -745,10 +764,47 @@ $ds_edit_get_button = static function ($product) {
             }
 
 
+            // Activate the actual image URL only when a slide is becoming visible.
+            function loadSlideImages(slide) {
+                if (!slide) return;
+
+                slide.querySelectorAll('img[data-src], img[data-srcset]').forEach(function (image) {
+                    if (image.dataset.dsLoaded === 'true') return;
+
+                    if (image.dataset.srcset) {
+                        image.setAttribute('srcset', image.dataset.srcset);
+                        image.removeAttribute('data-srcset');
+                    }
+
+                    if (image.dataset.src) {
+                        image.setAttribute('src', image.dataset.src);
+                        image.removeAttribute('data-src');
+                    }
+
+                    image.dataset.dsLoaded = 'true';
+                });
+            }
+
+            // Warm only the next slide, after the initial screen has rendered.
+            function preloadNextSlideImage() {
+                if (slides.length < 2) return;
+
+                var nextSlide = slides[(activeIndex + 1) % slides.length];
+                var preload = function () { loadSlideImages(nextSlide); };
+
+                if ('requestIdleCallback' in window) {
+                    window.requestIdleCallback(preload, { timeout: 1800 });
+                } else {
+                    window.setTimeout(preload, 900);
+                }
+            }
+
             // UPDATE CURRENT PRODUCT.
             function showSlide(index, resetRotation) {
 
                 activeIndex = (index + slides.length) % slides.length;
+                loadSlideImages(slides[activeIndex]);
+                preloadNextSlideImage();
 
                 slides.forEach(function (slide, slideIndex) {
 

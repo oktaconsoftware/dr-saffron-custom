@@ -30,12 +30,17 @@ if (function_exists('wc_get_products')) {
         'order'    => 'ASC',
     ));
 
-    $latest_products = wc_get_products(array(
-        'status'  => 'publish',
-        'limit'   => 12,
-        'orderby' => 'date',
-        'order'   => 'DESC',
-    ));
+    // Only query latest products when featured products do not fill the carousel.
+    $latest_products = array();
+
+    if (count($featured_products) < 12) {
+        $latest_products = wc_get_products(array(
+            'status'  => 'publish',
+            'limit'   => 12,
+            'orderby' => 'date',
+            'order'   => 'DESC',
+        ));
+    }
 
     $seen_products = array();
 
@@ -189,12 +194,14 @@ if (function_exists('wc_get_products')) {
                         /* PRODUCT MAIN IMAGE */
 
                         $product_image = $product->get_image(
-                            'woocommerce_single',
+                            'woocommerce_thumbnail',
                             array(
-                                'class'    => 'ds-main-image block h-full w-full object-contain object-center transition-opacity duration-300',
-                                'alt'      => $product_name,
-                                'loading'  => $index === 0 ? 'eager' : 'lazy',
-                                'decoding' => 'async',
+                                'class'        => 'ds-main-image block h-full w-full object-contain object-center transition-opacity duration-300',
+                                'alt'          => $product_name,
+                                'loading'      => $index === 0 ? 'eager' : 'lazy',
+                                'fetchpriority'=> $index === 0 ? 'high' : 'low',
+                                'decoding'     => 'async',
+                                'sizes'        => '(max-width: 640px) 78vw, (max-width: 1024px) 45vw, 320px',
                             )
                         );
 
@@ -209,15 +216,34 @@ if (function_exists('wc_get_products')) {
 
                             $hover_image = wp_get_attachment_image(
                                 $gallery_ids[0],
-                                'woocommerce_single',
+                                'woocommerce_thumbnail',
                                 false,
                                 array(
-                                    'class'    => 'ds-hover-image absolute inset-0 block h-full w-full object-contain object-center opacity-0 transition-opacity duration-300 md:group-hover/image:opacity-100',
-                                    'alt'      => $product_name,
-                                    'loading'  => 'lazy',
-                                    'decoding' => 'async',
+                                    'class'        => 'ds-hover-image absolute inset-0 block h-full w-full object-contain object-center opacity-0 transition-opacity duration-300 md:group-hover/image:opacity-100',
+                                    'alt'          => $product_name,
+                                    'loading'      => 'lazy',
+                                    'fetchpriority'=> 'low',
+                                    'decoding'     => 'async',
+                                    'sizes'        => '(max-width: 640px) 78vw, (max-width: 1024px) 45vw, 320px',
                                 )
                             );
+
+                            if ($hover_image) {
+                                // Keep gallery image URLs out of the initial page load.
+                                $hover_image = preg_replace_callback(
+                                    '/\s(src|srcset)=("[^"]*"|\'[^\']*\')/i',
+                                    static function ($matches) {
+                                        return ' data-' . $matches[1] . '=' . $matches[2];
+                                    },
+                                    $hover_image
+                                );
+
+                                $hover_image = str_replace(
+                                    '<img ',
+                                    '<img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" ',
+                                    $hover_image
+                                );
+                            }
 
                         }
 
@@ -300,12 +326,12 @@ if (function_exists('wc_get_products')) {
 
                         <!-- PRODUCT CARD -->
                         <article
-                            class="group/product flex w-[78vw] max-w-[340px] shrink-0 snap-start flex-col sm:w-[calc((100vw-5rem)/2)] sm:max-w-none lg:w-[calc((min(100vw,1600px)-10rem)/4)]"
+                            class="ds-loved-card group/product flex w-[78vw] max-w-[340px] shrink-0 snap-start flex-col sm:w-[calc((100vw-5rem)/2)] sm:max-w-none lg:w-[calc((min(100vw,1600px)-10rem)/4)]"
                         >
 
 
                             <!-- PRODUCT IMAGE -->
-                            <div class="group/image relative isolate aspect-square w-full overflow-hidden rounded-xl bg-[#F6F3FB]">
+                            <div class="group/image relative isolate aspect-square w-full overflow-hidden rounded-xl bg-[#F6F3FB]" data-ds-product-media>
 
                                 <a
                                     href="<?php echo esc_url($product_url); ?>"
@@ -567,6 +593,33 @@ if (function_exists('wc_get_products')) {
             if (!viewport || !track || !previous || !next || !progress) return;
 
             section.dataset.initialized = 'true';
+
+            // Load secondary gallery images only on devices with a real hover pointer.
+            var canHover = window.matchMedia &&
+                window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+            if (canHover) {
+                section.querySelectorAll('[data-ds-product-media]').forEach(function (media) {
+                    var hoverImage = media.querySelector('img.ds-hover-image[data-src], img.ds-hover-image[data-srcset]');
+                    if (!hoverImage) return;
+
+                    media.addEventListener('pointerenter', function () {
+                        if (hoverImage.dataset.dsLoaded === 'true') return;
+
+                        if (hoverImage.dataset.srcset) {
+                            hoverImage.setAttribute('srcset', hoverImage.dataset.srcset);
+                            hoverImage.removeAttribute('data-srcset');
+                        }
+
+                        if (hoverImage.dataset.src) {
+                            hoverImage.setAttribute('src', hoverImage.dataset.src);
+                            hoverImage.removeAttribute('data-src');
+                        }
+
+                        hoverImage.dataset.dsLoaded = 'true';
+                    }, { once: true });
+                });
+            }
 
             var reducedMotion = window.matchMedia &&
                 window.matchMedia('(prefers-reduced-motion: reduce)').matches;
